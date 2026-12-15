@@ -1,0 +1,67 @@
+physics = flow
+flow_model = compressible
+material_model = ideal_gas_mixture
+species_model = transport
+flow_coupling = compressible
+mesh = mesh/ms_nozzle.msh
+output = results/ms_nozzle.plt
+
+time_scheme = steady
+gradient = least_squares
+gradient_limiter = barth_jespersen
+viscous_dissipation = false
+
+species = He O2 N2
+diffusion_model = constant
+initial_mass_fractions = 0.0500000000 0.2200000000 0.7300000000
+initial_velocity = 120.0 0.0
+initial_pressure = 100000.0
+initial_temperature = 300.0
+
+velocity_relaxation = 0.3
+pressure_relaxation = 0.02
+energy_relaxation = 0.3
+species_relaxation = 0.7
+maximum_iterations = 6000
+tolerance = 1.0e-6
+continuity_tolerance = 1.0e-8
+log_interval = 200
+
+[species.He]
+molar_mass = 0.0040026
+viscosity = 0.0
+thermal_conductivity = 0.0
+specific_heat = 5193.0
+diffusivity = 0.0
+
+[species.O2]
+molar_mass = 0.0319988
+viscosity = 0.0
+thermal_conductivity = 0.0
+specific_heat = 918.0
+diffusivity = 0.0
+
+[species.N2]
+molar_mass = 0.0280134
+viscosity = 0.0
+thermal_conductivity = 0.0
+specific_heat = 1040.0
+diffusivity = 0.0
+
+[boundary.inlet]
+velocity = fixedValue 120.0 0.0
+pressure = zeroGradient
+temperature = fixedValue 300.0
+mass_fractions = fixedValue 0.0500000000 0.2200000000 0.7300000000
+
+[boundary.outlet]
+velocity = zeroGradient
+pressure = fixedValue 66569.7902817509
+temperature = zeroGradient
+mass_fractions = zeroGradient
+
+[boundary.walls]
+velocity = slip
+pressure = zeroGradient
+temperature = adiabatic
+mass_fractions = zeroGradient

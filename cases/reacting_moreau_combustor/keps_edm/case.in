@@ -1,0 +1,133 @@
+physics = flow
+flow_model = compressible
+material_model = ideal_gas_mixture
+species_model = transport
+flow_coupling = compressible
+turbulence_model = k_epsilon
+chemistry_model = edm
+reactions = CH4_edm
+mesh = ../mesh/moreau.msh
+output = results/moreau_keps_edm.plt
+
+time_scheme = steady
+gradient = least_squares
+gradient_limiter = barth_jespersen
+viscous_dissipation = false
+
+species = CH4 O2 CO2 H2O N2
+diffusion_model = constant
+enthalpy_reference_temperature = 298.15
+initial_mass_fractions = 0.0446341662 0.2226142955 0.0 0.0 0.7327515383
+initial_velocity = 75.0 0.0
+initial_pressure = 101325.0
+initial_temperature = 900.0
+initial_k = 15.843750
+initial_epsilon = 1480.371834
+
+ignition_box = 0.0 0.0 0.30 0.025
+ignition_temperature = 2000.0
+ignition_mass_fractions = 0.0 0.0445228591 0.1224656893 0.1002599133 0.7327515383
+
+velocity_relaxation = 0.35
+pressure_relaxation = 0.08
+energy_relaxation = 0.35
+species_relaxation = 0.35
+turbulence_relaxation = 0.35
+chemistry_relaxation = 0.5
+turbulent_prandtl = 0.85
+turbulent_schmidt = 0.7
+maximum_eddy_viscosity_ratio = 5000.0
+maximum_iterations = 4000
+tolerance = 5.0e-3
+species_tolerance = 1.0e-5
+energy_tolerance = 1.0e-2
+turbulence_tolerance = 1.0e-4
+density_tolerance = 1.0e-4
+continuity_tolerance = 1.0e-6
+log_interval = 200
+
+[species.CH4]
+molar_mass = 0.01604
+viscosity = 1.800000e-05
+thermal_conductivity = 6.500000e-02
+specific_heat = 2400.0
+formation_enthalpy = -4.664588528678304e6
+diffusivity = 4.000000e-05
+
+[species.O2]
+molar_mass = 0.03200
+viscosity = 2.400000e-05
+thermal_conductivity = 4.800000e-02
+specific_heat = 1100.0
+formation_enthalpy = 0.0
+diffusivity = 4.000000e-05
+
+[species.CO2]
+molar_mass = 0.04401
+viscosity = 2.200000e-05
+thermal_conductivity = 4.500000e-02
+specific_heat = 1300.0
+formation_enthalpy = -8.941149738695751e6
+diffusivity = 4.000000e-05
+
+[species.H2O]
+molar_mass = 0.018015
+viscosity = 2.000000e-05
+thermal_conductivity = 5.500000e-02
+specific_heat = 2450.0
+formation_enthalpy = -1.342325839578129e7
+diffusivity = 4.000000e-05
+
+[species.N2]
+molar_mass = 0.0280134
+viscosity = 2.200000e-05
+thermal_conductivity = 4.600000e-02
+specific_heat = 1200.0
+formation_enthalpy = 0.0
+diffusivity = 4.000000e-05
+
+[reaction.CH4_edm]
+reactants = CH4:1 O2:2
+products = CO2:1 H2O:2
+edm_A = 4.0
+edm_B = 0.5
+
+[boundary.main_inlet]
+velocity = fixedValue 65.0 0.0
+pressure = zeroGradient
+temperature = fixedValue 600.0
+mass_fractions = fixedValue 0.0446341662 0.2226142955 0.0 0.0 0.7327515383
+k = fixedValue 15.843750
+epsilon = fixedValue 1480.371834
+
+[boundary.pilot_inlet]
+velocity = fixedValue 130.0 0.0
+pressure = zeroGradient
+temperature = fixedValue 2000.0
+mass_fractions = fixedValue 0.0 0.0445228591 0.1224656893 0.1002599133 0.7327515383
+k = fixedValue 63.375000
+epsilon = fixedValue 16580.164545
+
+[boundary.outlet]
+velocity = zeroGradient
+pressure = fixedValue 101325.0
+temperature = zeroGradient
+mass_fractions = zeroGradient
+k = zeroGradient
+epsilon = zeroGradient
+
+[boundary.bottom_wall]
+velocity = slip
+pressure = zeroGradient
+temperature = adiabatic
+mass_fractions = zeroGradient
+k = zeroGradient
+epsilon = zeroGradient
+
+[boundary.top_wall]
+velocity = slip
+pressure = zeroGradient
+temperature = adiabatic
+mass_fractions = zeroGradient
+k = zeroGradient
+epsilon = zeroGradient

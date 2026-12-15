@@ -1,0 +1,3 @@
+case,displacement_l2,displacement_linf,stress_error,history_max_absolute_error,final_strain_energy,final_kinetic_energy,total_mass,residual_norm,force_balance_relative
+shear,4.716079358728728e-13,4.256869906871109e-15,2.703133975466e-12,,,,2000.0,6.08423669326e-13,4.749019906475314e-13
+rigid_body,4.621539526924931e-14,1.0026705442709853e-15,5.251701851172e-13,5.000444502911705e-13,8.068090467287e-18,0.05,8.0,8.761102086982e-13,

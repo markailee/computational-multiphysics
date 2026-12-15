@@ -1,0 +1,13 @@
+physics = coupled
+coupling_type = flow_structure
+flow_case = flow.in
+structure_case = structure.in
+flow_interface_patch = interface
+structure_interface_patch = interface
+flow_fixed_patches = top
+ale_mesh_motion = false
+max_coupling_iterations = 2
+coupling_tolerance = 1.0e-7
+coupling_relaxation = 0.6
+flow_sub_iterations = 200
+output_dir = results/oneway_fsi

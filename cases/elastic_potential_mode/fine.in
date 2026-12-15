@@ -1,0 +1,34 @@
+physics = elastic
+elastic_discretization = median_dual
+mesh = mesh/fine.msh
+output = results/potential_fine.plt
+youngs_modulus = 100.0
+poisson_ratio = 0.25
+density = 1.0
+thickness = 1.0
+plane_condition = plane_strain
+elastic_ksp = preonly
+elastic_pc = lu
+linear_tolerance = 1.0e-12
+linear_absolute_tolerance = 1.0e-14
+time_scheme = newmark
+dt = 0.00080687153045987841
+end_time = 0.12909944487358055
+initial_condition = potential_mode
+initial_amplitude = 0.001
+mode_indices = 2 1
+probe_position = 0.25 0.25
+output_interval = 160
+log_interval = 40
+
+[boundary.left]
+displacement = rollerX
+[boundary.right]
+displacement = rollerX
+[boundary.pin]
+displacement = rollerY
+[boundary.bottom]
+displacement = rollerY
+[boundary.top]
+displacement = rollerY
+

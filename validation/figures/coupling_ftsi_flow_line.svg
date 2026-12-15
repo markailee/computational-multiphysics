@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">Flow-Heat-Structure (FTSI) Channel Pressure Stiffening from Upward Thermal Wall Lift</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.4748</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">0.7702</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.6</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">2.015</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2.4</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">3.26</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">3.2</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">4.505</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">5.75</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="97.46,86.37 122.44,96.22 147.43,106.09 172.40,115.99 172.42,116.00 197.40,125.93 197.42,125.94 222.41,135.90 222.43,135.90 247.42,145.87 247.43,145.88 272.43,155.86 272.44,155.87 297.44,165.86 297.45,165.86 322.45,175.86 322.46,175.86 347.47,185.87 347.47,185.87 372.47,195.88 372.48,195.88 397.48,205.89 397.49,205.89 422.49,215.91 422.49,215.91 447.50,225.93 447.50,225.93 472.50,235.95 472.50,235.95 497.50,245.98 497.50,245.98 522.51,256.00 522.51,256.00 547.51,266.03 547.51,266.03 572.51,276.06 572.51,276.06 597.51,286.10 597.51,286.10 622.51,296.13 622.51,296.13 647.51,306.17 647.51,306.17 672.51,316.21 672.51,316.21 697.51,326.25 697.51,326.25 722.51,336.29 722.51,336.29 747.51,346.34 747.51,346.34 772.51,356.39 772.51,356.39 797.51,366.44 797.51,366.44 822.51,376.49 822.51,376.49 847.51,386.55 847.51,386.55 872.50,396.60 872.50,396.60" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<polyline points="85.00,114.79 885.00,401.63" fill="none" stroke="#1b9e77" stroke-width="2.0" stroke-dasharray="6 3"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">x [m]</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Centerline pressure p [Pa]</text>
+<rect x="441" y="70" width="430" height="58" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="451" y1="87" x2="477" y2="87" stroke="#b2182b" stroke-width="2.2"/>
+<text x="485" y="91" font-family="sans-serif" font-size="11.5" fill="#222">3-field ALE narrowed channel p(x) (dp = 5.191 Pa, +13.0%)</text>
+<line x1="451" y1="108" x2="477" y2="108" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="485" y="112" font-family="sans-serif" font-size="11.5" fill="#222">Rigid-wall analytical Poiseuille p(x) = 4.80(1 - x/4) Pa</text>
+</svg>

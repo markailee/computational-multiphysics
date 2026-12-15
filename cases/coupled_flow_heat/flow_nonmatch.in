@@ -1,0 +1,33 @@
+physics = flow
+flow_model = incompressible
+energy = true
+mesh = mesh/fluid_nonmatch.msh
+output = results/flow_match.plt
+time_scheme = steady
+density = 1.0
+viscosity = 0.05
+thermal_conductivity = 1.0
+specific_heat = 1.0
+initial_temperature = 340.0
+velocity_relaxation = 0.7
+pressure_relaxation = 0.3
+energy_relaxation = 0.9
+tolerance = 1.0e-8
+continuity_tolerance = 1.0e-9
+
+[boundary.inlet]
+velocity = parabolic 0.5
+pressure = zeroGradient
+temperature = fixedValue 300.0
+[boundary.outlet]
+velocity = zeroGradient
+pressure = fixedValue 0.0
+temperature = zeroGradient
+[boundary.top]
+velocity = noSlip
+pressure = zeroGradient
+temperature = fixedValue 300.0
+[boundary.interface]
+velocity = noSlip
+pressure = zeroGradient
+temperature = coupled

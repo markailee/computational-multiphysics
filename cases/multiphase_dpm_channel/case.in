@@ -1,0 +1,54 @@
+mesh = mesh/channel.msh
+output = results/dpm_channel.plt
+physics = flow
+flow_model = incompressible
+density = 1.2
+viscosity = 1.8e-4
+multiphase_model = dpm
+dpm_stokes_drag = false
+dpm_two_way = false
+dpm_wall_mode = reflect
+dpm_restitution = 0.85
+dpm_substeps = 20
+dpm_output = results/dpm_trajectories.csv
+dpm_parcels = fine medium coarse
+dpm.fine.position = 0.05 0.16
+dpm.fine.velocity = 0.5 0.0
+dpm.fine.diameter = 1.5e-4
+dpm.fine.density = 1000.0
+dpm.fine.count = 1
+dpm.medium.position = 0.05 0.16
+dpm.medium.velocity = 0.5 0.0
+dpm.medium.diameter = 3.0e-4
+dpm.medium.density = 1000.0
+dpm.medium.count = 1
+dpm.coarse.position = 0.05 0.16
+dpm.coarse.velocity = 0.5 0.0
+dpm.coarse.diameter = 5.0e-4
+dpm.coarse.density = 1000.0
+dpm.coarse.count = 1
+gravity = 0 -9.81
+time_scheme = backward_euler
+dt = 0.02
+end_time = 1.50
+output_interval = 75
+initial_velocity = 1.0 0.0
+initial_pressure = 0
+velocity_relaxation = 0.7
+pressure_relaxation = 0.3
+maximum_iterations = 250
+tolerance = 1.0e-5
+continuity_tolerance = 1.0e-8
+log_interval = 250
+[boundary.left]
+velocity = parabolic 1.0
+pressure = zeroGradient
+[boundary.right]
+velocity = zeroGradient
+pressure = fixedValue 0
+[boundary.bottom]
+velocity = noSlip
+pressure = zeroGradient
+[boundary.top]
+velocity = noSlip
+pressure = zeroGradient

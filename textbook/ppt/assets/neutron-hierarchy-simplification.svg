@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 375" width="1140" height="375">
+  <defs>
+    <marker id="na" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#137c8b"/>
+    </marker>
+    <marker id="nb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef8354"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="375" rx="12" fill="#f7fafc"/>
+
+  <!-- Level 1: x=16..244 (w=228) -->
+  <rect x="16" y="22" width="228" height="228" rx="10" fill="#0d3f60"/>
+  <text x="130" y="52" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="15.5" font-weight="bold" fill="#ffffff">一般 Boltzmann 方程</text>
+  <text x="130" y="76" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#a8dce5">ψ(r, E, Ω, t) — 7 维相空间</text>
+  <line x1="32" y1="90" x2="228" y2="90" stroke="#2d6b85" stroke-width="1.2"/>
+  <text x="28" y="116" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#ffffff">• 连续能量 E ∈ (0, ∞)</text>
+  <text x="28" y="142" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#ffffff">• 连续方向 Ω ∈ S² (4π)</text>
+  <text x="28" y="168" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#ffffff">• 精确处理强各向异性</text>
+  <text x="28" y="194" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#ffffff">• 耦合 I 组缓发先驱核</text>
+  <text x="28" y="232" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.8" fill="#ffd4be">物理最完整，直接求解代价极高</text>
+
+  <!-- Arrow 1->2: x=244..310 (gap=66, center=277) -->
+  <line x1="250" y1="138" x2="304" y2="138" stroke="#137c8b" stroke-width="2.8" marker-end="url(#na)"/>
+  <text x="277" y="114" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0d6370">能群+角度</text>
+  <text x="277" y="129" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0d6370">离散</text>
+
+  <!-- Level 2: x=310..538 (w=228) -->
+  <rect x="310" y="22" width="228" height="228" rx="10" fill="#e7f1f5" stroke="#137c8b" stroke-width="2.2"/>
+  <text x="424" y="52" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="15.5" font-weight="bold" fill="#0d3f60">多群离散纵标 (S_N)</text>
+  <text x="424" y="76" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#0d6370">ψ_(g,m)(r, t)：G 群 × M 方向</text>
+  <line x1="324" y1="90" x2="524" y2="90" stroke="#9ec3ce" stroke-width="1.2"/>
+  <text x="322" y="116" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• 水平对称 / 积求积组 w_m</text>
+  <text x="322" y="142" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• P₀ / P₁ 各向异性散射矩</text>
+  <text x="322" y="168" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• 迎风 / 二阶受限 MUSCL</text>
+  <text x="322" y="194" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• 无矩阵扫描 + DSA 加速</text>
+  <text x="322" y="232" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.8" font-weight="bold" fill="#0d6370">适用：空腔屏蔽、强毒物、棒分辨</text>
+
+  <!-- Arrow 2->3: x=538..604 (gap=66, center=571) -->
+  <line x1="544" y1="138" x2="598" y2="138" stroke="#137c8b" stroke-width="2.8" marker-end="url(#na)"/>
+  <text x="571" y="114" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0d6370">球谐截断</text>
+  <text x="571" y="129" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0d6370">ℓ ≤ 1</text>
+
+  <!-- Level 3: x=604..828 (w=224) -->
+  <rect x="604" y="22" width="224" height="228" rx="10" fill="#ffffff" stroke="#137c8b" stroke-width="2"/>
+  <text x="716" y="52" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="15.5" font-weight="bold" fill="#0d3f60">P₁ 角矩方程组</text>
+  <text x="716" y="76" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#0d6370">ψ ≈ (φ + 3 Ω·J) / 4π</text>
+  <line x1="618" y1="90" x2="814" y2="90" stroke="#bdccd6" stroke-width="1.2"/>
+  <text x="616" y="118" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• 零阶矩：中子平衡</text>
+  <text x="616" y="142" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#536c7c">  (1/v)∂_t φ + ∇·J + Σ_t φ = S₀</text>
+  <text x="616" y="174" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• 一阶矩：中子流方程</text>
+  <text x="616" y="198" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#536c7c">  (1/v)∂_t J + ⅓∇φ + Σ_tr J = Q₁</text>
+  <text x="616" y="232" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.8" fill="#d66b38">假设角通量仅线性各向异性</text>
+
+  <!-- Arrow 3->4: x=828..896 (gap=68, center=862) -->
+  <line x1="834" y1="138" x2="890" y2="138" stroke="#ef8354" stroke-width="2.8" marker-end="url(#nb)"/>
+  <text x="862" y="112" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.2" font-weight="bold" fill="#d66b38">忽略 ∂J/∂t</text>
+  <text x="862" y="128" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.2" font-weight="bold" fill="#d66b38">且 Q₁ = 0</text>
+
+  <!-- Level 4: x=896..1124 (w=228) -->
+  <rect x="896" y="22" width="228" height="228" rx="10" fill="#fff1e8" stroke="#ef8354" stroke-width="2.2"/>
+  <text x="1010" y="52" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="15.5" font-weight="bold" fill="#a8491f">多群扩散方程</text>
+  <text x="1010" y="76" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#d66b38">J = −D∇φ, D = 1/(3Σ_tr)</text>
+  <line x1="910" y1="90" x2="1110" y2="90" stroke="#f0bda3" stroke-width="1.2"/>
+  <text x="908" y="116" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• 未知量骤减为 G 群标量 φ_g</text>
+  <text x="908" y="142" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• 界面串联调和导纳 D_eff</text>
+  <text x="908" y="168" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• Marshak/返照 Robin 边界</text>
+  <text x="908" y="194" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.8" fill="#183247">• 全堆稳态/瞬态/N–TH 首选</text>
+  <text x="908" y="232" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.8" font-weight="bold" fill="#a8491f">极高效率，但空腔/强吸收区失效</text>
+
+  <!-- Bottom comparison bar -->
+  <rect x="16" y="274" width="1108" height="80" rx="10" fill="#e2eff2" stroke="#137c8b" stroke-width="1.5"/>
+  <text x="38" y="302" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="14.5" font-weight="bold" fill="#0d3f60">关键物理与数值判据（防止模型误用）：</text>
+  <text x="38" y="326" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" fill="#183247">1. 扩散项不是额外物理机制，而是对定向输运 Ω·∇ψ 的闭合适似；  2. 强吸收栅元中扩散低估自屏（单栅元高估 +1150 pcm）；</text>
+  <text x="38" y="346" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" fill="#183247">3. 低密度真空通道中 Σ_tr→0 导致 D→∞（Dog-leg 出口失真近 2 倍），必须采用 S_N 高阶求积（同时关注射线效应）。</text>
+</svg>

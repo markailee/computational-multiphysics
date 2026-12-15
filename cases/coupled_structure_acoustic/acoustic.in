@@ -1,0 +1,18 @@
+physics = acoustic
+acoustic_discretization = median_dual
+mesh = mesh/acoustic.msh
+output = results/acoustic.plt
+density = 1.0
+sound_speed = 2.0
+mean_velocity = 0.0 0.0
+time_scheme = newmark
+initial_condition = zero
+
+[boundary.interface]
+pressure = vibrating
+[boundary.right]
+pressure = rigid
+[boundary.bottom]
+pressure = rigid
+[boundary.top]
+pressure = rigid

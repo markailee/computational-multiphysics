@@ -1,0 +1,42 @@
+mesh = mesh/droplet.msh
+output = results/vof_droplet.plt
+physics = flow
+flow_model = incompressible
+material_model = volume_fraction
+phases = liquid gas
+phase.liquid.density = 100.0
+phase.liquid.viscosity = 1.0
+phase.gas.density = 10.0
+phase.gas.viscosity = 0.5
+multiphase_model = vof
+surface_tension = 1.0
+vof_smoothing_passes = 3
+initial_alpha = 0.0
+alpha_regions = drop
+alpha_region.drop.circle = 0.5 0.5 0.25
+alpha_region.drop.value = 1.0
+time_scheme = steady
+initial_velocity = 0 0
+initial_pressure = 0
+velocity_relaxation = 0.7
+pressure_relaxation = 0.3
+maximum_iterations = 1500
+tolerance = 1.0e-6
+continuity_tolerance = 1.0e-8
+log_interval = 100
+[boundary.left]
+velocity = noSlip
+pressure = zeroGradient
+alpha = zeroGradient
+[boundary.right]
+velocity = noSlip
+pressure = zeroGradient
+alpha = zeroGradient
+[boundary.bottom]
+velocity = noSlip
+pressure = zeroGradient
+alpha = zeroGradient
+[boundary.top]
+velocity = noSlip
+pressure = zeroGradient
+alpha = zeroGradient

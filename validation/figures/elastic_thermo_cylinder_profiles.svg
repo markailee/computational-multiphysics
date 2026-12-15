@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="19">Thermoelastic hollow cylinder radial &amp; hoop stresses (FVM)</text>
+<line x1="85.00" y1="55" x2="85.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="430.00" x2="865" y2="430.00" stroke="#e5e5e5"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.03</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-200</text>
+<line x1="241.00" y1="55" x2="241.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="355.00" x2="865" y2="355.00" stroke="#e5e5e5"/>
+<text x="241.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.22</text>
+<text x="77" y="359.00" text-anchor="end" font-family="sans-serif" font-size="11">-131</text>
+<line x1="397.00" y1="55" x2="397.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="280.00" x2="865" y2="280.00" stroke="#e5e5e5"/>
+<text x="397.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.41</text>
+<text x="77" y="284.00" text-anchor="end" font-family="sans-serif" font-size="11">-62.8</text>
+<line x1="553.00" y1="55" x2="553.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="205.00" x2="865" y2="205.00" stroke="#e5e5e5"/>
+<text x="553.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.59</text>
+<text x="77" y="209.00" text-anchor="end" font-family="sans-serif" font-size="11">5.65</text>
+<line x1="709.00" y1="55" x2="709.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="130.00" x2="865" y2="130.00" stroke="#e5e5e5"/>
+<text x="709.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.78</text>
+<text x="77" y="134.00" text-anchor="end" font-family="sans-serif" font-size="11">74.1</text>
+<line x1="865.00" y1="55" x2="865.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="55.00" x2="865" y2="55.00" stroke="#e5e5e5"/>
+<text x="865.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.97</text>
+<text x="77" y="59.00" text-anchor="end" font-family="sans-serif" font-size="11">142</text>
+<rect x="85" y="55" width="780" height="375" fill="none" stroke="#333"/>
+<polyline points="85.00,217.44 85.00,217.44 136.99,226.95 136.99,226.95 188.99,233.43 188.99,233.43 240.98,237.58 240.98,237.58 292.98,239.91 292.98,239.91 344.98,240.79 344.98,240.79 396.98,240.53 396.98,240.53 448.98,239.38 448.98,239.38 500.98,237.49 500.98,237.49 552.98,235.03 552.98,235.03 604.98,232.11 604.98,232.11 656.99,228.82 656.99,228.82 708.99,225.24 708.99,225.24 760.99,221.42 760.99,221.42 813.00,217.42 813.00,217.42 865.00,213.27 865.00,213.27" fill="none" stroke="#2166ac" stroke-width="1.8"/>
+<polyline points="85.00,217.36 85.00,217.36 136.99,226.88 136.99,226.88 188.99,233.38 188.99,233.38 240.98,237.54 240.98,237.54 292.98,239.87 292.98,239.87 344.98,240.76 344.98,240.76 396.98,240.52 396.98,240.52 448.98,239.37 448.98,239.37 500.98,237.50 500.98,237.50 552.98,235.05 552.98,235.05 604.98,232.14 604.98,232.14 656.99,228.85 656.99,228.85 708.99,225.28 708.99,225.28 760.99,221.47 760.99,221.47 813.00,217.47 813.00,217.47 865.00,213.33 865.00,213.33" fill="none" stroke="#2166ac" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polyline points="85.00,404.14 85.00,404.14 136.99,364.82 136.99,364.82 188.99,330.18 188.99,330.18 240.98,299.37 240.98,299.37 292.98,271.72 292.98,271.72 344.98,246.71 344.98,246.71 396.98,223.95 396.98,223.95 448.98,203.09 448.98,203.09 500.98,183.87 500.98,183.87 552.98,166.08 552.98,166.08 604.98,149.52 604.98,149.52 656.99,134.06 656.99,134.06 708.99,119.56 708.99,119.56 760.99,105.92 760.99,105.92 813.00,93.05 813.00,93.05 865.00,80.86 865.00,80.86" fill="none" stroke="#b2182b" stroke-width="1.8"/>
+<polyline points="85.00,404.10 85.00,404.10 136.99,364.82 136.99,364.82 188.99,330.22 188.99,330.22 240.98,299.43 240.98,299.43 292.98,271.80 292.98,271.80 344.98,246.81 344.98,246.81 396.98,224.06 396.98,224.06 448.98,203.21 448.98,203.21 500.98,184.00 500.98,184.00 552.98,166.22 552.98,166.22 604.98,149.67 604.98,149.67 656.99,134.21 656.99,134.21 708.99,119.72 708.99,119.72 760.99,106.08 760.99,106.08 813.00,93.21 813.00,93.21 865.00,81.02 865.00,81.02" fill="none" stroke="#b2182b" stroke-width="1.8" stroke-dasharray="6 3"/>
+<text x="450.0" y="485" text-anchor="middle" font-family="sans-serif" font-size="14">radius r [m]</text>
+<text x="18" y="250.0" text-anchor="middle" transform="rotate(-90 18 250.0)" font-family="sans-serif" font-size="14">stress [Pa]</text>
+<line x1="655" y1="75" x2="683" y2="75" stroke="#2166ac" stroke-width="2"/>
+<text x="690" y="79" font-family="sans-serif" font-size="12">FVM sigma_rr</text>
+<line x1="655" y1="97" x2="683" y2="97" stroke="#2166ac" stroke-width="2"/>
+<text x="690" y="101" font-family="sans-serif" font-size="12">Exact sigma_rr</text>
+<line x1="655" y1="119" x2="683" y2="119" stroke="#b2182b" stroke-width="2"/>
+<text x="690" y="123" font-family="sans-serif" font-size="12">FVM sigma_tt</text>
+<line x1="655" y1="141" x2="683" y2="141" stroke="#b2182b" stroke-width="2"/>
+<text x="690" y="145" font-family="sans-serif" font-size="12">Exact sigma_tt</text>
+</svg>

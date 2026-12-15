@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 385" width="1120" height="385">
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#137c8b"/>
+    </marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef8354"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="385" rx="12" fill="#f7fafc"/>
+
+  <!-- Box 1: Flow Solver (x=18..286) -->
+  <rect x="18" y="36" width="268" height="248" rx="12" fill="#e7f1f5" stroke="#137c8b" stroke-width="2.2"/>
+  <rect x="18" y="36" width="268" height="44" rx="12" fill="#0d3f60"/>
+  <text x="152" y="64" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="16" font-weight="bold" fill="#ffffff">流体区域 Ω_f (SimpleSolver)</text>
+  <text x="34" y="108" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" font-weight="bold" fill="#0d6370">单元中心 FVM（SIMPLE + 能量）</text>
+  <text x="34" y="136" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 背景流速 U₀(x,y) 与马赫数 M</text>
+  <text x="34" y="162" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 温度场 T(x,y) ⇒ c(T)=√(γRT)</text>
+  <text x="34" y="188" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 近场脉动压力 ∂P/∂t</text>
+  <text x="34" y="214" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 钝体脉动升阻力 F_fluid(t)</text>
+  <text x="34" y="256" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#536c7c">网格独立（可与声学网格非匹配）</text>
+
+  <!-- Box 2: Acoustic Solver (x=426..694) -->
+  <rect x="426" y="36" width="268" height="248" rx="12" fill="#ffffff" stroke="#137c8b" stroke-width="2.6"/>
+  <rect x="426" y="36" width="268" height="44" rx="12" fill="#137c8b"/>
+  <text x="560" y="64" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="16" font-weight="bold" fill="#ffffff">声学区域 Ω_a (AcousticSolver)</text>
+  <text x="442" y="108" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" font-weight="bold" fill="#0d6370">节点中心中位对偶 FVM</text>
+  <text x="442" y="136" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 对流张量 A = I − M⊗M</text>
+  <text x="442" y="162" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 混合项 C_conv + 边界阻尼 C_b</text>
+  <text x="442" y="188" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 零单极子正则化 Curle 偶极子</text>
+  <text x="442" y="214" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 隐式 Newmark / 显式中心差分</text>
+  <text x="442" y="256" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#0d6370" font-weight="bold">• Gauss 点振速积分物理声能 E_a</text>
+
+  <!-- Box 3: Structure Solver (x=834..1102) -->
+  <rect x="834" y="36" width="268" height="248" rx="12" fill="#fff1e8" stroke="#ef8354" stroke-width="2.2"/>
+  <rect x="834" y="36" width="268" height="44" rx="12" fill="#d66b38"/>
+  <text x="968" y="64" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="16" font-weight="bold" fill="#ffffff">结构区域 Ω_s (ElasticSolver)</text>
+  <text x="850" y="108" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" font-weight="bold" fill="#a8491f">节点中心中位对偶 FVM</text>
+  <text x="850" y="136" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• M_s d̈ + C_s ḋ + K_s d = F_s − G_sa p</text>
+  <text x="850" y="162" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 平面应变/平面应力弹性体</text>
+  <text x="850" y="188" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 隐式 Newmark (β=0.25, γ=0.5)</text>
+  <text x="850" y="214" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" fill="#183247">• 机械能 E_s = ½vᵀM_sv + ½dᵀK_sd</text>
+  <text x="850" y="256" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#7a4228">支持与声学域非匹配弯曲界面</text>
+
+  <!-- Gap 1 (x=286..426, width=140, center=356) -->
+  <line x1="292" y1="138" x2="420" y2="138" stroke="#137c8b" stroke-width="2.8" marker-end="url(#a1)"/>
+  <text x="356" y="114" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" font-weight="bold" fill="#0d6370">单向内存体映射</text>
+  <text x="356" y="131" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#183247">(ρ₀, c₀(T), U₀)</text>
+
+  <line x1="292" y1="214" x2="420" y2="214" stroke="#137c8b" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#a1)"/>
+  <text x="356" y="198" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#137c8b">声源：−∂P/∂t</text>
+  <text x="356" y="232" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#137c8b">或 Curle 偶极子</text>
+
+  <!-- Gap 2 (x=694..834, width=140, center=764) -->
+  <line x1="700" y1="134" x2="828" y2="134" stroke="#ef8354" stroke-width="2.8" marker-end="url(#a2)"/>
+  <text x="764" y="106" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.5" font-weight="bold" fill="#d66b38">声压面力 −G_sa p'</text>
+  <text x="764" y="124" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.5" fill="#7a4228">σ_s n_s = −p' n_s</text>
+
+  <line x1="828" y1="214" x2="700" y2="214" stroke="#137c8b" stroke-width="2.8" marker-end="url(#a1)"/>
+  <text x="764" y="190" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" font-weight="bold" fill="#0d6370">法向加速度</text>
+  <text x="764" y="206" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" font-weight="bold" fill="#0d6370">+ρ₀G_saᵀ d̈</text>
+  <text x="764" y="233" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="11.5" fill="#183247">∂p'/∂n_a = +ρ₀ d̈·n_s</text>
+
+  <!-- Bottom Orchestrator Bar -->
+  <rect x="18" y="308" width="1084" height="58" rx="10" fill="#e2eff2" stroke="#137c8b" stroke-width="1.6"/>
+  <text x="560" y="333" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="15.5" font-weight="bold" fill="#0d3f60">CoupledSolver 统一多区域协调器：InterfaceMapper（重叠段虚功守恒映射）+ 状态回滚 + Aitken 动态松弛</text>
+  <text x="560" y="354" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" fill="#536c7c">同一时间层内收敛至界面力平衡与运动连续 ⇒ 消除附加质量发散并保持总物理能量 E_s + E_a 守恒</text>
+</svg>

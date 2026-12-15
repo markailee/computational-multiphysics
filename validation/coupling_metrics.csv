@@ -1,0 +1,8 @@
+coupling,case,metric,numerical,reference,relative_error,conservation_error,iterations,notes
+flow_heat,cht_matching_exact,interface_T_and_Q,379.9999494686,380.0,1.3297736843828476e-07,1.823815791555e-08,134,"Qs=640.002 W (exact 640 W, err 0.000%)"
+flow_heat,cht_nonmatching_convection,flux_conservation_and_continuity,710.7020940474,710.7020940474,0.013390222653000024,4.478995465001e-15,131,T_if rises 359.35K -> 380.00K; max |Tf-Ts|=1.339K
+flow_structure,ale_channel_fsi,inlet_dp_and_force_balance,3.58737117428832,3.59318893353516,0.0016191075266159807,0.0,7,max|u|=1.1062e-02 m; ALE softens dp 3.593 -> 3.587 Pa
+flow_acoustic,uniform_convected_wave,convected_wave_l2,0.01043906205582517,0.0,0.01043906205582517,0.0,1,In-memory flow(40x8) -> acoustic(80x16 mixed) M=0.3
+flow_acoustic,poiseuille_shear_refraction,mean_convection_and_pridmore_brown_refraction,2.75,2.875,0.043478260869565216,0.0,1,shift +0.250m vs stationary 2.5m; Pridmore-Brown p_wall/p_center=1.874
+structure_acoustic,coupled_bar_cavity_vibroacoustics,coupled_eigenfrequency_and_energy,4.571274046542179,4.543741513730206,0.006059440821793169,0.012651314719649443,3,Vacuum w=4.7124 -> coupled w=4.5713 (exact 4.5437); max Ea/E0=0.428; Es+Ea drift=1.27e-02; Es+W drift=7.22e-05
+flow_heat_structure,heated_channel_thermoelastic_ftsi,outlet_thermoelastic_lift_m,0.02962352731799,0.0296409427053698,0.0005875449898105514,1.561758137251e-15,5,"meanT=375.95 K, disp_res=5.47e-08, CHT imbal=1.56e-15, FSI force err=0.00e+00, uy 26.03->29.62 mm"

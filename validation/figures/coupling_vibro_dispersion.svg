@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">Structure-Acoustic Exact Coupled Dispersion Relation vs. Numerical Eigenfrequency</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">3.6</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-9.994</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">3.92</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">-5.406</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4.24</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">-0.8176</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4.56</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">3.77</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4.88</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">8.358</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">5.2</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">12.95</text>
+<line x1="641.19" y1="58" x2="641.19" y2="430" stroke="#762a83" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="645.19" y="74" font-family="sans-serif" font-size="10.5" fill="#762a83">Vacuum mode w_vac = 4.7124</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,86.37 90.00,88.41 95.00,90.44 100.00,92.47 105.00,94.49 110.00,96.51 115.00,98.52 120.00,100.53 125.00,102.54 130.00,104.54 135.00,106.54 140.00,108.53 145.00,110.53 150.00,112.51 155.00,114.50 160.00,116.48 165.00,118.45 170.00,120.43 175.00,122.40 180.00,124.37 185.00,126.33 190.00,128.29 195.00,130.25 200.00,132.20 205.00,134.16 210.00,136.10 215.00,138.05 220.00,139.99 225.00,141.94 230.00,143.87 235.00,145.81 240.00,147.74 245.00,149.67 250.00,151.60 255.00,153.53 260.00,155.45 265.00,157.37 270.00,159.29 275.00,161.21 280.00,163.13 285.00,165.04 290.00,166.95 295.00,168.86 300.00,170.77 305.00,172.68 310.00,174.58 315.00,176.49 320.00,178.39 325.00,180.29 330.00,182.19 335.00,184.08 340.00,185.98 345.00,187.88 350.00,189.77 355.00,191.66 360.00,193.56 365.00,195.45 370.00,197.34 375.00,199.23 380.00,201.11 385.00,203.00 390.00,204.89 395.00,206.78 400.00,208.66 405.00,210.55 410.00,212.43 415.00,214.32 420.00,216.20 425.00,218.09 430.00,219.97 435.00,221.86 440.00,223.74 445.00,225.62 450.00,227.51 455.00,229.39 460.00,231.28 465.00,233.16 470.00,235.05 475.00,236.93 480.00,238.82 485.00,240.71 490.00,242.60 495.00,244.48 500.00,246.37 505.00,248.26 510.00,250.15 515.00,252.05 520.00,253.94 525.00,255.83 530.00,257.73 535.00,259.63 540.00,261.52 545.00,263.42 550.00,265.33 555.00,267.23 560.00,269.13 565.00,271.04 570.00,272.95 575.00,274.86 580.00,276.77 585.00,278.69 590.00,280.60 595.00,282.52 600.00,284.44 605.00,286.37 610.00,288.29 615.00,290.22 620.00,292.15 625.00,294.09 630.00,296.02 635.00,297.97 640.00,299.91 645.00,301.86 650.00,303.81 655.00,305.76 660.00,307.72 665.00,309.68 670.00,311.64 675.00,313.61 680.00,315.58 685.00,317.56 690.00,319.54 695.00,321.52 700.00,323.51 705.00,325.51 710.00,327.51 715.00,329.51 720.00,331.52 725.00,333.53 730.00,335.55 735.00,337.57 740.00,339.60 745.00,341.64 750.00,343.68 755.00,345.73 760.00,347.78 765.00,349.84 770.00,351.90 775.00,353.97 780.00,356.05 785.00,358.14 790.00,360.23 795.00,362.33 800.00,364.44 805.00,366.56 810.00,368.68 815.00,370.81 820.00,372.95 825.00,375.10 830.00,377.26 835.00,379.42 840.00,381.60 845.00,383.78 850.00,385.97 855.00,388.18 860.00,390.39 865.00,392.62 870.00,394.85 875.00,397.10 880.00,399.36 885.00,401.63" fill="none" stroke="#2166ac" stroke-width="2.2"/>
+<polyline points="85.00,267.94 885.00,267.94" fill="none" stroke="#666666" stroke-width="1.3" stroke-dasharray="4 3"/>
+<polyline points="556.87,267.94" fill="none" stroke="#1b9e77" stroke-width="2.0"/>
+<circle cx="556.87" cy="267.94" r="4.0" fill="#1b9e77" stroke="white" stroke-width="1"/>
+<polyline points="570.64,273.19" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<circle cx="570.64" cy="273.19" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">angular frequency w [rad/s]</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">D(w) [Pa*s/m]</text>
+<rect x="441" y="70" width="430" height="100" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="451" y1="87" x2="477" y2="87" stroke="#2166ac" stroke-width="2.2"/>
+<text x="485" y="91" font-family="sans-serif" font-size="11.5" fill="#222">Exact dispersion D(w) = Z_s cot(w L_s/c_s) + Z_a cot(w L_a/c_a)</text>
+<line x1="451" y1="108" x2="477" y2="108" stroke="#666666" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="485" y="112" font-family="sans-serif" font-size="11.5" fill="#222">Zero crossing D(w) = 0</text>
+<line x1="451" y1="129" x2="477" y2="129" stroke="#1b9e77" stroke-width="2.2"/>
+<circle cx="464" cy="129" r="3.5" fill="#1b9e77" stroke="white" stroke-width="0.8"/>
+<text x="485" y="133" font-family="sans-serif" font-size="11.5" fill="#222">Exact coupled root w_ex = 4.5437 rad/s</text>
+<line x1="451" y1="150" x2="477" y2="150" stroke="#b2182b" stroke-width="2.2"/>
+<circle cx="464" cy="150" r="3.5" fill="#b2182b" stroke="white" stroke-width="0.8"/>
+<text x="485" y="154" font-family="sans-serif" font-size="11.5" fill="#222">Numerical Newmark-Newmark w_num = 4.5713 rad/s (0.61% err)</text>
+</svg>

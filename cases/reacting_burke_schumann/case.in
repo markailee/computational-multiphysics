@@ -1,0 +1,104 @@
+physics = flow
+flow_model = compressible
+material_model = ideal_gas_mixture
+species_model = transport
+flow_coupling = compressible
+chemistry_model = finite_rate
+reactions = BS_fast
+mesh = mesh/burke_schumann.msh
+output = results/burke_schumann.plt
+
+time_scheme = steady
+gradient = least_squares
+gradient_limiter = barth_jespersen
+viscous_dissipation = false
+
+species = F O P N2
+diffusion_model = constant
+enthalpy_reference_temperature = 300.0
+initial_mass_fractions = 0.0 0.2 0.0 0.8
+initial_velocity = 0.5 0.0
+initial_pressure = 101325.0
+initial_temperature = 300.0
+
+velocity_relaxation = 0.5
+pressure_relaxation = 0.1
+energy_relaxation = 0.6
+species_relaxation = 0.6
+maximum_iterations = 3000
+tolerance = 1.0e-5
+species_tolerance = 1.0e-6
+energy_tolerance = 1.0e-4
+density_tolerance = 1.0e-5
+continuity_tolerance = 1.0e-8
+log_interval = 200
+
+[species.F]
+molar_mass = 0.028
+viscosity = 1.8e-5
+thermal_conductivity = 0.0568707831
+specific_heat = 1000.0
+formation_enthalpy = 0.0
+diffusivity = 5.0e-5
+
+[species.O]
+molar_mass = 0.028
+viscosity = 1.8e-5
+thermal_conductivity = 0.0568707831
+specific_heat = 1000.0
+formation_enthalpy = 0.0
+diffusivity = 5.0e-5
+
+[species.P]
+molar_mass = 0.028
+viscosity = 1.8e-5
+thermal_conductivity = 0.0568707831
+specific_heat = 1000.0
+formation_enthalpy = -2.0e4
+diffusivity = 5.0e-5
+
+[species.N2]
+molar_mass = 0.028
+viscosity = 1.8e-5
+thermal_conductivity = 0.0568707831
+specific_heat = 1000.0
+formation_enthalpy = 0.0
+diffusivity = 5.0e-5
+
+[reaction.BS_fast]
+reactants = F:1 O:1
+products = P:2
+reversible = false
+A = 5.0e3
+b = 0.0
+Ea = 0.0
+
+[boundary.fuel_inlet]
+velocity = fixedValue 0.5 0.0
+pressure = zeroGradient
+temperature = fixedValue 300.0
+mass_fractions = fixedValue 0.2 0.0 0.0 0.8
+
+[boundary.air_inlet]
+velocity = fixedValue 0.5 0.0
+pressure = zeroGradient
+temperature = fixedValue 300.0
+mass_fractions = fixedValue 0.0 0.2 0.0 0.8
+
+[boundary.outlet]
+velocity = zeroGradient
+pressure = fixedValue 101325.0
+temperature = zeroGradient
+mass_fractions = zeroGradient
+
+[boundary.symmetry]
+velocity = slip
+pressure = zeroGradient
+temperature = adiabatic
+mass_fractions = zeroGradient
+
+[boundary.wall]
+velocity = slip
+pressure = zeroGradient
+temperature = adiabatic
+mass_fractions = zeroGradient

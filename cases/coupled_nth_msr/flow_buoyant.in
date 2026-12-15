@@ -1,0 +1,39 @@
+physics = flow
+flow_model = boussinesq
+mesh = mesh/cavity.msh
+output = results/flow.plt
+time_scheme = steady
+density = 2000.0
+viscosity = 50.0
+specific_heat = 3075.0
+thermal_conductivity = 0.5
+thermal_expansion = 2.0e-4
+reference_temperature = 900.0
+initial_temperature = 900.0
+gravity = 0.0 -9.81
+volumetric_heat_sink = 1.0e6
+volumetric_heat_sink_temperature = 900.0
+velocity_relaxation = 0.6
+pressure_relaxation = 0.3
+energy_relaxation = 0.85
+energy_second_order = false
+gradient_limiter = barth_jespersen
+tolerance = 1.0e-7
+continuity_tolerance = 1.0e-8
+
+[boundary.left]
+velocity = noSlip
+pressure = zeroGradient
+temperature = adiabatic
+[boundary.right]
+velocity = noSlip
+pressure = zeroGradient
+temperature = adiabatic
+[boundary.bottom]
+velocity = noSlip
+pressure = zeroGradient
+temperature = adiabatic
+[boundary.top]
+velocity = fixedValue 0.5 0.0
+pressure = zeroGradient
+temperature = adiabatic

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#176b87"/></marker>
+    <marker id="arrowHot" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#c45a2a"/></marker>
+    <style>
+      .title{font:700 30px 'Microsoft YaHei',sans-serif;fill:#123b52}.subtitle{font:18px 'Microsoft YaHei',sans-serif;fill:#526b78}
+      .box{fill:#f7fbfd;stroke:#176b87;stroke-width:2.5;rx:16}.hot{fill:#fff7f0;stroke:#c45a2a;stroke-width:2.5;rx:16}
+      .head{font:700 24px 'Microsoft YaHei',sans-serif;fill:#123b52}.txt{font:19px 'Microsoft YaHei',sans-serif;fill:#183b4d}.small{font:17px 'Microsoft YaHei',sans-serif;fill:#365766}
+      .arrow{fill:none;stroke:#176b87;stroke-width:3;marker-end:url(#arrow)}.heat{fill:none;stroke:#c45a2a;stroke-width:3;marker-end:url(#arrowHot)}
+      .label{font:18px 'Microsoft YaHei',sans-serif;fill:#123b52}.foot{fill:#eaf4f6;stroke:#a7cbd4;stroke-width:1.5;rx:12}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <text x="600" y="48" text-anchor="middle" class="title">第6.2章　流—热—固耦合：热量、机械载荷与几何反馈</text>
+  <text x="600" y="80" text-anchor="middle" class="subtitle">共轭传热决定温度，温度产生热应变，结构变形又改变流道与传热界面</text>
+
+  <rect x="45" y="170" width="310" height="235" class="box"/>
+  <text x="200" y="210" text-anchor="middle" class="head">流体 + 能量 Ωf</text>
+  <text x="72" y="250" class="txt">SimpleSolver + EnergyModel</text>
+  <text x="72" y="286" class="txt">U, P, Tf</text>
+  <text x="72" y="322" class="small">对流带走热量；流体压力与黏性力</text>
+  <text x="72" y="350" class="small">共同形成 Cauchy 总面力</text>
+  <text x="72" y="378" class="small">ALE：更新 U − Ug 与扫过体积</text>
+
+  <rect x="445" y="170" width="310" height="235" class="hot"/>
+  <text x="600" y="210" text-anchor="middle" class="head">固体导热 ΩT,s</text>
+  <text x="472" y="250" class="txt">SolidHeatSolver：Ts</text>
+  <text x="472" y="286" class="txt">ρs cp,s ∂Ts/∂t = ∇·(ks∇Ts) + Qs</text>
+  <text x="472" y="322" class="small">界面温度连续、法向热流守恒</text>
+  <text x="472" y="350" class="small">非匹配面按重叠段逐段消元</text>
+  <text x="472" y="378" class="small">热导率采用串联热阻/调和导纳</text>
+
+  <rect x="845" y="170" width="310" height="235" class="box"/>
+  <text x="1000" y="210" text-anchor="middle" class="head">热弹性结构 Ωs</text>
+  <text x="872" y="250" class="txt">ElasticSolver：d, σ</text>
+  <text x="872" y="286" class="txt">σ = C : (ε − εth)</text>
+  <text x="872" y="322" class="txt">εth = αT(T − Tref) I</text>
+  <text x="872" y="358" class="small">热载荷 + 流体机械载荷 + 约束</text>
+  <text x="872" y="386" class="small">自由均匀膨胀不应产生虚假应力</text>
+
+  <path d="M355 245 L445 245" class="heat"/>
+  <text x="400" y="220" text-anchor="middle" class="label">Tf, hf</text>
+  <path d="M445 295 L355 295" class="arrow"/>
+  <text x="400" y="326" text-anchor="middle" class="label">TΓ, qΓ</text>
+  <text x="400" y="145" text-anchor="middle" class="label">CHT 双向热耦合</text>
+
+  <path d="M755 245 L845 245" class="heat"/>
+  <text x="800" y="220" text-anchor="middle" class="label">Ts → 节点温度</text>
+  <path d="M355 365 C550 490 750 480 900 405" class="arrow"/>
+  <text x="610" y="475" text-anchor="middle" class="label">流体总面力 → 结构节点力</text>
+
+  <path d="M1000 405 C1000 545 650 555 570 405" class="arrow"/>
+  <text x="835" y="548" text-anchor="middle" class="label">dΓ → 流体与固热网格协同变形</text>
+  <path d="M945 405 C900 500 510 520 250 405" class="arrow"/>
+  <text x="480" y="535" text-anchor="middle" class="label">dΓ → ALE 几何反馈</text>
+
+  <rect x="70" y="585" width="1060" height="75" class="foot"/>
+  <text x="600" y="616" text-anchor="middle" class="head">同一时间层：流场/能量 → 固体导热 → 热弹性结构 → 双域网格更新 → 界面残差检查</text>
+  <text x="600" y="646" text-anchor="middle" class="txt">验收：Qs + Qf = 0，总力与虚功一致，GCL 成立，自由热膨胀无虚假应力</text>
+  <text x="600" y="687" text-anchor="middle" class="subtitle">强导热比采用调和热导消元；强几何反馈采用回滚、Picard 子迭代与 Aitken 松弛</text>
+</svg>

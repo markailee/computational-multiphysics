@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500">
+<rect width="1100" height="500" rx="24" fill="#f5f8fb"/>
+<text x="550" y="44" text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="28" font-weight="700" fill="#123b5d">共享节点位移 / 声压：在原单元上构造 C⁰ 场</text>
+<g stroke="#123b5d" stroke-width="4" fill="#e7f1f5">
+<path d="M100 360 L100 130 L330 100 L360 330 Z"/>
+<path d="M330 100 L560 140 L590 370 L360 330 Z" fill="#fff1e8"/>
+</g>
+<g fill="#137c8b" stroke="#ffffff" stroke-width="3">
+<circle cx="100" cy="360" r="13"/><circle cx="100" cy="130" r="13"/>
+<circle cx="330" cy="100" r="13"/><circle cx="360" cy="330" r="13"/>
+<circle cx="560" cy="140" r="13"/><circle cx="590" cy="370" r="13"/>
+</g>
+<g font-family="Arial,Microsoft YaHei,sans-serif" font-size="24" fill="#123b5d">
+<text x="65" y="390">u₁</text><text x="300" y="82">u₂</text><text x="330" y="365">u₃</text>
+<text x="130" y="240" font-size="28" font-weight="700">Ω₁</text><text x="455" y="255" font-size="28" font-weight="700">Ω₂</text>
+<text x="280" y="440" font-size="22">公共边：两侧使用同一个 u₂、u₃</text>
+</g>
+<path d="M645 250 H715" stroke="#ef8354" stroke-width="6" marker-end="url(#arrow)"/>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#ef8354"/></marker></defs>
+<rect x="750" y="105" width="295" height="285" rx="18" fill="#ffffff" stroke="#b7c9d6" stroke-width="2"/>
+<text x="897" y="150" text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="25" font-weight="700" fill="#123b5d">单元形函数拼接</text>
+<path d="M790 310 L860 210 L930 275 L1005 175" fill="none" stroke="#137c8b" stroke-width="6"/>
+<path d="M790 330 H1005" stroke="#9fb3c2" stroke-width="2" stroke-dasharray="7 6"/>
+<g fill="#137c8b" stroke="#fff" stroke-width="2"><circle cx="860" cy="210" r="10"/><circle cx="930" cy="275" r="10"/></g>
+<text x="897" y="360" text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="26" font-weight="700" fill="#137c8b">u ∈ C⁰(Ω)</text>
+<text x="550" y="480" text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="21" fill="#4d6678">只需要原网格和共享节点；不构造任何对偶控制体</text>
+</svg>

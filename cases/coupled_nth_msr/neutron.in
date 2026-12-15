@@ -1,0 +1,43 @@
+physics = neutron
+neutron_model = diffusion
+neutron_problem = eigenvalue
+mesh = mesh/cavity.msh
+output = results/neutron.plt
+energy_groups = 6
+materials = salt
+default_material = salt
+target_power = 1.0e9
+tolerance = 1.0e-9
+eigen_tolerance = 1.0e-10
+balance_tolerance = 1.0e-7
+maximum_iterations = 400
+linear_tolerance = 1.0e-11
+linear_solver = gmres
+preconditioner = ilu
+precursor_scheme = central
+
+neutron_velocity = 24977083.5 13516326.4 3820468.54 1494165.28 641663.191 235592.35
+delayed_beta = 2.33102e-4 1.03262e-3 6.81878e-4 1.37726e-3 2.14493e-3 6.40917e-4 6.05805e-4 1.66016e-4
+delayed_lambda = 1.24667e-2 2.82917e-2 4.25244e-2 1.33042e-1 2.92467e-1 6.66488e-1 1.63478 3.55460
+delayed_chi = 0.00430325 0.387734 0.581848 0.0227947 0.0028913 0.000428935
+
+[material.salt]
+sigma_absorption = 0.054736866 0.16473252 0.335069625 0.559668631 1.25895 3.4333
+nu_sigma_fission = 0.317806118 0.276630468 0.370391448 0.627729601 1.30504206 3.52626536
+sigma_fission = 0.111309 0.108682 0.152219 0.25819 0.536326 1.44917
+energy_release = 3.240722e-11 3.240722e-11 3.240722e-11 3.240722e-11 3.240722e-11 3.240722e-11
+chi = 0.353812 0.523642 0.121033 0.00135457 0.000151226 7.37236e-06
+diffusion_coefficient = 0.0280064 0.0184021 0.011311 0.0144786 0.013975 0.0128252
+scattering = 10.8476 0 0 0 0 0 5.23316 18.3666 0 0 0 0 0.401805 3.19138 29.8293 0 0 0 0.0109869 0.00234218 1.6347 21.7472 0 0 0.0025329 0.000225259 0.00170575 1.90243 22.7173 0 0.000378334 2.00405e-05 0.000124625 1.36858e-06 1.05885 23.7826
+feedback_model = msr_log_density
+reference_temperature = 900.0
+thermal_expansion = 2.0e-4
+
+[boundary.left]
+neutron = vacuum
+[boundary.right]
+neutron = vacuum
+[boundary.bottom]
+neutron = vacuum
+[boundary.top]
+neutron = vacuum

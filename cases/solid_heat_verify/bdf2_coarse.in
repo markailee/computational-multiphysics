@@ -1,0 +1,22 @@
+physics = solid_heat
+mesh = mesh/slab.msh
+output = results/bdf2_coarse.plt
+density = 1.0
+heat_capacity = 1.0
+conductivity = 0.05
+time_scheme = bdf2
+dt = 0.05
+end_time = 1.0
+output_interval = 1000
+initial_temperature = 300.0
+temperature_relaxation = 1.0
+tolerance = 1.0e-11
+maximum_iterations = 30
+[boundary.left]
+temperature = fixedValue 400.0
+[boundary.right]
+temperature = fixedValue 400.0
+[boundary.bottom]
+temperature = zeroGradient
+[boundary.top]
+temperature = zeroGradient

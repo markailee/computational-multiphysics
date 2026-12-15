@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">2D PWR Axial Power Tilting Under Doppler + Moderator Density Feedback</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.025</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.07404</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.415</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">0.2818</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.805</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">0.6377</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.195</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">0.9936</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.585</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">1.349</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.975</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">1.705</text>
+<line x1="485.00" y1="58" x2="485.00" y2="430" stroke="#555" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="489.00" y="74" font-family="sans-serif" font-size="10.5" fill="#555">Core midplane z = 1.0 m</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,401.63 105.51,375.92 126.03,350.45 146.54,325.38 167.05,300.86 187.56,277.03 208.08,254.06 228.59,232.07 249.10,211.21 269.62,191.60 290.13,173.37 310.64,156.62 331.15,141.47 351.67,127.99 372.18,116.29 392.69,106.42 413.21,98.45 433.72,92.43 454.23,88.40 474.74,86.37 495.26,86.37 515.77,88.40 536.28,92.43 556.79,98.45 577.31,106.42 597.82,116.29 618.33,127.99 638.85,141.47 659.36,156.62 679.87,173.37 700.38,191.60 720.90,211.21 741.41,232.07 761.92,254.06 782.44,277.03 802.95,300.86 823.46,325.38 843.97,350.45 864.49,375.92 885.00,401.63" fill="none" stroke="#1b9e77" stroke-width="2.0" stroke-dasharray="6 3"/>
+<polyline points="85.00,392.05 105.51,365.83 126.03,341.38 146.54,317.65 167.05,294.53 187.56,272.13 208.08,250.56 228.59,229.95 249.10,210.43 269.62,192.10 290.13,175.08 310.64,159.46 331.15,145.34 351.67,132.80 372.18,121.91 392.69,112.73 413.21,105.32 433.72,99.73 454.23,95.98 474.74,94.11 495.26,94.11 515.77,95.98 536.28,99.73 556.79,105.32 577.31,112.73 597.82,121.91 618.33,132.80 638.85,145.34 659.36,159.46 679.87,175.08 700.38,192.10 720.90,210.43 741.41,229.95 761.92,250.56 782.44,272.13 802.95,294.53 823.46,317.65 843.97,341.38 864.49,365.83 885.00,392.05" fill="none" stroke="#2166ac" stroke-width="2.0" stroke-dasharray="3 2"/>
+<polyline points="85.00,389.69 105.51,360.84 126.03,334.17 146.54,308.57 167.05,283.99 187.56,260.57 208.08,238.45 228.59,217.73 249.10,198.51 269.62,180.89 290.13,165.00 310.64,150.77 331.15,138.25 351.67,127.47 372.18,118.46 392.69,111.22 413.21,105.73 433.72,101.96 454.23,99.91 474.74,99.55 495.26,100.92 515.77,103.90 536.28,108.47 556.79,114.63 577.31,122.34 597.82,131.58 618.33,142.28 638.85,154.43 659.36,167.96 679.87,182.84 700.38,199.01 720.90,216.40 741.41,234.97 761.92,254.63 782.44,275.29 802.95,296.85 823.46,319.23 843.97,342.34 864.49,366.27 885.00,392.12" fill="none" stroke="#ef8a62" stroke-width="2.0"/>
+<polyline points="85.00,387.33 105.51,355.86 126.03,327.02 146.54,299.64 167.05,273.72 187.56,249.42 208.08,226.87 228.59,206.14 249.10,187.31 269.62,170.45 290.13,155.68 310.64,142.78 331.15,131.75 351.67,122.58 372.18,115.25 392.69,109.73 413.21,105.93 433.72,103.76 454.23,103.18 474.74,104.18 495.26,106.75 515.77,110.72 536.28,116.08 556.79,122.82 577.31,130.90 597.82,140.30 618.33,150.98 638.85,162.91 659.36,176.07 679.87,190.43 700.38,205.96 720.90,222.61 741.41,240.38 761.92,259.22 782.44,279.05 802.95,299.79 823.46,321.39 843.97,343.78 864.49,367.07 885.00,392.36" fill="none" stroke="#b2182b" stroke-width="2.3"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">axial elevation z [m]   (inlet z = 0  -&gt;  outlet z = 2.0 m)</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">normalized axial power P(z) / P_avg</text>
+<rect x="99" y="318" width="430" height="100" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="109" y1="335" x2="135" y2="335" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="143" y="339" font-family="sans-serif" font-size="11.5" fill="#222">Analytical uncoupled cosine (pi/2)*sin(pi*z/H) (AO = 0.000)</text>
+<line x1="109" y1="356" x2="135" y2="356" stroke="#2166ac" stroke-width="2.2" stroke-dasharray="3 2"/>
+<text x="143" y="360" font-family="sans-serif" font-size="11.5" fill="#222">Uncoupled 2-group diffusion (AO = +0.00000)</text>
+<line x1="109" y1="377" x2="135" y2="377" stroke="#ef8a62" stroke-width="2.2"/>
+<text x="143" y="381" font-family="sans-serif" font-size="11.5" fill="#222">Coupled PWR 375 kW/m (AO = -0.0281, drho = -778 pcm)</text>
+<line x1="109" y1="398" x2="135" y2="398" stroke="#b2182b" stroke-width="2.2"/>
+<text x="143" y="402" font-family="sans-serif" font-size="11.5" fill="#222">Coupled PWR 750 kW/m (AO = -0.0551, drho = -1531 pcm)</text>
+</svg>

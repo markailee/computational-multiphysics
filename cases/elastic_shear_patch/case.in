@@ -1,0 +1,26 @@
+physics = elastic
+elastic_discretization = median_dual
+mesh = ../elastic_patch/mesh/mixed.msh
+output = results/shear.plt
+time_scheme = steady
+youngs_modulus = 200000.0
+poisson_ratio = 0.25
+density = 1000.0
+thickness = 1.0
+plane_condition = plane_stress
+linear_tolerance = 1.0e-12
+linear_absolute_tolerance = 1.0e-14
+
+[boundary.left]
+displacement = free
+traction = 0.0 -500.0
+[boundary.pin]
+displacement = clamped
+[boundary.bottom]
+displacement = clamped
+[boundary.top]
+displacement = free
+traction = 500.0 0.0
+[boundary.right]
+displacement = free
+traction = 0.0 500.0

@@ -1,0 +1,33 @@
+physics = elastic
+elastic_discretization = median_dual
+mesh = mesh/bar.msh
+output = results/damped_sub.plt
+time_scheme = newmark
+youngs_modulus = 100.0
+poisson_ratio = 0.25
+density = 1.0
+thickness = 1.0
+plane_condition = plane_strain
+rayleigh_mass = 0.6
+rayleigh_stiffness = 0.008
+load_time_function = harmonic
+load_frequency = 0.82158383625774911
+dt = 0.020286020648339488
+end_time = 19.474579822405907
+elastic_ksp = preonly
+elastic_pc = lu
+probe_position = 2.0 0.25
+output_interval = 960
+log_interval = 240
+
+[boundary.left]
+displacement = clamped
+[boundary.right]
+displacement = free
+traction = 0.1 0.0
+[boundary.pin]
+displacement = rollerY
+[boundary.bottom]
+displacement = rollerY
+[boundary.top]
+displacement = rollerY

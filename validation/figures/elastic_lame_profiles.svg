@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="19">Lame cylinder radial and hoop stress</text>
+<line x1="85.00" y1="55" x2="85.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="430.00" x2="865" y2="430.00" stroke="#e5e5e5"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-1.19</text>
+<line x1="241.00" y1="55" x2="241.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="355.00" x2="865" y2="355.00" stroke="#e5e5e5"/>
+<text x="241.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.2</text>
+<text x="77" y="359.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.635</text>
+<line x1="397.00" y1="55" x2="397.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="280.00" x2="865" y2="280.00" stroke="#e5e5e5"/>
+<text x="397.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.4</text>
+<text x="77" y="284.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.0784</text>
+<line x1="553.00" y1="55" x2="553.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="205.00" x2="865" y2="205.00" stroke="#e5e5e5"/>
+<text x="553.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.6</text>
+<text x="77" y="209.00" text-anchor="end" font-family="sans-serif" font-size="11">0.478</text>
+<line x1="709.00" y1="55" x2="709.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="130.00" x2="865" y2="130.00" stroke="#e5e5e5"/>
+<text x="709.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.8</text>
+<text x="77" y="134.00" text-anchor="end" font-family="sans-serif" font-size="11">1.04</text>
+<line x1="865.00" y1="55" x2="865.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="55.00" x2="865" y2="55.00" stroke="#e5e5e5"/>
+<text x="865.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2</text>
+<text x="77" y="59.00" text-anchor="end" font-family="sans-serif" font-size="11">1.59</text>
+<rect x="85" y="55" width="780" height="375" fill="none" stroke="#333"/>
+<polyline points="85.00,394.19 133.75,385.53 182.50,370.07 231.25,356.99 280.00,345.82 328.75,336.21 377.50,327.88 426.25,320.62 475.00,314.24 523.75,308.62 572.50,303.63 621.25,299.18 670.00,295.21 718.75,291.63 767.50,288.41 816.25,285.50 865.00,284.13" fill="none" stroke="#2166ac" stroke-width="1.8"/>
+<polyline points="85.00,90.76 133.75,99.43 182.50,114.89 231.25,127.98 280.00,139.15 328.75,148.77 377.50,157.10 426.25,164.37 475.00,170.75 523.75,176.37 572.50,181.37 621.25,185.81 670.00,189.79 718.75,193.36 767.50,196.59 816.25,199.50 865.00,200.87" fill="none" stroke="#ef8a62" stroke-width="1.8"/>
+<polyline points="85.00,404.14 133.75,385.68 182.50,370.21 231.25,357.12 280.00,345.95 328.75,336.33 377.50,327.99 426.25,320.72 475.00,314.34 523.75,308.71 572.50,303.71 621.25,299.26 670.00,295.28 718.75,291.70 767.50,288.48 816.25,285.56 865.00,282.91" fill="none" stroke="#2166ac" stroke-width="1.8" stroke-dasharray="6 3"/>
+<polyline points="85.00,80.86 133.75,99.32 182.50,114.79 231.25,127.88 280.00,139.05 328.75,148.67 377.50,157.01 426.25,164.28 475.00,170.66 523.75,176.29 572.50,181.29 621.25,185.74 670.00,189.72 718.75,193.30 767.50,196.52 816.25,199.44 865.00,202.09" fill="none" stroke="#b2182b" stroke-width="1.8" stroke-dasharray="3 2"/>
+<text x="450.0" y="485" text-anchor="middle" font-family="sans-serif" font-size="14">radius r [m]</text>
+<text x="18" y="250.0" text-anchor="middle" transform="rotate(-90 18 250.0)" font-family="sans-serif" font-size="14">stress [kPa]</text>
+<line x1="105" y1="75" x2="133" y2="75" stroke="#2166ac" stroke-width="2"/>
+<text x="140" y="79" font-family="sans-serif" font-size="12">Numerical sigma_rr</text>
+<line x1="105" y1="97" x2="133" y2="97" stroke="#ef8a62" stroke-width="2"/>
+<text x="140" y="101" font-family="sans-serif" font-size="12">Numerical sigma_theta</text>
+<line x1="105" y1="119" x2="133" y2="119" stroke="#2166ac" stroke-width="2"/>
+<text x="140" y="123" font-family="sans-serif" font-size="12">Exact sigma_rr</text>
+<line x1="105" y1="141" x2="133" y2="141" stroke="#b2182b" stroke-width="2"/>
+<text x="140" y="145" font-family="sans-serif" font-size="12">Exact sigma_theta</text>
+</svg>

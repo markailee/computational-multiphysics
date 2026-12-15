@@ -1,0 +1,23 @@
+physics = acoustic
+acoustic_discretization = median_dual
+mesh = mesh/acoustic_uniform.msh
+output = results/acoustic_uniform.plt
+density = 1.0
+sound_speed = 1.0
+mean_velocity = 0.3 0.0
+time_scheme = newmark
+dt = 0.0048076923076923071
+end_time = 0.76923076923076916
+initial_condition = plane_wave
+initial_amplitude = 1.0
+wave_direction = 1.0 0.0
+wave_number = 6.283185307179586
+
+[boundary.left]
+pressure = planeWave
+[boundary.right]
+pressure = planeWave
+[boundary.bottom]
+pressure = rigid
+[boundary.top]
+pressure = rigid

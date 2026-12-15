@@ -1,0 +1,30 @@
+physics = flow
+mesh = mesh/box.msh
+output = results/flow_bdf2.plt
+flow_model = incompressible
+density = 1.0
+viscosity = 0.02
+time_scheme = bdf2
+dt = 0.04
+end_time = 1.0
+initial_velocity = 1.5 0.5
+initial_pressure = 0.0
+velocity_relaxation = 0.7
+pressure_relaxation = 0.3
+tolerance = 1.0e-10
+continuity_tolerance = 1.0e-11
+linear_tolerance = 1.0e-12
+linear_absolute_tolerance = 1.0e-14
+log_interval = 500
+[boundary.left]
+velocity = fixedValue 1.5 0.5
+pressure = zeroGradient
+[boundary.bottom]
+velocity = fixedValue 1.5 0.5
+pressure = zeroGradient
+[boundary.right]
+velocity = zeroGradient
+pressure = fixedValue 0.0
+[boundary.top]
+velocity = zeroGradient
+pressure = fixedValue 0.0

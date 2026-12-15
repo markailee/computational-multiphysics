@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="19">Cook membrane: vertex-centered median-dual FVM vs. Galerkin FEM</text>
+<line x1="85.00" y1="55" x2="85.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="430.00" x2="865" y2="430.00" stroke="#e5e5e5"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">8</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">27.1</text>
+<line x1="241.00" y1="55" x2="241.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="355.00" x2="865" y2="355.00" stroke="#e5e5e5"/>
+<text x="241.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">19.2</text>
+<text x="77" y="359.00" text-anchor="end" font-family="sans-serif" font-size="11">28.2</text>
+<line x1="397.00" y1="55" x2="397.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="280.00" x2="865" y2="280.00" stroke="#e5e5e5"/>
+<text x="397.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">30.4</text>
+<text x="77" y="284.00" text-anchor="end" font-family="sans-serif" font-size="11">29.3</text>
+<line x1="553.00" y1="55" x2="553.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="205.00" x2="865" y2="205.00" stroke="#e5e5e5"/>
+<text x="553.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">41.6</text>
+<text x="77" y="209.00" text-anchor="end" font-family="sans-serif" font-size="11">30.4</text>
+<line x1="709.00" y1="55" x2="709.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="130.00" x2="865" y2="130.00" stroke="#e5e5e5"/>
+<text x="709.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">52.8</text>
+<text x="77" y="134.00" text-anchor="end" font-family="sans-serif" font-size="11">31.5</text>
+<line x1="865.00" y1="55" x2="865.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="55.00" x2="865" y2="55.00" stroke="#e5e5e5"/>
+<text x="865.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">64</text>
+<text x="77" y="59.00" text-anchor="end" font-family="sans-serif" font-size="11">32.6</text>
+<rect x="85" y="55" width="780" height="375" fill="none" stroke="#333"/>
+<polyline points="85.00,404.14 196.43,198.20 419.29,122.69 865.00,95.31" fill="none" stroke="#2166ac" stroke-width="1.8"/>
+<circle cx="85.00" cy="404.14" r="3.2" fill="#2166ac"/>
+<circle cx="196.43" cy="198.20" r="3.2" fill="#2166ac"/>
+<circle cx="419.29" cy="122.69" r="3.2" fill="#2166ac"/>
+<circle cx="865.00" cy="95.31" r="3.2" fill="#2166ac"/>
+<polyline points="85.00,321.39 196.43,167.06 419.29,111.58 865.00,91.14" fill="none" stroke="#ef8a62" stroke-width="1.8"/>
+<circle cx="85.00" cy="321.39" r="3.2" fill="#ef8a62"/>
+<circle cx="196.43" cy="167.06" r="3.2" fill="#ef8a62"/>
+<circle cx="419.29" cy="111.58" r="3.2" fill="#ef8a62"/>
+<circle cx="865.00" cy="91.14" r="3.2" fill="#ef8a62"/>
+<polyline points="85.00,80.86 865.00,80.86" fill="none" stroke="#b2182b" stroke-width="1.8" stroke-dasharray="6 3"/>
+<text x="450.0" y="485" text-anchor="middle" font-family="sans-serif" font-size="14">elements per side</text>
+<text x="18" y="250.0" text-anchor="middle" transform="rotate(-90 18 250.0)" font-family="sans-serif" font-size="14">u_y [mm]</text>
+<line x1="655" y1="75" x2="683" y2="75" stroke="#2166ac" stroke-width="2"/>
+<text x="690" y="79" font-family="sans-serif" font-size="12">Median-dual FVM Q4</text>
+<line x1="655" y1="97" x2="683" y2="97" stroke="#ef8a62" stroke-width="2"/>
+<text x="690" y="101" font-family="sans-serif" font-size="12">Galerkin FEM Q4</text>
+<line x1="655" y1="119" x2="683" y2="119" stroke="#b2182b" stroke-width="2"/>
+<text x="690" y="123" font-family="sans-serif" font-size="12">Published midpoint</text>
+</svg>

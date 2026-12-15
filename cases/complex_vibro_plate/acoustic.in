@@ -1,0 +1,22 @@
+physics = acoustic
+acoustic_discretization = median_dual
+mesh = mesh/cavity.msh
+output = results/acoustic.plt
+density = 1.0
+sound_speed = 4.0
+time_scheme = newmark
+newmark_beta = 0.25
+newmark_gamma = 0.5
+dt = 0.005
+end_time = 1.0
+initial_condition = cavity_mode
+mode_indices = 0 1
+initial_amplitude = 1.0
+[boundary.left]
+pressure = rigid
+[boundary.right]
+pressure = rigid
+[boundary.top]
+pressure = rigid
+[boundary.bottom]
+pressure = vibrating

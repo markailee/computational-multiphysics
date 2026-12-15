@@ -1,0 +1,12 @@
+physics = coupled
+coupling_type = ale_gcl
+flow_case = flow_backward_euler.in
+output_dir = results/backward_euler
+freestream_velocity = 1.5 0.5
+freestream_pressure = 0.0
+mesh_amplitude_x = 0.08
+mesh_amplitude_y = 0.08
+mesh_frequency = 1.0
+dt = 0.04
+end_time = 1.0
+flow_sub_iterations = 80

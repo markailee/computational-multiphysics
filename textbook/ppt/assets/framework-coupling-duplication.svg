@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 360" width="1120" height="360">
+  <defs>
+    <marker id="da" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#137c8b"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif;fill:#183247}
+    .h{font-size:14px;font-weight:bold}.t{font-size:12.5px}.s{font-size:11.5px;fill:#536c7c}
+    .v{font-size:12px;font-weight:bold;fill:#0d3f60}
+  </style>
+  <rect width="1120" height="360" rx="12" fill="#f7fafc"/>
+  <text x="20" y="26" class="h">CoupledSolver.cpp 中 8 个 runX() 的篇幅（行数，含空行；文件共 1661 行，8 个函数合计约 1537 行）</text>
+
+  <!-- bars: scale 1px = 1.75 lines ; origin x=250 -->
+  <g>
+    <text x="238" y="64" text-anchor="end" class="t">flow_heat（CHT）</text>
+    <rect x="250" y="48" width="95" height="22" rx="3" fill="#137c8b"/><text x="352" y="64" class="v">166</text>
+
+    <text x="238" y="94" text-anchor="end" class="t">flow_structure（FSI）</text>
+    <rect x="250" y="78" width="107" height="22" rx="3" fill="#137c8b"/><text x="364" y="94" class="v">187</text>
+
+    <text x="238" y="124" text-anchor="end" class="t">flow_acoustic</text>
+    <rect x="250" y="108" width="102" height="22" rx="3" fill="#137c8b"/><text x="359" y="124" class="v">178</text>
+
+    <text x="238" y="154" text-anchor="end" class="t">structure_acoustic</text>
+    <rect x="250" y="138" width="83" height="22" rx="3" fill="#137c8b"/><text x="340" y="154" class="v">145</text>
+
+    <text x="238" y="184" text-anchor="end" class="t">flow_heat_structure（FTSI）</text>
+    <rect x="250" y="168" width="132" height="22" rx="3" fill="#137c8b"/><text x="389" y="184" class="v">231</text>
+
+    <text x="238" y="214" text-anchor="end" class="t">nth_msr</text>
+    <rect x="250" y="198" width="154" height="22" rx="3" fill="#ef8354"/><text x="411" y="214" class="v">269</text>
+
+    <text x="238" y="244" text-anchor="end" class="t">nth_pwr</text>
+    <rect x="250" y="228" width="167" height="22" rx="3" fill="#ef8354"/><text x="424" y="244" class="v">292</text>
+
+    <text x="238" y="274" text-anchor="end" class="t">ale_gcl（测试）</text>
+    <rect x="250" y="258" width="39" height="22" rx="3" fill="#8aa0b0"/><text x="296" y="274" class="v">69</text>
+  </g>
+  <text x="40" y="304" class="s">橙色：嵌套三层迭代（功率 Aitken → 流动子迭代 → CHT Aitken）的两个核反应堆耦合。</text>
+  <text x="40" y="322" class="s">AitkenRelaxation 在该文件中实例化 8 次；</text><text x="40" y="340" class="s">saveState/restoreState 的调用模式在各函数中各写一遍。</text>
+
+  <!-- right panel: repeated skeleton -->
+  <rect x="610" y="44" width="490" height="290" rx="10" fill="#ffffff" stroke="#137c8b" stroke-width="1.8"/>
+  <text x="626" y="68" class="h">每个 runX() 都重复这 7 步</text>
+  <g class="t">
+    <rect x="626" y="80" width="458" height="30" rx="6" fill="#e7f1f5"/><text x="638" y="100" class="t">① 读两份子 case.in → loadMesh → 构造求解器 → initialize()</text>
+    <rect x="626" y="116" width="458" height="30" rx="6" fill="#e7f1f5"/><text x="638" y="136" class="t">② 解析界面 patch 名 → 构造 InterfaceMapper（一或两个方向）</text>
+    <rect x="626" y="152" width="458" height="30" rx="6" fill="#e7f1f5"/><text x="638" y="172" class="t">③ 瞬态：saveState()；迭代内 iter&gt;1 时 restoreState()</text>
+    <rect x="626" y="188" width="458" height="30" rx="6" fill="#e7f1f5"/><text x="638" y="208" class="t">④ 子域 A 推进 → 映射 → 子域 B 推进 → 映射回界面量</text>
+    <rect x="626" y="224" width="458" height="30" rx="6" fill="#e7f1f5"/><text x="638" y="244" class="t">⑤ Aitken 更新界面量，计算相对残差，判断 iter≥2 &amp;&amp; res&lt;tol</text>
+    <rect x="626" y="260" width="458" height="30" rx="6" fill="#e7f1f5"/><text x="638" y="280" class="t">⑥ commitTimeStep（流/热）；结构、声学在 advance 内自行提交</text>
+    <rect x="626" y="296" width="458" height="30" rx="6" fill="#e7f1f5"/><text x="638" y="316" class="t">⑦ 手写 CSV 表头与历史行（每个耦合各有一套列名）</text>
+  </g>
+</svg>

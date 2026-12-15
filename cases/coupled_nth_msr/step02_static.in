@@ -1,0 +1,11 @@
+physics = coupled
+coupling_type = neutron_flow_heat_msr
+flow_case = flow_forced.in
+neutron_case = neutron.in
+advect_precursors = false
+thermal_feedback = false
+coupled_flow = false
+solve_temperature = false
+initial_flow_iterations = 0
+max_coupling_iterations = 1
+output_dir = results/step02_static

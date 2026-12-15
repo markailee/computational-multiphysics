@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">Flow-Heat-Structure (FTSI) Thermo-Mechanical Wall Expansion vs. Analytical Reference</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">18.28</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">21.42</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.6</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">24.55</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2.4</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">27.68</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">3.2</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">30.82</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">33.95</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,245.97 118.33,238.45 151.67,223.51 185.00,209.91 218.33,199.53 251.67,192.33 285.00,187.13 318.33,183.35 351.67,180.57 385.00,178.37 418.33,176.54 451.67,174.99 485.00,173.57 518.33,172.26 551.67,171.04 585.00,169.84 618.33,168.67 651.67,167.52 685.00,166.38 718.33,165.23 751.67,164.10 785.00,162.98 818.33,161.94 851.67,161.12 885.00,160.75" fill="none" stroke="#2166ac" stroke-width="2.2"/>
+<polyline points="101.60,401.63 101.62,329.59 101.64,246.39 101.66,152.88 134.84,350.52 134.88,317.62 134.90,283.71 134.92,249.56 134.94,215.50 134.96,181.64 134.98,147.94 135.00,114.33 168.14,316.55 168.18,289.41 168.20,261.14 168.24,232.05 168.26,202.40 168.28,172.37 168.30,142.11 168.32,111.69 201.48,291.44 201.50,268.11 201.54,243.41 201.56,217.69 201.58,191.22 201.62,164.21 201.64,136.83 201.66,109.20 234.84,278.08 234.86,255.34 234.88,231.88 234.90,207.77 234.92,183.13 234.96,158.06 234.98,132.68 235.00,107.08 268.20,269.33 268.22,246.93 268.24,224.14 268.26,200.95 268.28,177.41 268.30,141.55 268.32,105.29 301.58,251.73 301.60,207.34 301.62,173.28 301.64,138.65 301.66,103.73 334.94,236.79 334.96,181.47 334.98,136.42 335.00,102.34 368.30,223.00 368.32,145.74 368.34,101.05 401.64,231.67 401.66,144.04 435.00,175.35 468.34,173.97 501.66,96.38 501.68,183.59 535.00,117.11 535.02,204.11 568.34,137.76 568.36,224.60 601.66,93.03 601.68,180.06 635.00,102.83 635.02,189.81 668.34,123.52 668.36,210.39 701.66,89.70 701.68,155.04 701.70,230.93 735.00,99.51 735.02,186.49 768.34,131.08 768.36,217.92 801.66,86.37 801.68,173.42 835.00,128.87 835.02,215.73 868.34,160.34" fill="none" stroke="#b2182b" stroke-width="2.1" stroke-dasharray="6 3"/>
+<polyline points="85.00,151.81 885.00,151.81" fill="none" stroke="#1b9e77" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">x [m]</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Interface vertical lift u_y [mm]</text>
+<rect x="459" y="339" width="412" height="79" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="469" y1="356" x2="495" y2="356" stroke="#2166ac" stroke-width="2.2"/>
+<text x="503" y="360" font-family="sans-serif" font-size="11.5" fill="#222">2D 3-field FTSI median-dual FVM u_y(x)</text>
+<line x1="469" y1="377" x2="495" y2="377" stroke="#b2182b" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="503" y="381" font-family="sans-serif" font-size="11.5" fill="#222">1D constrained plane-strain thermoelastic reference</text>
+<line x1="469" y1="398" x2="495" y2="398" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="3 3"/>
+<text x="503" y="402" font-family="sans-serif" font-size="11.5" fill="#222">1D fully-developed outlet analytical limit (30.00 mm)</text>
+</svg>

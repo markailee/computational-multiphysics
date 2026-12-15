@@ -1,0 +1,17 @@
+physics = coupled
+coupling_type = flow_structure
+flow_case = flow.in
+structure_case = structure.in
+flow_interface_patch = bottom
+structure_interface_patch = top
+flow_fixed_patches = top left right
+ale_mesh_motion = true
+virtual_work_traction = true
+transient = true
+dt = 0.05
+end_time = 1.5
+max_coupling_iterations = 25
+coupling_tolerance = 1.0e-6
+coupling_relaxation = 0.6
+flow_sub_iterations = 80
+output_dir = results

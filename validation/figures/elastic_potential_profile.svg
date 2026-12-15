@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="19">Potential-mode displacement at y = 0.25</text>
+<line x1="85.00" y1="55" x2="85.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="430.00" x2="865" y2="430.00" stroke="#e5e5e5"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.00082</text>
+<line x1="241.00" y1="55" x2="241.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="355.00" x2="865" y2="355.00" stroke="#e5e5e5"/>
+<text x="241.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.4</text>
+<text x="77" y="359.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.000492</text>
+<line x1="397.00" y1="55" x2="397.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="280.00" x2="865" y2="280.00" stroke="#e5e5e5"/>
+<text x="397.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="284.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.000164</text>
+<line x1="553.00" y1="55" x2="553.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="205.00" x2="865" y2="205.00" stroke="#e5e5e5"/>
+<text x="553.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.2</text>
+<text x="77" y="209.00" text-anchor="end" font-family="sans-serif" font-size="11">0.000164</text>
+<line x1="709.00" y1="55" x2="709.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="130.00" x2="865" y2="130.00" stroke="#e5e5e5"/>
+<text x="709.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.6</text>
+<text x="77" y="134.00" text-anchor="end" font-family="sans-serif" font-size="11">0.000492</text>
+<line x1="865.00" y1="55" x2="865.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="55.00" x2="865" y2="55.00" stroke="#e5e5e5"/>
+<text x="865.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2</text>
+<text x="77" y="59.00" text-anchor="end" font-family="sans-serif" font-size="11">0.00082</text>
+<rect x="85" y="55" width="780" height="375" fill="none" stroke="#333"/>
+<polyline points="85.00,80.95 109.38,84.06 133.75,93.25 158.12,108.18 182.50,128.27 206.88,152.75 231.25,180.68 255.62,210.98 280.00,242.50 304.38,274.02 328.75,304.32 353.12,332.25 377.50,356.73 401.88,376.82 426.25,391.75 450.62,400.94 475.00,404.05 499.38,400.94 523.75,391.75 548.12,376.82 572.50,356.73 596.88,332.25 621.25,304.32 645.62,274.02 670.00,242.50 694.38,210.98 718.75,180.68 743.12,152.75 767.50,128.27 791.88,108.18 816.25,93.25 840.62,84.06 865.00,80.95" fill="none" stroke="#2166ac" stroke-width="1.8"/>
+<polyline points="85.00,80.86 109.38,83.97 133.75,93.17 158.12,108.10 182.50,128.20 206.88,152.70 231.25,180.64 255.62,210.97 280.00,242.50 304.38,274.03 328.75,304.36 353.12,332.30 377.50,356.80 401.88,376.90 426.25,391.83 450.62,401.03 475.00,404.14 499.38,401.03 523.75,391.83 548.12,376.90 572.50,356.80 596.88,332.30 621.25,304.36 645.62,274.03 670.00,242.50 694.38,210.97 718.75,180.64 743.12,152.70 767.50,128.20 791.88,108.10 816.25,93.17 840.62,83.97 865.00,80.86" fill="none" stroke="#b2182b" stroke-width="1.8" stroke-dasharray="6 3"/>
+<text x="450.0" y="485" text-anchor="middle" font-family="sans-serif" font-size="14">x [m]</text>
+<text x="18" y="250.0" text-anchor="middle" transform="rotate(-90 18 250.0)" font-family="sans-serif" font-size="14">u_y [m]</text>
+<line x1="655" y1="75" x2="683" y2="75" stroke="#2166ac" stroke-width="2"/>
+<text x="690" y="79" font-family="sans-serif" font-size="12">Numerical u_y</text>
+<line x1="655" y1="97" x2="683" y2="97" stroke="#b2182b" stroke-width="2"/>
+<text x="690" y="101" font-family="sans-serif" font-size="12">Analytical u_y</text>
+</svg>

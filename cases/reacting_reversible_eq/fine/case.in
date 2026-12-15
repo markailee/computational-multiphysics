@@ -1,0 +1,68 @@
+physics = flow
+flow_model = compressible
+material_model = ideal_gas_mixture
+species_model = transport
+flow_coupling = compressible
+chemistry_model = finite_rate
+reactions = R1
+mesh = ../mesh/reactor.msh
+output = results/rev_fine.plt
+
+time_scheme = bdf2
+dt = 0.001
+end_time = 0.04
+output_interval = 4
+gradient = least_squares
+viscous_dissipation = false
+
+species = A B
+diffusion_model = constant
+initial_mass_fractions = 0.9 0.1
+initial_velocity = 0.0 0.0
+initial_pressure = 101325.0
+initial_temperature = 1000.0
+
+velocity_relaxation = 0.7
+pressure_relaxation = 0.3
+energy_relaxation = 0.8
+species_relaxation = 0.8
+maximum_iterations = 200
+tolerance = 1.0e-10
+species_tolerance = 1.0e-11
+energy_tolerance = 1.0e-10
+density_tolerance = 1.0e-10
+continuity_tolerance = 1.0e-10
+log_interval = 100
+
+[species.A]
+molar_mass = 0.028
+viscosity = 1.8e-5
+thermal_conductivity = 0.025
+specific_heat = 1000.0
+formation_enthalpy = 0.0
+diffusivity = 2.0e-5
+
+[species.B]
+molar_mass = 0.028
+viscosity = 1.8e-5
+thermal_conductivity = 0.025
+specific_heat = 1000.0
+formation_enthalpy = 0.0
+diffusivity = 2.0e-5
+
+[reaction.R1]
+reactants = A:1
+products = B:1
+reversible = true
+A = 500.0
+b = 0.0
+Ea = 20000.0
+Ar = 125.0
+br = 0.0
+Ear = 20000.0
+
+[boundary.walls]
+velocity = noSlip
+pressure = zeroGradient
+temperature = adiabatic
+mass_fractions = zeroGradient

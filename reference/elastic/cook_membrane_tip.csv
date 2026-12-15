@@ -1,0 +1,4 @@
+solver,displacement_mm,displacement_m,mesh,source
+Calculix,32.27,0.03227,very fine quadratic,https://www.solids4foam.com/tutorials/more-tutorials/solid-mechanics/linearElasticity/cooksMembrane.html
+Code_Aster,32.20,0.03220,very fine quadratic,https://www.solids4foam.com/tutorials/more-tutorials/solid-mechanics/linearElasticity/cooksMembrane.html
+Elmer,32.28,0.03228,very fine quadratic,https://www.solids4foam.com/tutorials/more-tutorials/solid-mechanics/linearElasticity/cooksMembrane.html

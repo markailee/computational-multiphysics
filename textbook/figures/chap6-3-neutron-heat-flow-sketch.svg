@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#176b87"/></marker>
+    <marker id="arrowHot" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#c45a2a"/></marker>
+    <style>
+      .title{font:700 30px 'Microsoft YaHei',sans-serif;fill:#123b52}.subtitle{font:18px 'Microsoft YaHei',sans-serif;fill:#526b78}
+      .panel{fill:#fbfdfe;stroke:#aac8d2;stroke-width:2;rx:18}.box{fill:#eef6f8;stroke:#176b87;stroke-width:2;rx:12}.hot{fill:#fff4e9;stroke:#c45a2a;stroke-width:2;rx:12}
+      .head{font:700 24px 'Microsoft YaHei',sans-serif;fill:#123b52}.txt{font:18px 'Microsoft YaHei',sans-serif;fill:#183b4d}.small{font:16px 'Microsoft YaHei',sans-serif;fill:#365766}
+      .arrow{fill:none;stroke:#176b87;stroke-width:3;marker-end:url(#arrow)}.heat{fill:none;stroke:#c45a2a;stroke-width:3;marker-end:url(#arrowHot)}
+      .label{font:17px 'Microsoft YaHei',sans-serif;fill:#123b52}.foot{fill:#eaf4f6;stroke:#a7cbd4;stroke-width:1.5;rx:12}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="600" y="46" text-anchor="middle" class="title">第9章　中子—热—流耦合：功率产生热，热工状态反过来改变功率</text>
+  <text x="600" y="77" text-anchor="middle" class="subtitle">左：液态燃料熔盐堆 MSR　　右：固态燃料压水堆 PWR</text>
+
+  <rect x="35" y="105" width="545" height="555" class="panel"/>
+  <text x="307" y="142" text-anchor="middle" class="head">MSR：共域体耦合 + 先驱核迁移</text>
+  <rect x="145" y="175" width="325" height="100" class="hot"/>
+  <text x="307" y="212" text-anchor="middle" class="head">NeutronSolver</text>
+  <text x="307" y="244" text-anchor="middle" class="txt">φg, keff, 裂变功率 q‴，8 组 Ci</text>
+  <rect x="145" y="450" width="325" height="105" class="box"/>
+  <text x="307" y="487" text-anchor="middle" class="head">SimpleSolver + Energy</text>
+  <text x="307" y="520" text-anchor="middle" class="txt">U, P, T；Boussinesq 浮力与换热冷源</text>
+  <rect x="145" y="320" width="325" height="75" class="box"/>
+  <text x="307" y="350" text-anchor="middle" class="txt">截面反馈：Σx(T,ρ)，Dg(T,ρ)</text>
+  <text x="307" y="378" text-anchor="middle" class="small">温度升高 / 密度下降 → 负反应性反馈</text>
+  <path d="M145 225 L115 225 L115 500 L145 500" class="heat"/>
+  <text x="108" y="305" text-anchor="end" class="label">q‴ 加热</text>
+  <path d="M307 450 L307 395" class="arrow"/>
+  <text x="319" y="428" class="label">T, ρ 回传</text>
+  <path d="M307 320 L307 275" class="arrow"/>
+  <text x="319" y="303" class="label">更新截面</text>
+  <path d="M470 500 L500 500 L500 225 L470 225" class="arrow"/>
+  <text x="508" y="305" class="label">U → Ci</text>
+  <text x="307" y="590" text-anchor="middle" class="txt">缓发先驱核随盐流动，衰变位置偏离裂变位置</text>
+  <text x="307" y="620" text-anchor="middle" class="small">验收：总功率、平均盐温、粒子平衡、瞬态时间层一致</text>
+
+  <rect x="620" y="105" width="545" height="555" class="panel"/>
+  <text x="892" y="142" text-anchor="middle" class="head">PWR：体源投影 + 界面 CHT</text>
+  <rect x="727" y="175" width="330" height="100" class="hot"/>
+  <text x="892" y="212" text-anchor="middle" class="head">NeutronSolver（独立网格）</text>
+  <text x="892" y="244" text-anchor="middle" class="txt">两群 φg, keff, 轴向功率分布</text>
+  <rect x="655" y="430" width="225" height="120" class="hot"/>
+  <text x="767" y="468" text-anchor="middle" class="head">SolidHeatSolver</text>
+  <text x="767" y="500" text-anchor="middle" class="txt">UO₂ + 包壳 Ts</text>
+  <text x="767" y="529" text-anchor="middle" class="small">97.5% 功率进入燃料</text>
+  <rect x="910" y="430" width="225" height="120" class="box"/>
+  <text x="1022" y="468" text-anchor="middle" class="head">SimpleSolver</text>
+  <text x="1022" y="500" text-anchor="middle" class="txt">冷却剂 U, Tm, ρm</text>
+  <text x="1022" y="529" text-anchor="middle" class="small">2.5% 直接慢化剂释热</text>
+  <rect x="715" y="315" width="355" height="65" class="box"/>
+  <text x="892" y="343" text-anchor="middle" class="txt">多边形重叠面积 Ats：守恒体映射</text>
+  <text x="892" y="368" text-anchor="middle" class="small">q‴ 向热工网格；Tf, Tm, ρm 回中子网格</text>
+  <path d="M820 275 L820 315" class="heat"/>
+  <path d="M970 275 L970 315" class="heat"/>
+  <path d="M800 380 L800 430" class="heat"/>
+  <path d="M985 380 L985 430" class="heat"/>
+  <path d="M880 482 L910 482" class="heat"/>
+  <path d="M910 502 L880 502" class="arrow"/>
+  <text x="895" y="468" text-anchor="middle" class="label">CHT</text>
+  <path d="M685 430 L685 225 L727 225" class="arrow"/>
+  <text x="677" y="300" text-anchor="end" class="label">Tf</text>
+  <path d="M1095 430 L1095 225 L1057 225" class="arrow"/>
+  <text x="1103" y="300" class="label">Tm, ρm</text>
+  <text x="892" y="590" text-anchor="middle" class="txt">冷水入口慢化较强；上部热水密度低，功率向下偏移</text>
+  <text x="892" y="620" text-anchor="middle" class="small">验收：总功率、包壳—水热流、冷却剂能量与轴向偏移</text>
+
+  <rect x="70" y="685" width="1060" height="48" class="foot"/>
+  <text x="600" y="716" text-anchor="middle" class="txt">稳态 Picard：刷新截面 → 求中子功率 → 求热工流场 → 松弛并检查联合残差；瞬态每步保存/回滚全部历史状态</text>
+</svg>

@@ -1,0 +1,47 @@
+mesh = mesh/column.msh
+output = results/asm_settling.plt
+physics = flow
+flow_model = incompressible
+material_model = volume_fraction
+phases = liquid solid
+phase.liquid.density = 1000.0
+phase.liquid.viscosity = 0.01
+phase.solid.density = 2500.0
+phase.solid.viscosity = 0.05
+multiphase_model = algebraic_slip
+particle_diameter = 5.0e-4
+max_packing = 0.63
+hindered_exponent = 0.0
+initial_alpha = 0.0
+alpha_regions = cloud
+alpha_region.cloud.box = 0.0 0.1 0.0 0.8
+alpha_region.cloud.value = 0.05
+gravity = 0 -9.81
+time_scheme = backward_euler
+dt = 0.2
+end_time = 8.0
+output_interval = 20
+initial_velocity = 0 0
+initial_pressure = 0
+velocity_relaxation = 0.6
+pressure_relaxation = 0.3
+maximum_iterations = 250
+tolerance = 1.0e-5
+continuity_tolerance = 1.0e-8
+log_interval = 250
+[boundary.left]
+velocity = slip
+pressure = zeroGradient
+alpha = zeroGradient
+[boundary.right]
+velocity = slip
+pressure = zeroGradient
+alpha = zeroGradient
+[boundary.bottom]
+velocity = noSlip
+pressure = zeroGradient
+alpha = zeroGradient
+[boundary.top]
+velocity = slip
+pressure = fixedValue 0
+alpha = zeroGradient

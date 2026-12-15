@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">Flow-Structure (FSI) Channel Centerline Pressure vs. Rigid Poiseuille Reference</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.3375</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">0.5475</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.6</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">1.433</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2.4</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">2.318</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">3.2</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">3.203</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">4.088</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,86.37 885.00,401.63" fill="none" stroke="#1b9e77" stroke-width="2.0" stroke-dasharray="6 3"/>
+<polyline points="97.50,94.68 97.50,94.68 122.50,104.47 122.50,104.47 147.50,114.13 147.50,114.13 172.50,123.81 172.50,123.81 197.50,133.53 197.50,133.53 222.50,143.26 222.50,143.26 247.50,153.00 247.50,153.00 272.50,162.75 272.50,162.75 297.50,172.49 297.50,172.49 322.50,182.24 322.50,182.24 347.50,191.99 347.50,191.99 372.50,201.74 372.50,201.74 397.50,211.49 397.50,211.49 422.50,221.24 422.50,221.24 447.50,230.99 447.50,230.99 472.50,240.74 472.50,240.74 497.50,250.49 497.50,250.49 522.50,260.25 522.50,260.25 547.50,270.00 547.50,270.00 572.50,279.75 572.50,279.75 597.50,289.50 597.50,289.50 622.50,299.25 622.50,299.25 647.50,309.00 647.50,309.00 672.50,318.75 672.50,318.75 697.50,328.50 697.50,328.50 722.50,338.25 722.50,338.25 747.50,348.00 747.50,348.00 772.50,357.75 772.50,357.75 797.50,367.50 797.50,367.50 822.50,377.25 822.50,377.25 847.50,387.00 847.50,387.00 872.50,396.75 872.50,396.75" fill="none" stroke="#2166ac" stroke-width="2.0"/>
+<polyline points="97.68,95.11 97.71,95.05 122.71,104.65 122.74,104.61 147.73,114.12 147.78,114.09 172.76,123.63 172.81,123.61 197.79,133.19 197.84,133.19 222.80,142.77 222.86,142.78 247.82,152.38 247.88,152.39 272.82,162.00 272.89,162.02 297.83,171.64 297.89,171.66 322.83,181.29 322.90,181.31 347.84,190.96 347.90,190.98 372.84,200.63 372.90,200.65 397.84,210.32 397.90,210.34 422.84,220.02 422.90,220.04 447.84,229.74 447.90,229.75 472.84,239.46 472.90,239.48 497.84,249.20 497.90,249.22 522.84,258.95 522.90,258.97 547.84,268.71 547.90,268.73 572.84,278.49 572.90,278.50 597.84,288.27 597.90,288.29 622.84,298.07 622.90,298.09 647.83,307.89 647.90,307.90 672.83,317.71 672.89,317.73 697.82,327.55 697.88,327.57 722.81,337.40 722.87,337.42 747.80,347.26 747.86,347.28 772.78,357.13 772.84,357.15 797.76,367.02 797.81,367.03 822.73,376.91 822.78,376.93 847.70,386.80 847.74,386.82 872.68,396.67 872.70,396.69" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">x [m]</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Pressure p [Pa]</text>
+<rect x="466" y="70" width="405" height="79" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="476" y1="87" x2="502" y2="87" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="510" y="91" font-family="sans-serif" font-size="11.5" fill="#222">Analytical rigid Poiseuille: p(x) = 3.75(1 - x/4) Pa</text>
+<line x1="476" y1="108" x2="502" y2="108" stroke="#2166ac" stroke-width="2.2"/>
+<text x="510" y="112" font-family="sans-serif" font-size="11.5" fill="#222">One-way rigid wall FVM (dp = 3.593 Pa)</text>
+<line x1="476" y1="129" x2="502" y2="129" stroke="#b2182b" stroke-width="2.2"/>
+<text x="510" y="133" font-family="sans-serif" font-size="11.5" fill="#222">Two-way ALE FSI (dp = 3.587 Pa, -1.73% softening)</text>
+</svg>

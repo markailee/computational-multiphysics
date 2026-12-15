@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500">
+  <defs>
+    <marker id="la" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#137c8b"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif;fill:#183247}
+    .h{font-size:15px;font-weight:bold}.t{font-size:12.5px}.s{font-size:11.5px;fill:#536c7c}
+    .tag{font-size:11.5px;font-weight:bold;fill:#a8491f}
+    .band{fill:#ffffff;stroke:#c9dfe5;stroke-width:1.5}
+    .bt{fill:#e7f1f5;stroke:#137c8b;stroke-width:1.8}
+    .bo{fill:#fff1e8;stroke:#ef8354;stroke-width:1.8}
+    .bg{fill:#f1f5f8;stroke:#8aa0b0;stroke-width:1.4}
+  </style>
+  <rect width="1120" height="500" rx="12" fill="#f7fafc"/>
+
+  <!-- A. entry -->
+  <rect class="band" x="12" y="10" width="1096" height="62" rx="10"/>
+  <rect class="bg" x="26" y="20" width="300" height="42" rx="7"/>
+  <text x="38" y="38" class="h">main.cpp</text>
+  <text x="38" y="55" class="t">PETSc 生命周期 · 读 case.in · 按 physics 分派</text>
+  <rect class="bg" x="342" y="20" width="300" height="42" rx="7"/>
+  <text x="354" y="38" class="h">Config（fvm/Config）</text>
+  <text x="354" y="55" class="t">key = value + [section] → 带类型的取值函数</text>
+  <rect class="bg" x="658" y="20" width="436" height="42" rx="7"/>
+  <text x="670" y="38" class="h">cases/*.py · validation/</text>
+  <text x="670" y="55" class="t">生成网格 · 批量运行 · 解析解/基准对比 · 指标 CSV</text>
+
+  <path d="M 560 74 L 560 88" stroke="#137c8b" stroke-width="2" marker-end="url(#la)"/>
+
+  <!-- B. coupling -->
+  <rect class="band" x="12" y="90" width="1096" height="86" rx="10"/>
+  <text x="26" y="110" class="tag">耦合层 coupling/ · 第7–9章</text>
+  <rect class="bo" x="26" y="118" width="340" height="48" rx="7"/>
+  <text x="38" y="137" class="h">CoupledSolver</text>
+  <text x="38" y="155" class="t">8 种 coupling_type：持有各求解器，驱动分区迭代</text>
+  <rect class="bo" x="382" y="118" width="400" height="48" rx="7"/>
+  <text x="394" y="137" class="h">InterfaceMapper</text>
+  <text x="394" y="155" class="t">界面重叠段 · 虚功载荷 · 多边形裁剪体映射 · ALE 光顺</text>
+  <rect class="bo" x="798" y="118" width="296" height="48" rx="7"/>
+  <text x="810" y="137" class="h">AitkenRelaxation</text>
+  <text x="810" y="155" class="t">界面量动态松弛 ω_k（式 8.6）</text>
+
+  <path d="M 560 178 L 560 192" stroke="#137c8b" stroke-width="2" marker-end="url(#la)"/>
+
+  <!-- C. physics -->
+  <rect class="band" x="12" y="194" width="1096" height="136" rx="10"/>
+  <text x="26" y="214" class="tag">物理求解器层（均实现 PhysicsSolver）</text>
+  <rect class="bt" x="26" y="222" width="204" height="100" rx="7"/>
+  <text x="38" y="241" class="h">flow/ SimpleSolver</text>
+  <text x="38" y="259" class="t">单元中心 · SIMPLE+Rhie–Chow</text>
+  <text x="38" y="275" class="t">Energy · Turbulence · Species</text>
+  <text x="38" y="291" class="t">Chemistry · Multiphase · ALE</text>
+  <text x="38" y="311" class="tag">第3章</text>
+  <rect class="bt" x="240" y="222" width="204" height="100" rx="7"/>
+  <text x="252" y="241" class="h">heat/ SolidHeatSolver</text>
+  <text x="252" y="259" class="t">单元中心 · 调和热导率</text>
+  <text x="252" y="275" class="t">隐式 Robin · CHT 接口</text>
+  <text x="252" y="291" class="t">复用 solveScalarTransport</text>
+  <text x="252" y="311" class="tag">第2、7章</text>
+  <rect class="bt" x="454" y="222" width="204" height="100" rx="7"/>
+  <text x="466" y="241" class="h">elastic/ ElasticSolver</text>
+  <text x="466" y="259" class="t">节点中心 · 中位对偶 FVM</text>
+  <text x="466" y="275" class="t">热弹性 · Newmark · 阻尼</text>
+  <text x="466" y="291" class="t">C⁰ 有限元作对照</text>
+  <text x="466" y="311" class="tag">第4章</text>
+  <rect class="bt" x="668" y="222" width="204" height="100" rx="7"/>
+  <text x="680" y="241" class="h">acoustic/ AcousticSolver</text>
+  <text x="680" y="259" class="t">节点中心 · 含平均流声学</text>
+  <text x="680" y="275" class="t">阻抗/吸收/振动壁 · Curle</text>
+  <text x="680" y="291" class="t">Newmark · 物理声能</text>
+  <text x="680" y="311" class="tag">第5章</text>
+  <rect class="bt" x="882" y="222" width="212" height="100" rx="7"/>
+  <text x="894" y="241" class="h">neutron/ NeutronSolver</text>
+  <text x="894" y="259" class="t">单元中心 · 多群 S_N / 扩散</text>
+  <text x="894" y="275" class="t">k_eff · 伴随 · 动力学 · DNP</text>
+  <text x="894" y="291" class="t">Kahn 扫描 · MUSCL · DSA</text>
+  <text x="894" y="311" class="tag">第6章</text>
+
+  <path d="M 560 332 L 560 346" stroke="#137c8b" stroke-width="2" marker-end="url(#la)"/>
+
+  <!-- D. shared -->
+  <rect class="band" x="12" y="348" width="1096" height="106" rx="10"/>
+  <text x="26" y="368" class="tag">共享基础层 · 第2章</text>
+  <rect class="bt" x="26" y="376" width="560" height="68" rx="7"/>
+  <text x="38" y="395" class="h">fvm/</text>
+  <text x="38" y="413" class="t">Field&lt;T&gt; · Gradient（Gauss / 最小二乘 / 限制器）· Operators（插值、对流、扩散）</text>
+  <text x="38" y="431" class="t">ScalarTransport · TimeDerivative · PetscLinearSystem · TecplotWriter</text>
+  <rect class="bt" x="598" y="376" width="240" height="68" rx="7"/>
+  <text x="610" y="395" class="h">material/</text>
+  <text x="610" y="413" class="t">MaterialModel 接口 + 工厂</text>
+  <text x="610" y="431" class="t">常物性 · 理想气体 · 混合 · 体积分数</text>
+  <rect class="bt" x="850" y="376" width="244" height="68" rx="7"/>
+  <text x="862" y="395" class="h">mesh/</text>
+  <text x="862" y="413" class="t">Mesh · Cell · Face · Patch</text>
+  <text x="862" y="431" class="t">GmshReader · Vector2（仅二维）</text>
+
+  <path d="M 560 456 L 560 468" stroke="#137c8b" stroke-width="2" marker-end="url(#la)"/>
+  <rect class="bg" x="12" y="470" width="1096" height="24" rx="8"/>
+  <text x="560" y="487" text-anchor="middle" class="t">外部依赖：PETSc（KSP/PC，串行 MATSEQAIJ） · Gmsh 2.2/4.1 ASCII 网格 · C++17 标准库 · Tecplot ASCII 后处理</text>
+</svg>

@@ -1,0 +1,18 @@
+physics = elastic
+elastic_discretization = median_dual
+mesh = mesh/solid.msh
+output = results/structure.plt
+plane_condition = plane_strain
+youngs_modulus = 2000.0
+poisson_ratio = 0.3
+density = 100.0
+thickness = 1.0
+thermal_expansion = 2.5e-4
+reference_temperature = 300.0
+elastic_ksp = preonly
+elastic_pc = lu
+time_scheme = steady
+[boundary.bottom]
+displacement = clamped
+[boundary.wetted]
+displacement = free

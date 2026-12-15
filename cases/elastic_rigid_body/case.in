@@ -1,0 +1,29 @@
+physics = elastic
+elastic_discretization = median_dual
+mesh = mesh/mixed.msh
+output = results/rigid_body.plt
+time_scheme = newmark
+youngs_modulus = 100.0
+poisson_ratio = 0.25
+density = 4.0
+thickness = 1.0
+plane_condition = plane_strain
+body_force = 2.0 -1.0
+dt = 0.005
+end_time = 0.2
+elastic_ksp = preonly
+elastic_pc = lu
+probe_position = 1.5 0.5
+output_interval = 40
+log_interval = 20
+
+[boundary.left]
+displacement = free
+[boundary.pin]
+displacement = free
+[boundary.bottom]
+displacement = free
+[boundary.top]
+displacement = free
+[boundary.right]
+displacement = free

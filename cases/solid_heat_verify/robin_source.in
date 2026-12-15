@@ -1,0 +1,20 @@
+physics = solid_heat
+mesh = mesh/slab.msh
+output = results/robin_source.plt
+density = 1.0
+heat_capacity = 1.0
+conductivity = 2.0
+heat_source = 200.0
+time_scheme = steady
+initial_temperature = 300.0
+temperature_relaxation = 1.0
+tolerance = 1.0e-11
+maximum_iterations = 50
+[boundary.left]
+temperature = fixedValue 300.0
+[boundary.right]
+temperature = convection 10.0 300.0
+[boundary.bottom]
+temperature = zeroGradient
+[boundary.top]
+temperature = zeroGradient

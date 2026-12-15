@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">2D PWR Transverse Temperature Profile T(r) at Core Midplane (z = 1.0 m)</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">537.1</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2.402</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">625.1</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4.803</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">713.1</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">7.205</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">801.1</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">9.607</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">889</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">12.01</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">977</text>
+<line x1="384.79" y1="58" x2="384.79" y2="430" stroke="#555" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="388.79" y="74" font-family="sans-serif" font-size="10.5" fill="#555">Fuel/Clad (4.5 mm)</text>
+<line x1="438.09" y1="58" x2="438.09" y2="430" stroke="#444" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="442.09" y="89" font-family="sans-serif" font-size="10.5" fill="#444">CHT (5.3 mm)</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,90.91 91.66,91.04 98.32,91.42 104.99,92.05 111.65,92.93 118.31,94.07 124.97,95.46 131.63,97.10 138.30,98.99 144.96,101.14 151.62,103.54 158.28,106.19 164.94,109.09 171.61,112.25 178.27,115.66 184.93,119.32 191.59,123.23 198.25,127.40 204.92,131.82 211.58,136.49 218.24,141.41 224.90,146.59 231.57,152.02 238.23,157.70 244.89,163.64 251.55,169.82 258.21,176.26 264.88,182.95 271.54,189.90 278.20,197.09 284.86,204.54 291.52,212.25 298.19,220.20 304.85,228.41 311.51,236.87 318.17,245.58 324.83,254.54 331.50,263.76 338.16,273.23 344.82,282.95 351.48,292.92 358.14,303.15 364.81,313.63 371.47,324.36 378.13,335.35 384.79,346.58 391.45,349.42 398.12,352.26 404.78,355.10 411.44,357.95 418.10,360.79 424.76,363.63 431.43,366.47 438.09,369.31" fill="none" stroke="#1b9e77" stroke-width="2.3" stroke-dasharray="6 3"/>
+<polyline points="97.61,86.37 122.83,90.00 148.05,97.26 173.27,108.16 198.49,122.69 223.71,140.86 248.93,162.68 274.16,188.16 299.38,217.31 324.59,250.13 349.82,286.64 375.04,326.85 400.26,353.87 425.48,364.68" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<circle cx="97.61" cy="86.37" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="148.05" cy="97.26" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="198.49" cy="122.69" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="248.93" cy="162.68" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="299.38" cy="217.31" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="349.82" cy="286.64" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="400.26" cy="353.87" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<polyline points="457.52,372.29 496.38,376.67 535.24,380.89 574.11,384.85 612.97,388.48 651.83,391.73 690.69,394.55 729.55,396.91 768.41,398.80 807.28,400.22 846.14,401.16 885.00,401.63" fill="none" stroke="#2166ac" stroke-width="2.0"/>
+<circle cx="457.52" cy="372.29" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="535.24" cy="380.89" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="612.97" cy="388.48" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="690.69" cy="394.55" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="768.41" cy="398.80" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="846.14" cy="401.16" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">radial coordinate r [mm]   (Fuel: 0-4.5  |  Clad: 4.5-5.3  |  Coolant: 5.3-12.3)</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Temperature T [K]</text>
+<rect x="636" y="70" width="235" height="79" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="646" y1="87" x2="672" y2="87" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="680" y="91" font-family="sans-serif" font-size="11.5" fill="#222">Analytical 1D fuel + clad</text>
+<line x1="646" y1="108" x2="672" y2="108" stroke="#b2182b" stroke-width="2.2"/>
+<circle cx="659" cy="108" r="3.5" fill="#b2182b" stroke="white" stroke-width="0.8"/>
+<text x="680" y="112" font-family="sans-serif" font-size="11.5" fill="#222">2D SolidHeatSolver (UO2/Zr)</text>
+<line x1="646" y1="129" x2="672" y2="129" stroke="#2166ac" stroke-width="2.2"/>
+<circle cx="659" cy="129" r="3.5" fill="#2166ac" stroke="white" stroke-width="0.8"/>
+<text x="680" y="133" font-family="sans-serif" font-size="11.5" fill="#222">2D SimpleSolver coolant</text>
+</svg>

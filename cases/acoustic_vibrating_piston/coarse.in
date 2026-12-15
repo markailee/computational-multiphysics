@@ -1,0 +1,25 @@
+physics = acoustic
+acoustic_discretization = median_dual
+mesh = mesh/coarse.msh
+output = results/piston_coarse.plt
+
+density = 1.0
+sound_speed = 1.0
+mean_velocity = 0 0
+time_scheme = newmark
+dt = 0.01
+end_time = 5.5
+output_interval = 550
+log_interval = 137
+
+initial_condition = zero
+probe_position = 1.5 0.25
+
+[boundary.left]
+pressure = vibrating 6.283185307179586 1.0 0.0 1.0
+[boundary.right]
+pressure = absorbing
+[boundary.bottom]
+pressure = rigid
+[boundary.top]
+pressure = rigid

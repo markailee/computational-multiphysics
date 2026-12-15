@@ -1,0 +1,11 @@
+physics = coupled
+coupling_type = neutron_flow_heat_msr
+flow_case = flow_forced.in
+neutron_case = neutron.in
+advect_precursors = true
+thermal_feedback = false
+coupled_flow = false
+solve_temperature = false
+initial_flow_iterations = 400
+max_coupling_iterations = 1
+output_dir = results/step11_dnp_drift

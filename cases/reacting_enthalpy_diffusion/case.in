@@ -1,0 +1,63 @@
+physics = flow
+flow_model = compressible
+material_model = ideal_gas_mixture
+species_model = transport
+flow_coupling = compressible
+mesh = mesh/enthalpy_diff.msh
+output = results/enthalpy_diff.plt
+
+time_scheme = steady
+gradient = least_squares
+viscous_dissipation = false
+
+species = A B
+diffusion_model = constant
+enthalpy_reference_temperature = 0.0
+initial_mass_fractions = 0.5 0.5
+initial_velocity = 0.0 0.0
+initial_pressure = 101325.0
+initial_temperature = 450.0
+
+velocity_relaxation = 0.5
+pressure_relaxation = 0.3
+energy_relaxation = 0.85
+species_relaxation = 0.8
+maximum_iterations = 2500
+tolerance = 1.0e-7
+energy_tolerance = 1.0e-6
+species_tolerance = 1.0e-8
+density_tolerance = 1.0e-7
+continuity_tolerance = 1.0e-10
+log_interval = 250
+
+[species.A]
+molar_mass = 0.028
+viscosity = 1.8e-5
+thermal_conductivity = 0.04
+specific_heat = 2000.0
+diffusivity = 5.0e-5
+
+[species.B]
+molar_mass = 0.028
+viscosity = 1.8e-5
+thermal_conductivity = 0.04
+specific_heat = 1000.0
+diffusivity = 5.0e-5
+
+[boundary.left]
+velocity = zeroGradient
+pressure = fixedValue 101325.0
+temperature = fixedValue 300.0
+mass_fractions = fixedValue 0.9 0.1
+
+[boundary.right]
+velocity = zeroGradient
+pressure = fixedValue 101325.0
+temperature = fixedValue 600.0
+mass_fractions = fixedValue 0.1 0.9
+
+[boundary.walls]
+velocity = slip
+pressure = zeroGradient
+temperature = adiabatic
+mass_fractions = zeroGradient

@@ -1,0 +1,36 @@
+physics = flow
+flow_model = boussinesq
+mesh = mesh/fluid.msh
+output = results/flow.plt
+time_scheme = steady
+density = 720.0
+viscosity = 0.02
+specific_heat = 5400.0
+thermal_conductivity = 60.0
+thermal_expansion = 2.5e-3
+reference_temperature = 560.0
+initial_temperature = 560.0
+gravity = 0.0 -9.81
+velocity_relaxation = 0.65
+pressure_relaxation = 0.3
+energy_relaxation = 0.9
+energy_second_order = false
+tolerance = 1.0e-8
+continuity_tolerance = 1.0e-9
+
+[boundary.inlet]
+velocity = fixedValue 0.0 0.8
+pressure = zeroGradient
+temperature = fixedValue 560.0
+[boundary.outlet]
+velocity = zeroGradient
+pressure = fixedValue 0.0
+temperature = zeroGradient
+[boundary.symmetry]
+velocity = slip
+pressure = zeroGradient
+temperature = adiabatic
+[boundary.interface]
+velocity = noSlip
+pressure = zeroGradient
+temperature = coupled

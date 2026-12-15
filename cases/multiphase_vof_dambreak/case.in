@@ -1,0 +1,47 @@
+mesh = mesh/dambreak.msh
+output = results/vof_dambreak.plt
+physics = flow
+flow_model = incompressible
+material_model = volume_fraction
+phases = water air
+phase.water.density = 1000.0
+phase.water.viscosity = 0.02
+phase.air.density = 10.0
+phase.air.viscosity = 0.001
+multiphase_model = vof
+surface_tension = 0.0
+cicsam_k = 1.0
+vof_max_courant = 0.2
+initial_alpha = 0.0
+alpha_regions = column
+alpha_region.column.box = 0.0 0.1 0.0 0.2
+alpha_region.column.value = 1.0
+gravity = 0 -9.81
+time_scheme = backward_euler
+dt = 0.0025
+end_time = 0.20
+output_interval = 20
+initial_velocity = 0 0
+initial_pressure = 0
+velocity_relaxation = 0.6
+pressure_relaxation = 0.3
+maximum_iterations = 180
+tolerance = 1.0e-5
+continuity_tolerance = 1.0e-7
+log_interval = 180
+[boundary.left]
+velocity = slip
+pressure = zeroGradient
+alpha = zeroGradient
+[boundary.right]
+velocity = slip
+pressure = zeroGradient
+alpha = zeroGradient
+[boundary.bottom]
+velocity = slip
+pressure = zeroGradient
+alpha = zeroGradient
+[boundary.top]
+velocity = zeroGradient
+pressure = fixedValue 0
+alpha = fixedValue 0

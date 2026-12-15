@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">CNRS 2D MSFR Parametric Reactivity Feedback vs. Reactor Power (Steps 1.1 - 1.4)</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-1300</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.2</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">-1032</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.4</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">-763.4</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.6</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">-494.9</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">-226.5</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">41.9</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,86.37 245.00,144.22 565.00,268.19 885.00,396.78" fill="none" stroke="#2166ac" stroke-width="2.0"/>
+<circle cx="85.00" cy="86.37" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="245.00" cy="144.22" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="565.00" cy="268.19" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="885.00" cy="396.78" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<polyline points="885.00,398.88" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<circle cx="885.00" cy="398.88" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<polyline points="85.00,86.37 885.00,401.63" fill="none" stroke="#1b9e77" stroke-width="2.0" stroke-dasharray="5 3"/>
+<circle cx="885.00" cy="401.63" r="4.0" fill="#1b9e77" stroke="white" stroke-width="1"/>
+<polyline points="885.00,400.65" fill="none" stroke="#762a83" stroke-width="2.0"/>
+<circle cx="885.00" cy="400.65" r="4.0" fill="#762a83" stroke="white" stroke-width="1"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">Reactor thermal power P [GW]</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Reactivity change drho = rho - rho_0.2 [pcm]</text>
+<rect x="99" y="318" width="430" height="100" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="109" y1="335" x2="135" y2="335" stroke="#2166ac" stroke-width="2.2"/>
+<circle cx="122" cy="335" r="3.5" fill="#2166ac" stroke="white" stroke-width="0.8"/>
+<text x="143" y="339" font-family="sans-serif" font-size="11.5" fill="#222">Step 1.4 reactivity shift drho = rho - rho_0.2 [pcm] (32x32)</text>
+<line x1="109" y1="356" x2="135" y2="356" stroke="#b2182b" stroke-width="2.2"/>
+<circle cx="122" cy="356" r="3.5" fill="#b2182b" stroke="white" stroke-width="0.8"/>
+<text x="143" y="360" font-family="sans-serif" font-size="11.5" fill="#222">Step 1.4 fine mesh 48x48 at 1.0 GW (-1188.0 pcm)</text>
+<line x1="109" y1="377" x2="135" y2="377" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="5 3"/>
+<circle cx="122" cy="377" r="3.5" fill="#1b9e77" stroke="white" stroke-width="0.8"/>
+<text x="143" y="381" font-family="sans-serif" font-size="11.5" fill="#222">Step 1.2 fixed-flow at 1.0 GW (-1197.8 pcm)</text>
+<line x1="109" y1="398" x2="135" y2="398" stroke="#762a83" stroke-width="2.2"/>
+<circle cx="122" cy="398" r="3.5" fill="#762a83" stroke="white" stroke-width="0.8"/>
+<text x="143" y="402" font-family="sans-serif" font-size="11.5" fill="#222">Step 1.3 pure natural convection (-1194.3 pcm)</text>
+</svg>

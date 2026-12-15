@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430">
+<rect width="1100" height="430" rx="24" fill="#f5f8fb"/>
+<text x="550" y="45" text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="28" font-weight="700" fill="#123b5d">Newmark：以新时间层未知量求解</text>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#ef8354"/></marker></defs>
+<g font-family="Arial,Microsoft YaHei,sans-serif">
+<rect x="55" y="120" width="220" height="135" rx="18" fill="#e7f1f5" stroke="#137c8b" stroke-width="3"/>
+<text x="165" y="165" text-anchor="middle" font-size="25" font-weight="700" fill="#123b5d">已知时间层 n</text>
+<text x="165" y="207" text-anchor="middle" font-size="25" fill="#123b5d">dₙ, vₙ, aₙ</text>
+<text x="165" y="238" text-anchor="middle" font-size="20" fill="#4d6678">计算 a₀ … a₅</text>
+<rect x="440" y="105" width="220" height="165" rx="18" fill="#fff1e8" stroke="#ef8354" stroke-width="3"/>
+<text x="550" y="150" text-anchor="middle" font-size="25" font-weight="700" fill="#123b5d">有效系统</text>
+<text x="550" y="192" text-anchor="middle" font-size="24" fill="#123b5d">K̂ = K + a₀M + a₁C</text>
+<text x="550" y="232" text-anchor="middle" font-size="23" fill="#123b5d">K̂ dₙ₊₁ = F̂ₙ₊₁</text>
+<rect x="825" y="120" width="220" height="135" rx="18" fill="#e7f1f5" stroke="#137c8b" stroke-width="3"/>
+<text x="935" y="165" text-anchor="middle" font-size="25" font-weight="700" fill="#123b5d">更新时间层 n+1</text>
+<text x="935" y="207" text-anchor="middle" font-size="24" fill="#123b5d">求 aₙ₊₁、vₙ₊₁</text>
+<text x="935" y="238" text-anchor="middle" font-size="20" fill="#4d6678">恢复应力 / 声压率</text>
+<path d="M275 187 H425" stroke="#ef8354" stroke-width="6" marker-end="url(#arrow)"/>
+<path d="M660 187 H810" stroke="#ef8354" stroke-width="6" marker-end="url(#arrow)"/>
+<path d="M935 270 C935 370 165 370 165 270" fill="none" stroke="#137c8b" stroke-width="4" stroke-dasharray="9 7" marker-end="url(#arrow)"/>
+<text x="550" y="345" text-anchor="middle" font-size="22" fill="#4d6678">线性问题、固定 Δt：有效矩阵可重复分解</text>
+<text x="550" y="405" text-anchor="middle" font-size="22" fill="#123b5d">初始加速度由离散平衡计算，不能任意设为零</text>
+</g>
+</svg>

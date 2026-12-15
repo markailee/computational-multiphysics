@@ -1,0 +1,12 @@
+physics = coupled
+coupling_type = flow_heat
+flow_case = flow_match.in
+solid_heat_case = solid_match.in
+flow_interface_patch = interface
+solid_interface_patch = interface
+max_coupling_iterations = 200
+coupling_tolerance = 1.0e-8
+coupling_relaxation = 0.85
+flow_sub_iterations = 40
+solid_sub_iterations = 40
+output_dir = results/match

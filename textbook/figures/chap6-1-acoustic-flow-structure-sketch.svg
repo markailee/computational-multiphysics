@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#176b87"/></marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#c45a2a"/></marker>
+    <style>
+      .title{font:700 30px 'Microsoft YaHei',sans-serif;fill:#123b52}.subtitle{font:18px 'Microsoft YaHei',sans-serif;fill:#526b78}
+      .box{fill:#f7fbfd;stroke:#176b87;stroke-width:2.5;rx:16}.head{font:700 25px 'Microsoft YaHei',sans-serif;fill:#123b52}
+      .txt{font:19px 'Microsoft YaHei',sans-serif;fill:#183b4d}.small{font:17px 'Microsoft YaHei',sans-serif;fill:#365766}
+      .arrow{fill:none;stroke:#176b87;stroke-width:3;marker-end:url(#arrow)}.orange{fill:none;stroke:#c45a2a;stroke-width:3;marker-end:url(#arrowOrange)}
+      .label{font:18px 'Microsoft YaHei',sans-serif;fill:#123b52}.foot{fill:#eaf4f6;stroke:#a7cbd4;stroke-width:1.5;rx:12}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <text x="600" y="48" text-anchor="middle" class="title">第6.1章　流—声—固耦合：背景场、载荷与运动三条路径</text>
+  <text x="600" y="80" text-anchor="middle" class="subtitle">各求解器使用独立网格；InterfaceMapper 在界面或重叠体上传递数据</text>
+
+  <rect x="55" y="245" width="310" height="225" class="box"/>
+  <text x="210" y="285" text-anchor="middle" class="head">背景流动 Ωf</text>
+  <text x="82" y="325" class="txt">SimpleSolver + EnergyModel</text>
+  <text x="82" y="360" class="txt">单元中心：U, P, T, ρ₀, c</text>
+  <text x="82" y="395" class="small">• 水动力压力 P 与声压 p′ 分开</text>
+  <text x="82" y="425" class="small">• ALE 网格随结构界面运动</text>
+  <text x="82" y="455" class="small">• 面力包含压力与黏性应力</text>
+
+  <rect x="780" y="105" width="350" height="210" class="box"/>
+  <text x="955" y="145" text-anchor="middle" class="head">声学扰动 Ωa</text>
+  <text x="807" y="185" class="txt">AcousticSolver：p′, u′</text>
+  <text x="807" y="220" class="small">• 背景流使声波对流与折射</text>
+  <text x="807" y="250" class="small">• 脉动载荷可形成 Curle 偶极子</text>
+  <text x="807" y="280" class="small">• 外边界吸收入射到边界的声波</text>
+
+  <rect x="780" y="405" width="350" height="210" class="box"/>
+  <text x="955" y="445" text-anchor="middle" class="head">结构运动 Ωs</text>
+  <text x="807" y="485" class="txt">ElasticSolver：d, v, a</text>
+  <text x="807" y="520" class="small">• 流体总面力与声压共同加载</text>
+  <text x="807" y="550" class="small">• 界面位移反馈给 ALE 流体网格</text>
+  <text x="807" y="580" class="small">• 法向加速度驱动声学振动壁</text>
+
+  <path d="M365 285 C520 230 620 190 780 180" class="arrow"/>
+  <text x="545" y="185" text-anchor="middle" class="label">体映射：U, P, ρ₀, c(T)</text>
+  <text x="545" y="212" text-anchor="middle" class="small">背景介质 + 流致声源（通常单向）</text>
+
+  <path d="M740 500 C590 500 500 455 365 420" class="orange"/>
+  <text x="535" y="535" text-anchor="middle" class="label">dΓ, vΓ → 动网格与壁面速度</text>
+  <path d="M365 385 C520 385 610 450 780 465" class="arrow"/>
+  <text x="540" y="370" text-anchor="middle" class="label">(P I − τ)n → 结构节点力</text>
+
+  <path d="M1015 315 L1015 405" class="orange"/>
+  <text x="1035" y="354" class="label">p′ → 声压载荷</text>
+  <path d="M890 405 L890 315" class="arrow"/>
+  <text x="705" y="348" class="label">aₙ = d̈·n → 声学 Neumann 边界</text>
+  <text x="705" y="376" class="small">双向交换必须在同一时间层收敛</text>
+
+  <rect x="55" y="555" width="640" height="90" class="foot"/>
+  <text x="78" y="588" class="head">每一步都检查</text>
+  <text x="78" y="621" class="txt">子域残差 + 界面力/位移 + 总力矩 + 界面功率 + GCL + 网格质量</text>
+  <text x="600" y="680" text-anchor="middle" class="subtitle">流声通常单向；流固与固声强反馈采用隐式分区迭代和 Aitken 松弛</text>
+</svg>

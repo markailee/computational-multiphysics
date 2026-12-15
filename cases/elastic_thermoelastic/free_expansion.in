@@ -1,0 +1,26 @@
+physics = elastic
+elastic_discretization = median_dual
+mesh = mesh/free_plate.msh
+output = results/thermo_free.plt
+time_scheme = steady
+youngs_modulus = 200000.0
+poisson_ratio = 0.25
+density = 7800.0
+thickness = 1.0
+plane_condition = plane_stress
+thermal_expansion = 1.2e-5
+reference_temperature = 300.0
+temperature_field = uniform 400.0
+elastic_ksp = preonly
+elastic_pc = lu
+
+[boundary.left]
+displacement = rollerX
+[boundary.pin]
+displacement = rollerY
+[boundary.bottom]
+displacement = free
+[boundary.top]
+displacement = free
+[boundary.right]
+displacement = free

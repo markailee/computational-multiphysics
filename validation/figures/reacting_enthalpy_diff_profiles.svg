@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400">
+<rect width="100%" height="100%" fill="white"/>
+<text x="520.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Species Enthalpy Diffusion Verification (cp,A = 2000, cp,B = 1000 J/(kg·K))</text>
+<rect x="80.0" y="62.0" width="423.5" height="286.0" fill="#fcfcfd" stroke="#334155" stroke-width="1.2"/>
+<text x="291.8" y="52.0" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Temperature Profile Showing −∇·Σ(h_k j_k) Curvature</text>
+<line x1="80.0" y1="62.0" x2="80.0" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="80.0" y1="348.0" x2="503.5" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="80.0" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0</text>
+<text x="74.0" y="352.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">282</text>
+<line x1="185.9" y1="62.0" x2="185.9" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="80.0" y1="276.5" x2="503.5" y2="276.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="185.9" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0.025</text>
+<text x="74.0" y="280.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">366</text>
+<line x1="291.8" y1="62.0" x2="291.8" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="80.0" y1="205.0" x2="503.5" y2="205.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="291.8" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0.05</text>
+<text x="74.0" y="209.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">450</text>
+<line x1="397.6" y1="62.0" x2="397.6" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="80.0" y1="133.5" x2="503.5" y2="133.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="397.6" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0.075</text>
+<text x="74.0" y="137.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">534</text>
+<line x1="503.5" y1="62.0" x2="503.5" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="80.0" y1="62.0" x2="503.5" y2="62.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="503.5" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0.1</text>
+<text x="74.0" y="66.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">618</text>
+<text x="291.8" y="382.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0f172a">x (m)</text>
+<text x="28.0" y="205.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0f172a" transform="rotate(-90 28.0 205.0)">T (K)</text>
+<polyline fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-dasharray="3,3" points="80.00,332.68 503.50,77.32"/>
+<polyline fill="none" stroke="#0f172a" stroke-width="2.0" stroke-dasharray="6,4" points="80.00,332.68 85.29,330.58 90.59,328.45 95.88,326.31 101.17,324.14 106.47,321.95 111.76,319.75 117.06,317.51 122.35,315.26 127.64,312.98 132.94,310.69 138.23,308.36 143.53,306.02 148.82,303.65 154.11,301.26 159.41,298.84 164.70,296.41 169.99,293.94 175.29,291.45 180.58,288.94 185.88,286.40 191.17,283.84 196.46,281.25 201.76,278.64 207.05,275.99 212.34,273.33 217.64,270.63 222.93,267.91 228.23,265.17 233.52,262.39 238.81,259.59 244.11,256.76 249.40,253.90 254.69,251.01 259.99,248.10 265.28,245.15 270.57,242.18 275.87,239.17 281.16,236.14 286.46,233.08 291.75,229.98 297.04,226.86 302.34,223.70 307.63,220.51 312.92,217.29 318.22,214.04 323.51,210.76 328.81,207.44 334.10,204.09 339.39,200.71 344.69,197.29 349.98,193.84 355.28,190.35 360.57,186.83 365.86,183.28 371.16,179.69 376.45,176.06 381.74,172.40 387.04,168.70 392.33,164.96 397.62,161.19 402.92,157.38 408.21,153.53 413.51,149.65 418.80,145.72 424.09,141.76 429.39,137.75 434.68,133.71 439.97,129.62 445.27,125.50 450.56,121.33 455.86,117.13 461.15,112.88 466.44,108.58 471.74,104.25 477.03,99.87 482.32,95.45 487.62,90.99 492.91,86.48 498.21,81.92 503.50,77.32"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.0" points="85.29,330.59 95.88,326.32 106.47,321.97 117.06,317.53 127.64,313.00 138.23,308.38 148.82,303.66 159.41,298.86 169.99,293.95 180.58,288.95 191.17,283.85 201.76,278.65 212.34,273.34 222.93,267.93 233.52,262.40 244.11,256.77 254.69,251.03 265.28,245.17 275.87,239.19 286.46,233.09 297.04,226.87 307.63,220.53 318.22,214.05 328.81,207.45 339.39,200.72 349.98,193.85 360.57,186.85 371.16,179.70 381.74,172.42 392.33,164.98 402.92,157.40 413.51,149.66 424.09,141.77 434.68,133.73 445.27,125.52 455.86,117.14 466.44,108.60 477.03,99.89 487.62,91.01 498.21,81.94"/>
+<circle cx="85.29" cy="330.59" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="117.06" cy="317.53" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="148.82" cy="303.66" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="180.58" cy="288.95" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="212.34" cy="273.34" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="244.11" cy="256.77" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="275.87" cy="239.19" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="307.63" cy="220.53" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="339.39" cy="200.72" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="371.16" cy="179.70" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="402.92" cy="157.40" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="434.68" cy="133.73" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="466.44" cy="108.60" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<circle cx="498.21" cy="81.94" r="3.0" fill="#dc2626" fill-opacity="1.0" stroke="none"/>
+<line x1="347.5" y1="74.0" x2="369.5" y2="74.0" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3,3"/>
+<text x="375.5" y="78.0" font-family="sans-serif" font-size="10.5" fill="#0f172a">Pure conduction (linear)</text>
+<line x1="347.5" y1="90.0" x2="369.5" y2="90.0" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="375.5" y="94.0" font-family="sans-serif" font-size="10.5" fill="#0f172a">Coupled BVP reference</text>
+<line x1="347.5" y1="106.0" x2="369.5" y2="106.0" stroke="#dc2626" stroke-width="2.2"/>
+<text x="375.5" y="110.0" font-family="sans-serif" font-size="10.5" fill="#0f172a">FVM solver</text>
+<rect x="588.5" y="62.0" width="423.5" height="286.0" fill="#fcfcfd" stroke="#334155" stroke-width="1.2"/>
+<text x="800.2" y="52.0" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Mass Fraction Y_A(x) with Variable ρ(T)</text>
+<line x1="588.5" y1="62.0" x2="588.5" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="588.5" y1="348.0" x2="1012.0" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="588.5" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0</text>
+<text x="582.5" y="352.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">0.052</text>
+<line x1="694.4" y1="62.0" x2="694.4" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="588.5" y1="276.5" x2="1012.0" y2="276.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="694.4" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0.025</text>
+<text x="582.5" y="280.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">0.276</text>
+<line x1="800.2" y1="62.0" x2="800.2" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="588.5" y1="205.0" x2="1012.0" y2="205.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="800.2" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0.05</text>
+<text x="582.5" y="209.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">0.5</text>
+<line x1="906.1" y1="62.0" x2="906.1" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="588.5" y1="133.5" x2="1012.0" y2="133.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="906.1" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0.075</text>
+<text x="582.5" y="137.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">0.724</text>
+<line x1="1012.0" y1="62.0" x2="1012.0" y2="348.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="588.5" y1="62.0" x2="1012.0" y2="62.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1012.0" y="364.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">0.1</text>
+<text x="582.5" y="66.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#334155">0.948</text>
+<text x="800.2" y="382.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0f172a">x (m)</text>
+<text x="536.5" y="205.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0f172a" transform="rotate(-90 536.5 205.0)">Y_A</text>
+<polyline fill="none" stroke="#0f172a" stroke-width="2.0" stroke-dasharray="6,4" points="588.50,77.32 593.79,79.56 599.09,81.81 604.38,84.08 609.67,86.37 614.97,88.68 620.26,91.01 625.56,93.35 630.85,95.72 636.14,98.11 641.44,100.51 646.73,102.94 652.02,105.39 657.32,107.85 662.61,110.34 667.91,112.85 673.20,115.38 678.49,117.93 683.79,120.51 689.08,123.10 694.38,125.72 699.67,128.36 704.96,131.02 710.26,133.71 715.55,136.41 720.84,139.14 726.14,141.90 731.43,144.67 736.73,147.48 742.02,150.30 747.31,153.15 752.61,156.02 757.90,158.92 763.19,161.85 768.49,164.80 773.78,167.77 779.08,170.77 784.37,173.80 789.66,176.85 794.96,179.93 800.25,183.04 805.54,186.17 810.84,189.33 816.13,192.52 821.42,195.74 826.72,198.98 832.01,202.25 837.31,205.56 842.60,208.89 847.89,212.25 853.19,215.64 858.48,219.06 863.78,222.51 869.07,225.99 874.36,229.50 879.66,233.04 884.95,236.61 890.24,240.22 895.54,243.86 900.83,247.53 906.12,251.23 911.42,254.96 916.71,258.73 922.01,262.54 927.30,266.37 932.59,270.24 937.89,274.15 943.18,278.09 948.47,282.07 953.77,286.08 959.06,290.13 964.36,294.21 969.65,298.33 974.94,302.49 980.24,306.69 985.53,310.92 990.83,315.20 996.12,319.51 1001.41,323.86 1006.71,328.25 1012.00,332.68"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.0" points="593.79,79.56 604.38,84.09 614.97,88.69 625.56,93.36 636.14,98.12 646.73,102.95 657.32,107.87 667.91,112.86 678.49,117.95 689.08,123.11 699.67,128.37 710.26,133.72 720.84,139.16 731.43,144.69 742.02,150.31 752.61,156.04 763.19,161.86 773.78,167.78 784.37,173.81 794.96,179.94 805.54,186.18 816.13,192.53 826.72,199.00 837.31,205.57 847.89,212.26 858.48,219.07 869.07,226.00 879.66,233.06 890.24,240.24 900.83,247.54 911.42,254.98 922.01,262.55 932.59,270.26 943.18,278.11 953.77,286.10 964.36,294.23 974.94,302.51 985.53,310.94 996.12,319.53 1006.71,328.27"/>
+<circle cx="593.79" cy="79.56" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="625.56" cy="93.36" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="657.32" cy="107.87" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="689.08" cy="123.11" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="720.84" cy="139.16" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="752.61" cy="156.04" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="784.37" cy="173.81" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="816.13" cy="192.53" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="847.89" cy="212.26" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="879.66" cy="233.06" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="911.42" cy="254.98" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="943.18" cy="278.11" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="974.94" cy="302.51" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<circle cx="1006.71" cy="328.27" r="3.0" fill="#2563eb" fill-opacity="1.0" stroke="none"/>
+<line x1="856.0" y1="74.0" x2="878.0" y2="74.0" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="884.0" y="78.0" font-family="sans-serif" font-size="10.5" fill="#0f172a">Coupled BVP reference</text>
+<line x1="856.0" y1="90.0" x2="878.0" y2="90.0" stroke="#2563eb" stroke-width="2.2"/>
+<text x="884.0" y="94.0" font-family="sans-serif" font-size="10.5" fill="#0f172a">FVM solver</text>
+</svg>

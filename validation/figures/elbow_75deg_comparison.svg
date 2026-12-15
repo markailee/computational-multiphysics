@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" viewBox="0 0 860 560">
+<rect width="100%" height="100%" fill="white"/>
+<text x="430.0" y="25" text-anchor="middle" font-family="sans-serif" font-size="20">90-degree elbow: 75-degree section</text>
+<line x1="100" y1="45.00" x2="830" y2="45.00" stroke="#dddddd"/>
+<text x="90" y="49.00" text-anchor="end" font-family="sans-serif" font-size="12">1.23</text>
+<line x1="100.00" y1="45" x2="100.00" y2="485" stroke="#eeeeee"/>
+<text x="100.00" y="507" text-anchor="middle" font-family="sans-serif" font-size="12">0</text>
+<line x1="100" y1="133.00" x2="830" y2="133.00" stroke="#dddddd"/>
+<text x="90" y="137.00" text-anchor="end" font-family="sans-serif" font-size="12">0.971</text>
+<line x1="246.00" y1="45" x2="246.00" y2="485" stroke="#eeeeee"/>
+<text x="246.00" y="507" text-anchor="middle" font-family="sans-serif" font-size="12">0.2</text>
+<line x1="100" y1="221.00" x2="830" y2="221.00" stroke="#dddddd"/>
+<text x="90" y="225.00" text-anchor="end" font-family="sans-serif" font-size="12">0.711</text>
+<line x1="392.00" y1="45" x2="392.00" y2="485" stroke="#eeeeee"/>
+<text x="392.00" y="507" text-anchor="middle" font-family="sans-serif" font-size="12">0.4</text>
+<line x1="100" y1="309.00" x2="830" y2="309.00" stroke="#dddddd"/>
+<text x="90" y="313.00" text-anchor="end" font-family="sans-serif" font-size="12">0.451</text>
+<line x1="538.00" y1="45" x2="538.00" y2="485" stroke="#eeeeee"/>
+<text x="538.00" y="507" text-anchor="middle" font-family="sans-serif" font-size="12">0.6</text>
+<line x1="100" y1="397.00" x2="830" y2="397.00" stroke="#dddddd"/>
+<text x="90" y="401.00" text-anchor="end" font-family="sans-serif" font-size="12">0.19</text>
+<line x1="684.00" y1="45" x2="684.00" y2="485" stroke="#eeeeee"/>
+<text x="684.00" y="507" text-anchor="middle" font-family="sans-serif" font-size="12">0.8</text>
+<line x1="100" y1="485.00" x2="830" y2="485.00" stroke="#dddddd"/>
+<text x="90" y="489.00" text-anchor="end" font-family="sans-serif" font-size="12">-0.0697</text>
+<line x1="830.00" y1="45" x2="830.00" y2="485" stroke="#eeeeee"/>
+<text x="830.00" y="507" text-anchor="middle" font-family="sans-serif" font-size="12">1</text>
+<line x1="100" y1="485" x2="830" y2="485" stroke="black"/>
+<line x1="100" y1="45" x2="100" y2="485" stroke="black"/>
+<text x="430.0" y="540" text-anchor="middle" font-family="sans-serif" font-size="16">y/d</text>
+<text x="22" y="280.0" text-anchor="middle" transform="rotate(-90 22 280.0)" font-family="sans-serif" font-size="16">Velocity magnitude / bulk velocity</text>
+<circle cx="100.00" cy="461.43" r="3.2" fill="#111111"/>
+<circle cx="136.50" cy="163.78" r="3.2" fill="#111111"/>
+<circle cx="253.30" cy="106.28" r="3.2" fill="#111111"/>
+<circle cx="399.30" cy="82.61" r="3.2" fill="#111111"/>
+<circle cx="501.50" cy="72.46" r="3.2" fill="#111111"/>
+<circle cx="552.60" cy="123.20" r="3.2" fill="#111111"/>
+<circle cx="581.80" cy="204.37" r="3.2" fill="#111111"/>
+<circle cx="611.00" cy="224.67" r="3.2" fill="#111111"/>
+<circle cx="647.50" cy="214.52" r="3.2" fill="#111111"/>
+<circle cx="684.00" cy="200.99" r="3.2" fill="#111111"/>
+<circle cx="709.55" cy="184.08" r="3.2" fill="#111111"/>
+<circle cx="738.75" cy="200.99" r="3.2" fill="#111111"/>
+<circle cx="778.90" cy="244.96" r="3.2" fill="#111111"/>
+<circle cx="830.00" cy="461.43" r="3.2" fill="#111111"/>
+<polyline points="100.00,461.43 136.50,119.90 253.30,80.86 399.30,97.20 501.50,110.59 552.60,117.29 581.80,121.34 611.00,126.00 647.50,133.66 684.00,145.31 709.55,156.27 738.75,171.59 778.90,199.36 830.00,461.43" fill="none" stroke="#0066cc" stroke-width="2"/>
+<polyline points="100.00,461.43 136.50,124.67 253.30,68.57 399.30,92.67 501.50,109.72 552.60,117.98 581.80,123.02 611.00,126.25 647.50,133.41 684.00,145.42 709.55,157.64 738.75,177.01 778.90,209.79 830.00,461.43" fill="none" stroke="#cc3300" stroke-width="2"/>
+<line x1="650" y1="55" x2="675" y2="55" stroke="#111111" stroke-width="2"/>
+<text x="682" y="59" font-family="sans-serif" font-size="12">Enayet experiment</text>
+<line x1="650" y1="73" x2="675" y2="73" stroke="#0066cc" stroke-width="2"/>
+<text x="682" y="77" font-family="sans-serif" font-size="12">k_epsilon</text>
+<line x1="650" y1="91" x2="675" y2="91" stroke="#cc3300" stroke-width="2"/>
+<text x="682" y="95" font-family="sans-serif" font-size="12">sst_k_omega</text>
+</svg>

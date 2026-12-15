@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="19">Cook membrane loaded-edge displacement</text>
+<line x1="85.00" y1="55" x2="85.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="430.00" x2="865" y2="430.00" stroke="#e5e5e5"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.044</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">25.6</text>
+<line x1="241.00" y1="55" x2="241.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="355.00" x2="865" y2="355.00" stroke="#e5e5e5"/>
+<text x="241.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.0472</text>
+<text x="77" y="359.00" text-anchor="end" font-family="sans-serif" font-size="11">27</text>
+<line x1="397.00" y1="55" x2="397.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="280.00" x2="865" y2="280.00" stroke="#e5e5e5"/>
+<text x="397.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.0504</text>
+<text x="77" y="284.00" text-anchor="end" font-family="sans-serif" font-size="11">28.4</text>
+<line x1="553.00" y1="55" x2="553.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="205.00" x2="865" y2="205.00" stroke="#e5e5e5"/>
+<text x="553.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.0536</text>
+<text x="77" y="209.00" text-anchor="end" font-family="sans-serif" font-size="11">29.8</text>
+<line x1="709.00" y1="55" x2="709.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="130.00" x2="865" y2="130.00" stroke="#e5e5e5"/>
+<text x="709.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.0568</text>
+<text x="77" y="134.00" text-anchor="end" font-family="sans-serif" font-size="11">31.1</text>
+<line x1="865.00" y1="55" x2="865.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="55.00" x2="865" y2="55.00" stroke="#e5e5e5"/>
+<text x="865.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.06</text>
+<text x="77" y="59.00" text-anchor="end" font-family="sans-serif" font-size="11">32.5</text>
+<rect x="85" y="55" width="780" height="375" fill="none" stroke="#333"/>
+<polyline points="85.00,209.61 97.19,209.15 109.38,208.49 121.56,207.71 133.75,206.84 145.94,205.88 158.13,204.85 170.31,203.75 182.50,202.57 194.69,201.32 206.88,200.00 219.06,198.61 231.25,197.15 243.44,195.62 255.63,194.03 267.81,192.38 280.00,190.66 292.19,188.89 304.38,187.06 316.56,185.17 328.75,183.23 340.94,181.24 353.13,179.20 365.31,177.11 377.50,174.98 389.69,172.80 401.88,170.59 414.06,168.33 426.25,166.04 438.44,163.72 450.62,161.36 462.81,158.97 475.00,156.56 487.19,154.11 499.38,151.64 511.56,149.15 523.75,146.64 535.94,144.10 548.13,141.55 560.31,138.98 572.50,136.40 584.69,133.81 596.88,131.20 609.06,128.59 621.25,125.97 633.44,123.34 645.63,120.72 657.81,118.09 670.00,115.46 682.19,112.84 694.38,110.23 706.56,107.62 718.75,105.03 730.94,102.46 743.13,99.91 755.31,97.40 767.50,94.94 779.69,92.53 791.88,90.20 804.06,87.98 816.25,85.91 828.44,84.05 840.62,82.49 852.81,81.36 865.00,80.86" fill="none" stroke="#2166ac" stroke-width="1.8"/>
+<polyline points="85.00,223.24 109.38,222.09 133.75,220.36 158.13,218.23 182.50,215.77 206.88,213.05 231.25,210.08 255.63,206.88 280.00,203.47 304.38,199.85 328.75,196.05 353.13,192.07 377.50,187.93 401.88,183.63 426.25,179.20 450.62,174.64 475.00,169.97 499.38,165.21 523.75,160.37 548.13,155.47 572.50,150.53 596.88,145.57 621.25,140.61 645.63,135.68 670.00,130.81 694.38,126.03 718.75,121.41 743.13,116.99 767.50,112.87 791.88,109.18 816.25,106.08 840.62,103.85 865.00,102.88" fill="none" stroke="#4393c3" stroke-width="1.8"/>
+<polyline points="85.00,267.15 133.75,264.29 182.50,259.79 231.25,254.17 280.00,247.70 328.75,240.56 377.50,232.90 426.25,224.82 475.00,216.46 523.75,207.93 572.50,199.40 621.25,191.05 670.00,183.12 718.75,175.92 767.50,169.84 816.25,165.46 865.00,163.58" fill="none" stroke="#f4a582" stroke-width="1.8"/>
+<polyline points="85.00,404.14 182.50,397.80 280.00,388.10 377.50,376.46 475.00,363.99 572.50,351.72 670.00,340.79 767.50,332.63 865.00,329.15" fill="none" stroke="#b2182b" stroke-width="1.8"/>
+<text x="450.0" y="485" text-anchor="middle" font-family="sans-serif" font-size="14">y [m]</text>
+<text x="18" y="250.0" text-anchor="middle" transform="rotate(-90 18 250.0)" font-family="sans-serif" font-size="14">u_y [mm]</text>
+<line x1="655" y1="75" x2="683" y2="75" stroke="#2166ac" stroke-width="2"/>
+<text x="690" y="79" font-family="sans-serif" font-size="12">refined</text>
+<line x1="655" y1="97" x2="683" y2="97" stroke="#4393c3" stroke-width="2"/>
+<text x="690" y="101" font-family="sans-serif" font-size="12">fine</text>
+<line x1="655" y1="119" x2="683" y2="119" stroke="#f4a582" stroke-width="2"/>
+<text x="690" y="123" font-family="sans-serif" font-size="12">medium</text>
+<line x1="655" y1="141" x2="683" y2="141" stroke="#b2182b" stroke-width="2"/>
+<text x="690" y="145" font-family="sans-serif" font-size="12">coarse</text>
+</svg>

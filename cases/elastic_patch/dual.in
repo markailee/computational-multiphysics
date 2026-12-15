@@ -1,0 +1,24 @@
+physics = elastic
+elastic_discretization = median_dual
+mesh = mesh/mixed.msh
+output = results/patch_dual.plt
+time_scheme = steady
+youngs_modulus = 200000.0
+poisson_ratio = 0.25
+density = 1000.0
+thickness = 1.0
+plane_condition = plane_stress
+elastic_ksp = preonly
+elastic_pc = lu
+
+[boundary.left]
+displacement = rollerX
+[boundary.pin]
+displacement = rollerY
+[boundary.bottom]
+displacement = free
+[boundary.top]
+displacement = free
+[boundary.right]
+displacement = free
+traction = 1000.0 0.0

@@ -1,0 +1,2 @@
+time,iterations,velocity_change,pressure_change,max_cell_imbalance,net_boundary_flux,turbulence_change,turbulence_linear_iterations,species_change,species_composition_error,minimum_mass_fraction,maximum_mass_fraction,species_linear_iterations,temperature_change,density_change,energy_linear_iterations,converged
+0.000000000000e+00,699,4.559172322526e-04,3.649702921455e-03,1.942890293094e-16,3.413935800722e-15,8.016410082131e-06,2,9.610841991414e-07,0.000000000000e+00,-3.045193052843e-17,7.327515383733e-01,4,9.764169782102e-03,4.899046397500e-06,6,1

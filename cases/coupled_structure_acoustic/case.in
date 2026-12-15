@@ -1,0 +1,12 @@
+physics = coupled
+coupling_type = structure_acoustic
+structure_case = structure.in
+acoustic_case = acoustic.in
+structure_interface_patch = interface
+acoustic_interface_patch = interface
+dt = 0.005
+end_time = 4.0
+max_coupling_iterations = 25
+coupling_tolerance = 1.0e-8
+coupling_relaxation = 0.7
+output_dir = results/vibro

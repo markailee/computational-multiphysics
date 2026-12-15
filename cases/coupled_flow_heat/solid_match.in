@@ -1,0 +1,18 @@
+physics = heat
+mesh = mesh/solid_match.msh
+output = results/solid_match.plt
+time_scheme = steady
+density = 1.0
+heat_capacity = 1.0
+conductivity = 4.0
+initial_temperature = 380.0
+tolerance = 1.0e-10
+
+[boundary.left]
+temperature = adiabatic
+[boundary.right]
+temperature = adiabatic
+[boundary.bottom]
+temperature = fixedValue 400.0
+[boundary.interface]
+temperature = coupled

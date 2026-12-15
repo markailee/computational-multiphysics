@@ -1,0 +1,24 @@
+physics = flow
+flow_model = incompressible
+mesh = mesh/fluid.msh
+output = results/flow.plt
+time_scheme = steady
+density = 1.0
+viscosity = 0.05
+velocity_relaxation = 0.7
+pressure_relaxation = 0.3
+tolerance = 1.0e-8
+continuity_tolerance = 1.0e-9
+
+[boundary.inlet]
+velocity = parabolic 1.0
+pressure = zeroGradient
+[boundary.outlet]
+velocity = zeroGradient
+pressure = fixedValue 0.0
+[boundary.top]
+velocity = noSlip
+pressure = zeroGradient
+[boundary.interface]
+velocity = noSlip
+pressure = zeroGradient

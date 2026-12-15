@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">Flow-Structure Compliant Wall Interface Deflection vs. 1D Analytical Reference</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-12.39</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">-8.902</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.6</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">-5.411</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2.4</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">-1.92</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">3.2</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">1.572</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">5.063</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,401.63 118.33,395.75 151.67,384.89 185.00,373.21 218.33,362.55 251.67,352.69 285.00,342.78 318.33,332.93 351.67,323.37 385.00,313.56 418.33,303.73 451.67,294.14 485.00,284.29 518.33,274.41 551.67,264.77 585.00,254.86 618.33,244.92 651.67,235.21 685.00,225.19 718.33,215.08 751.67,205.06 785.00,194.34 818.33,182.90 851.67,172.86 885.00,167.68" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<polyline points="97.68,396.77 97.71,396.81 122.71,389.58 122.74,389.62 147.73,382.45 147.78,382.47 172.76,375.29 172.81,375.30 197.79,368.09 197.84,368.09 222.80,360.87 222.86,360.86 247.82,353.63 247.88,353.62 272.82,346.38 272.89,346.37 297.83,339.12 297.89,339.11 322.83,331.85 322.90,331.84 347.84,324.57 347.90,324.56 372.84,317.29 372.90,317.27 397.84,309.99 397.90,309.97 422.84,302.68 422.90,302.67 447.84,295.37 447.90,295.35 472.84,288.04 472.90,288.03 497.84,280.71 497.90,280.69 522.84,273.36 522.90,273.35 547.84,266.01 547.90,265.99 572.84,258.64 572.90,258.63 597.84,251.27 597.90,251.26 622.84,243.89 622.90,243.88 647.83,236.50 647.90,236.49 672.83,229.10 672.89,229.09 697.82,221.69 697.88,221.68 722.81,214.27 722.87,214.26 747.80,206.84 747.86,206.83 772.78,199.41 772.84,199.39 797.76,191.96 797.81,191.95 822.73,184.51 822.78,184.50 847.70,177.06 847.74,177.05 872.68,169.63 872.70,169.61" fill="none" stroke="#1b9e77" stroke-width="2.0" stroke-dasharray="6 3"/>
+<polyline points="85.00,165.89 118.33,117.33 151.67,100.84 185.00,93.00 218.33,89.30 251.67,87.65 285.00,86.93 318.33,86.61 351.67,86.47 385.00,86.42 418.33,86.38 451.67,86.37 485.00,86.38 518.33,86.38 551.67,86.39 585.00,86.44 618.33,86.51 651.67,86.69 685.00,87.08 718.33,87.89 751.67,89.67 785.00,93.53 818.33,101.39 851.67,117.70 885.00,165.89" fill="none" stroke="#2166ac" stroke-width="2.0" stroke-dasharray="4 2"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">x [m]</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Displacement [mm]</text>
+<rect x="500" y="339" width="371" height="79" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="510" y1="356" x2="536" y2="356" stroke="#b2182b" stroke-width="2.2"/>
+<text x="544" y="360" font-family="sans-serif" font-size="11.5" fill="#222">2D median-dual FVM vertical deflection u_y(x)</text>
+<line x1="510" y1="377" x2="536" y2="377" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="544" y="381" font-family="sans-serif" font-size="11.5" fill="#222">1D plane-strain reference u_y = -p(x) h_s / M_s</text>
+<line x1="510" y1="398" x2="536" y2="398" stroke="#2166ac" stroke-width="2.2" stroke-dasharray="4 2"/>
+<text x="544" y="402" font-family="sans-serif" font-size="11.5" fill="#222">2D median-dual FVM tangential shear pull u_x(x)</text>
+</svg>

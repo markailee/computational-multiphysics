@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">2D PWR Axial Temperature Profiles vs. Analytical Coolant Energy Balance (750 kW/m)</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">525.4</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.4</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">616.1</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">706.7</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.2</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">797.4</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.6</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">888</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">978.7</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="96.11,373.17 118.33,340.75 140.56,310.73 162.78,282.24 185.00,254.68 207.22,228.69 229.44,205.31 251.67,184.10 273.89,165.09 296.11,145.68 318.33,131.14 340.56,118.85 362.78,108.68 385.00,100.10 407.22,93.46 429.44,89.21 451.67,86.88 473.89,86.37 496.11,87.38 518.33,90.55 540.56,95.39 562.78,101.83 585.00,109.71 607.22,119.19 629.44,130.26 651.67,142.79 673.89,156.73 696.11,173.90 718.33,190.99 740.56,209.35 762.78,228.94 785.00,249.99 807.22,272.33 829.44,295.37 851.67,319.38 873.89,345.24" fill="none" stroke="#b2182b" stroke-width="2.2"/>
+<polyline points="94.09,400.52 112.27,398.76 130.45,397.02 148.64,395.28 166.82,393.47 185.00,391.05 203.18,388.43 221.36,386.38 239.55,384.49 257.73,382.69 275.91,380.96 294.09,377.82 312.27,375.94 330.45,374.26 348.64,372.70 366.82,371.19 385.00,369.35 403.18,367.55 421.36,366.21 439.55,365.04 457.73,363.97 475.91,363.01 494.09,361.52 512.27,360.68 530.45,359.99 548.64,359.39 566.82,358.87 585.00,358.36 603.18,358.00 621.36,357.81 639.55,357.72 657.73,357.71 675.91,357.78 694.09,358.31 712.27,358.75 730.45,359.25 748.64,359.81 766.82,360.48 785.00,361.50 803.18,362.80 821.36,363.92 839.55,365.05 857.73,366.23 875.91,367.47" fill="none" stroke="#ef8a62" stroke-width="2.0"/>
+<polyline points="94.09,401.48 112.27,401.29 130.46,401.04 148.64,400.73 166.82,400.35 185.00,399.88 203.18,399.32 221.36,398.71 239.54,398.07 257.73,397.39 275.91,396.69 294.09,395.85 312.27,395.00 330.46,394.14 348.64,393.26 366.82,392.37 385.00,391.45 403.18,390.49 421.36,389.53 439.54,388.58 457.73,387.64 475.91,386.71 494.09,385.75 512.27,384.81 530.46,383.89 548.64,382.99 566.82,382.12 585.00,381.26 603.18,380.43 621.36,379.64 639.54,378.88 657.73,378.15 675.91,377.45 694.09,376.83 712.27,376.24 730.46,375.70 748.64,375.20 766.82,374.75 785.00,374.37 803.18,374.07 821.36,373.81 839.54,373.61 857.73,373.45 875.91,373.35" fill="none" stroke="#2166ac" stroke-width="2.0"/>
+<polyline points="85.00,401.63 105.00,401.54 125.00,401.34 145.00,401.04 165.00,400.65 185.00,400.18 205.00,399.62 225.00,398.98 245.00,398.28 265.00,397.51 285.00,396.69 305.00,395.81 325.00,394.89 345.00,393.94 365.00,392.95 385.00,391.94 405.00,390.91 425.00,389.86 445.00,388.81 465.00,387.76 485.00,386.71 505.00,385.67 525.00,384.64 545.00,383.63 565.00,382.65 585.00,381.69 605.00,380.76 625.00,379.87 645.00,379.02 665.00,378.21 685.00,377.46 705.00,376.75 725.00,376.10 745.00,375.51 765.00,374.99 785.00,374.53 805.00,374.14 825.00,373.83 845.00,373.59 865.00,373.43 885.00,373.35" fill="none" stroke="#1b9e77" stroke-width="2.0" stroke-dasharray="6 3"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">axial elevation z [m]</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Temperature T [K]</text>
+<rect x="441" y="70" width="430" height="100" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="451" y1="87" x2="477" y2="87" stroke="#b2182b" stroke-width="2.2"/>
+<text x="485" y="91" font-family="sans-serif" font-size="11.5" fill="#222">Fuel centerline T_f(z) (max = 944.1 K)</text>
+<line x1="451" y1="108" x2="477" y2="108" stroke="#ef8a62" stroke-width="2.2"/>
+<text x="485" y="112" font-family="sans-serif" font-size="11.5" fill="#222">Cladding-coolant CHT interface T_Gamma(z)</text>
+<line x1="451" y1="129" x2="477" y2="129" stroke="#2166ac" stroke-width="2.2"/>
+<text x="485" y="133" font-family="sans-serif" font-size="11.5" fill="#222">Coolant bulk T_b(z) numerical (T_out = 594.45 K)</text>
+<line x1="451" y1="150" x2="477" y2="150" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="485" y="154" font-family="sans-serif" font-size="11.5" fill="#222">Analytical energy balance T_in + int q'/(m_dot*cp) (T_out = 594.45 K)</text>
+</svg>

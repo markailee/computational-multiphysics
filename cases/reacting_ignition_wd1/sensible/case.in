@@ -1,0 +1,94 @@
+physics = flow
+flow_model = compressible
+material_model = ideal_gas_mixture
+species_model = transport
+flow_coupling = compressible
+chemistry_model = finite_rate
+chemistry_ode = true
+chemistry_ode_mode = constant_volume
+energy_formulation = sensible_enthalpy
+reactions = CH4_ox
+mesh = ../mesh/reactor.msh
+output = results/ignition_wd1_sensible.plt
+
+time_scheme = backward_euler
+dt = 0.0001
+end_time = 0.012
+output_interval = 1
+gradient = least_squares
+viscous_dissipation = false
+
+species = CH4 O2 CO2 H2O N2
+diffusion_model = constant
+enthalpy_reference_temperature = 298.15
+initial_mass_fractions = 0.055177012811 0.220157657100 0.0 0.0 0.724665330090
+initial_velocity = 0.0 0.0
+initial_pressure = 101325.0
+initial_temperature = 1150.0
+
+velocity_relaxation = 0.7
+pressure_relaxation = 0.3
+energy_relaxation = 0.7
+species_relaxation = 0.7
+maximum_iterations = 400
+tolerance = 1.0e-7
+species_tolerance = 1.0e-9
+energy_tolerance = 1.0e-6
+density_tolerance = 1.0e-8
+continuity_tolerance = 1.0e-8
+log_interval = 200
+
+[species.CH4]
+molar_mass = 0.01604
+viscosity = 1.800000e-05
+thermal_conductivity = 6.500000e-02
+specific_heat = 2400.0
+formation_enthalpy = -4.664588528678304e6
+diffusivity = 2.500000e-05
+
+[species.O2]
+molar_mass = 0.03200
+viscosity = 2.400000e-05
+thermal_conductivity = 4.800000e-02
+specific_heat = 1100.0
+formation_enthalpy = 0.0
+diffusivity = 2.500000e-05
+
+[species.CO2]
+molar_mass = 0.04401
+viscosity = 2.200000e-05
+thermal_conductivity = 4.500000e-02
+specific_heat = 1300.0
+formation_enthalpy = -8.941149738695751e6
+diffusivity = 2.500000e-05
+
+[species.H2O]
+molar_mass = 0.018015
+viscosity = 2.000000e-05
+thermal_conductivity = 5.500000e-02
+specific_heat = 2450.0
+formation_enthalpy = -1.342325839578129e7
+diffusivity = 2.500000e-05
+
+[species.N2]
+molar_mass = 0.0280134
+viscosity = 2.200000e-05
+thermal_conductivity = 4.600000e-02
+specific_heat = 1200.0
+formation_enthalpy = 0.0
+diffusivity = 2.500000e-05
+
+[reaction.CH4_ox]
+reactants = CH4:1 O2:2
+products = CO2:1 H2O:2
+orders = CH4:0.2 O2:1.3
+reversible = false
+A = 6.70087e9
+b = 0.0
+Ea = 202700.0
+
+[boundary.walls]
+velocity = noSlip
+pressure = zeroGradient
+temperature = adiabatic
+mass_fractions = zeroGradient

@@ -1,0 +1,65 @@
+physics = neutron
+neutron_model = diffusion
+neutron_problem = eigenvalue
+mesh = mesh/neutron.msh
+output = results/neutron.plt
+energy_groups = 2
+materials = fuel cladding coolant
+default_material = coolant
+regions = fuel_reg clad_reg
+target_power = 7.5e5
+tolerance = 1.0e-9
+eigen_tolerance = 1.0e-10
+balance_tolerance = 1.0e-7
+maximum_iterations = 400
+linear_tolerance = 1.0e-11
+linear_solver = gmres
+preconditioner = ilu
+
+[region.fuel_reg]
+material = fuel
+bounds = 0.0 0.0045 0.0 2.0
+
+[region.clad_reg]
+material = cladding
+bounds = 0.0045 0.0053 0.0 2.0
+
+[material.fuel]
+sigma_absorption = 1.05 11.20
+nu_sigma_fission = 0.50 18.80
+sigma_fission = 0.206 7.74
+energy_release = 3.204e-11 3.204e-11
+chi = 1.0 0.0
+diffusion_coefficient = 0.014 0.0040
+scattering = 0.0 0.0 0.25 0.0
+feedback_model = pwr_linear
+reference_temperature = 560.0
+reference_moderator_temperature = 560.0
+doppler_absorption = 0.025 0.0
+doppler_nu_sigma_fission = 0.0 0.0
+
+[material.cladding]
+sigma_absorption = 0.25 1.10
+diffusion_coefficient = 0.012 0.0045
+scattering = 0.0 0.0 0.15 0.0
+
+[material.coolant]
+sigma_absorption = 0.02 0.55
+diffusion_coefficient = 0.015 0.0030
+scattering = 0.0 0.0 3.40 0.0
+feedback_model = pwr_linear
+reference_temperature = 560.0
+reference_moderator_temperature = 560.0
+thermal_expansion = 2.5e-3
+mod_dens_absorption = 0.02 0.55
+mod_dens_diffusion = -0.015 -0.0030
+mod_dens_scattering = 0.0 0.0 3.40 0.0
+
+[boundary.left]
+neutron = reflective
+[boundary.right]
+neutron = reflective
+[boundary.bottom]
+neutron = vacuum
+[boundary.top]
+neutron = vacuum

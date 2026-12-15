@@ -1,0 +1,15 @@
+physics = coupled
+coupling_type = neutron_flow_heat_msr
+flow_case = flow_forced.in
+neutron_case = neutron.in
+advect_precursors = true
+thermal_feedback = true
+coupled_flow = true
+solve_temperature = true
+target_power = 1.0e9
+initial_flow_iterations = 300
+flow_sub_iterations = 80
+max_coupling_iterations = 40
+coupling_tolerance = 1.0e-7
+coupling_relaxation = 0.7
+output_dir = results/step12_thermal_fixedflow

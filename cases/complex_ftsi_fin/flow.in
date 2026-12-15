@@ -1,0 +1,40 @@
+physics = flow
+mesh = mesh/fluid.msh
+output = results/flow.plt
+flow_model = incompressible
+density = 1.0
+viscosity = 0.02
+energy = on
+specific_heat = 2.0
+thermal_conductivity = 0.1
+time_scheme = steady
+initial_velocity = 0.6 0.0
+initial_pressure = 0.0
+initial_temperature = 300.0
+velocity_relaxation = 0.6
+pressure_relaxation = 0.3
+temperature_relaxation = 0.9
+tolerance = 1.0e-7
+continuity_tolerance = 1.0e-8
+energy_tolerance = 1.0e-8
+log_interval = 300
+[boundary.inlet]
+velocity = parabolic 0.6
+pressure = zeroGradient
+temperature = fixedValue 300.0
+[boundary.outlet]
+velocity = zeroGradient
+pressure = fixedValue 0.0
+temperature = zeroGradient
+[boundary.top]
+velocity = noSlip
+pressure = zeroGradient
+temperature = zeroGradient
+[boundary.bottom]
+velocity = noSlip
+pressure = zeroGradient
+temperature = zeroGradient
+[boundary.baffle]
+velocity = noSlip
+pressure = zeroGradient
+temperature = fixedValue 340.0

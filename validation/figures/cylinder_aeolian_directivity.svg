@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="19">Acoustic directivity at r = 10 D</text>
+<line x1="80.00" y1="55" x2="80.00" y2="435" stroke="#e5e5e5"/>
+<line x1="80" y1="435.00" x2="870" y2="435.00" stroke="#e5e5e5"/>
+<text x="80.00" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="72" y="439.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.000371</text>
+<line x1="238.00" y1="55" x2="238.00" y2="435" stroke="#e5e5e5"/>
+<line x1="80" y1="359.00" x2="870" y2="359.00" stroke="#e5e5e5"/>
+<text x="238.00" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">72</text>
+<text x="72" y="363.00" text-anchor="end" font-family="sans-serif" font-size="11">0.000704</text>
+<line x1="396.00" y1="55" x2="396.00" y2="435" stroke="#e5e5e5"/>
+<line x1="80" y1="283.00" x2="870" y2="283.00" stroke="#e5e5e5"/>
+<text x="396.00" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">144</text>
+<text x="72" y="287.00" text-anchor="end" font-family="sans-serif" font-size="11">0.00178</text>
+<line x1="554.00" y1="55" x2="554.00" y2="435" stroke="#e5e5e5"/>
+<line x1="80" y1="207.00" x2="870" y2="207.00" stroke="#e5e5e5"/>
+<text x="554.00" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">216</text>
+<text x="72" y="211.00" text-anchor="end" font-family="sans-serif" font-size="11">0.00285</text>
+<line x1="712.00" y1="55" x2="712.00" y2="435" stroke="#e5e5e5"/>
+<line x1="80" y1="131.00" x2="870" y2="131.00" stroke="#e5e5e5"/>
+<text x="712.00" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">288</text>
+<text x="72" y="135.00" text-anchor="end" font-family="sans-serif" font-size="11">0.00393</text>
+<line x1="870.00" y1="55" x2="870.00" y2="435" stroke="#e5e5e5"/>
+<line x1="80" y1="55.00" x2="870" y2="55.00" stroke="#e5e5e5"/>
+<text x="870.00" y="455" text-anchor="middle" font-family="sans-serif" font-size="11">360</text>
+<text x="72" y="59.00" text-anchor="end" font-family="sans-serif" font-size="11">0.005</text>
+<rect x="80" y="55" width="790" height="380" fill="none" stroke="#333"/>
+<polyline points="80.00,401.22 178.75,161.81 277.50,81.21 376.25,167.42 475.00,398.68 573.75,182.47 672.50,83.25 771.25,154.70" fill="none" stroke="#2166ac" stroke-width="1.8"/>
+<polyline points="80.00,408.79 90.97,380.33 101.94,352.09 112.92,324.27 123.89,297.10 134.86,270.78 145.83,245.51 156.81,221.48 167.78,198.88 178.75,177.88 189.72,158.63 200.69,141.29 211.67,125.98 222.64,112.83 233.61,101.92 244.58,93.36 255.56,87.19 266.53,83.47 277.50,82.23 288.47,83.47 299.44,87.19 310.42,93.36 321.39,101.92 332.36,112.83 343.33,125.98 354.31,141.29 365.28,158.63 376.25,177.88 387.22,198.88 398.19,221.48 409.17,245.51 420.14,270.78 431.11,297.10 442.08,324.27 453.06,352.09 464.03,380.33 475.00,408.79 485.97,380.33 496.94,352.09 507.92,324.27 518.89,297.10 529.86,270.78 540.83,245.51 551.81,221.48 562.78,198.88 573.75,177.88 584.72,158.63 595.69,141.29 606.67,125.98 617.64,112.83 628.61,101.92 639.58,93.36 650.56,87.19 661.53,83.47 672.50,82.23 683.47,83.47 694.44,87.19 705.42,93.36 716.39,101.92 727.36,112.83 738.33,125.98 749.31,141.29 760.28,158.63 771.25,177.88 782.22,198.88 793.19,221.48 804.17,245.51 815.14,270.78 826.11,297.10 837.08,324.27 848.06,352.09 859.03,380.33 870.00,408.79" fill="none" stroke="#b2182b" stroke-width="1.8" stroke-dasharray="6 3"/>
+<text x="450.0" y="485" text-anchor="middle" font-family="sans-serif" font-size="14">angle (degrees)</text>
+<text x="18" y="250.0" text-anchor="middle" transform="rotate(-90 18 250.0)" font-family="sans-serif" font-size="14">pressure amplitude</text>
+<line x1="690" y1="75" x2="718" y2="75" stroke="#2166ac" stroke-width="2"/>
+<text x="725" y="79" font-family="sans-serif" font-size="12">Acoustic fundamental amplitude (r = 10 D)</text>
+<line x1="690" y1="97" x2="718" y2="97" stroke="#b2182b" stroke-width="2"/>
+<text x="725" y="101" font-family="sans-serif" font-size="12">Ideal transverse-dipole |sin(theta)|</text>
+</svg>

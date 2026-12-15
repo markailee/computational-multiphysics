@@ -1,0 +1,34 @@
+physics = elastic
+elastic_discretization = finite_element
+mesh = mesh/medium.msh
+output = results/longitudinal_fem.plt
+youngs_modulus = 100.0
+poisson_ratio = 0.25
+density = 1.0
+thickness = 1.0
+plane_condition = plane_strain
+elastic_ksp = preonly
+elastic_pc = lu
+linear_tolerance = 1.0e-12
+linear_absolute_tolerance = 1.0e-14
+time_scheme = newmark
+dt = 0.0091287092917527683
+end_time = 0.73029674334022143
+initial_condition = longitudinal_mode
+initial_amplitude = 0.001
+mode_number = 1
+probe_position = 2.0 0.25
+output_interval = 80
+log_interval = 20
+
+[boundary.left]
+displacement = clamped
+[boundary.right]
+displacement = free
+[boundary.pin]
+displacement = rollerY
+[boundary.bottom]
+displacement = rollerY
+[boundary.top]
+displacement = rollerY
+

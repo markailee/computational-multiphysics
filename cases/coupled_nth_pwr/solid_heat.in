@@ -1,0 +1,24 @@
+physics = heat
+mesh = mesh/solid.msh
+output = results/solid_heat.plt
+time_scheme = steady
+density = 10400.0
+heat_capacity = 300.0
+conductivity = 4.0
+regions = cladding
+initial_temperature = 620.0
+temperature_relaxation = 0.95
+tolerance = 1.0e-10
+
+[region.cladding]
+bounds = 0.0045 0.0053 0.0 2.0
+conductivity = 16.0
+
+[boundary.symmetry]
+temperature = adiabatic
+[boundary.bottom]
+temperature = adiabatic
+[boundary.top]
+temperature = adiabatic
+[boundary.interface]
+temperature = coupled

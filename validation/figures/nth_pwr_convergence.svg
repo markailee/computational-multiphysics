@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">2D PWR Hybrid Volume + CHT Outer Aitken Convergence History</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">6e-18</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2.4</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">3.2e-14</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">3.8</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">1.7e-10</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">5.2</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">9.2e-07</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">6.6</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">0.0049</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">8</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">26</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,96.03 199.29,119.96 313.57,167.78 427.86,176.55 542.14,186.11 656.43,206.66 770.71,243.88 885.00,266.17" fill="none" stroke="#2166ac" stroke-width="2.0"/>
+<circle cx="85.00" cy="96.03" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="199.29" cy="119.96" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="313.57" cy="167.78" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="427.86" cy="176.55" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="542.14" cy="186.11" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="656.43" cy="206.66" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="770.71" cy="243.88" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="885.00" cy="266.17" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<polyline points="85.00,86.37 199.29,108.24 313.57,126.37 427.86,144.73 542.14,165.80 656.43,193.60 770.71,218.49 885.00,250.35" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<circle cx="85.00" cy="86.37" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="199.29" cy="108.24" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="313.57" cy="126.37" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="427.86" cy="144.73" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="542.14" cy="165.80" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="656.43" cy="193.60" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="770.71" cy="218.49" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="885.00" cy="250.35" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<polyline points="85.00,96.03 199.29,128.41 313.57,187.04 427.86,187.19 542.14,199.96 656.43,223.85 770.71,261.94" fill="none" stroke="#1b9e77" stroke-width="2.0" stroke-dasharray="5 3"/>
+<polyline points="85.00,376.11 199.29,401.63 313.57,374.08 427.86,387.68 542.14,273.14 656.43,380.85 770.71,374.45 885.00,379.40" fill="none" stroke="#762a83" stroke-width="2.0" stroke-dasharray="3 2"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">outer N-TH coupling iteration</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">relative residual / imbalance</text>
+<rect x="99" y="318" width="337" height="100" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="109" y1="335" x2="135" y2="335" stroke="#2166ac" stroke-width="2.2"/>
+<circle cx="122" cy="335" r="3.5" fill="#2166ac" stroke="white" stroke-width="0.8"/>
+<text x="143" y="339" font-family="sans-serif" font-size="11.5" fill="#222">Nominal 750 kW/m: |Delta k_eff|</text>
+<line x1="109" y1="356" x2="135" y2="356" stroke="#b2182b" stroke-width="2.2"/>
+<circle cx="122" cy="356" r="3.5" fill="#b2182b" stroke="white" stroke-width="0.8"/>
+<text x="143" y="360" font-family="sans-serif" font-size="11.5" fill="#222">Nominal 750 kW/m: relative power residual</text>
+<line x1="109" y1="377" x2="135" y2="377" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="5 3"/>
+<text x="143" y="381" font-family="sans-serif" font-size="11.5" fill="#222">Low-power 375 kW/m: |Delta k_eff|</text>
+<line x1="109" y1="398" x2="135" y2="398" stroke="#762a83" stroke-width="2.2" stroke-dasharray="3 2"/>
+<text x="143" y="402" font-family="sans-serif" font-size="11.5" fill="#222">Nominal 750 kW/m: inner CHT flux imbalance</text>
+</svg>

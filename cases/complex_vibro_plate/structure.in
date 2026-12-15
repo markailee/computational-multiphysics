@@ -1,0 +1,24 @@
+physics = elastic
+elastic_discretization = median_dual
+mesh = mesh/plate.msh
+output = results/structure.plt
+plane_condition = plane_strain
+youngs_modulus = 5400.0
+poisson_ratio = 0.3
+density = 10.0
+thickness = 1.0
+elastic_ksp = preonly
+elastic_pc = lu
+time_scheme = newmark
+newmark_beta = 0.25
+newmark_gamma = 0.5
+dt = 0.005
+end_time = 1.0
+[boundary.left]
+displacement = clamped
+[boundary.right]
+displacement = clamped
+[boundary.bottom]
+displacement = free
+[boundary.top]
+displacement = free

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">Flow-Heat-Structure (3-Field FTSI) Outer Loop Convergence History</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">8.3e-14</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.8</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">5.6e-11</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2.6</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">3.8e-08</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">3.4</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">2.6e-05</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4.2</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">0.018</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">5</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">12</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,86.37 285.00,96.97 485.00,170.19 685.00,213.59 885.00,277.15" fill="none" stroke="#2166ac" stroke-width="2.0"/>
+<circle cx="85.00" cy="86.37" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="285.00" cy="96.97" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="485.00" cy="170.19" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="685.00" cy="213.59" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="885.00" cy="277.15" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<polyline points="85.00,199.57 285.00,240.93 485.00,245.86 685.00,302.84 885.00,401.63" fill="none" stroke="#b2182b" stroke-width="2.0" stroke-dasharray="5 2"/>
+<circle cx="85.00" cy="199.57" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="285.00" cy="240.93" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="485.00" cy="245.86" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="685.00" cy="302.84" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="885.00" cy="401.63" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<polyline points="85.00,204.76 285.00,246.54 485.00,251.22 685.00,313.33 885.00,401.63" fill="none" stroke="#1b9e77" stroke-width="2.0" stroke-dasharray="3 2"/>
+<circle cx="85.00" cy="204.76" r="4.0" fill="#1b9e77" stroke="white" stroke-width="1"/>
+<circle cx="285.00" cy="246.54" r="4.0" fill="#1b9e77" stroke="white" stroke-width="1"/>
+<circle cx="485.00" cy="251.22" r="4.0" fill="#1b9e77" stroke="white" stroke-width="1"/>
+<circle cx="685.00" cy="313.33" r="4.0" fill="#1b9e77" stroke="white" stroke-width="1"/>
+<circle cx="885.00" cy="401.63" r="4.0" fill="#1b9e77" stroke="white" stroke-width="1"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">outer FTSI iteration</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">relative residual / imbalance</text>
+<rect x="99" y="339" width="426" height="79" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="109" y1="356" x2="135" y2="356" stroke="#2166ac" stroke-width="2.2"/>
+<circle cx="122" cy="356" r="3.5" fill="#2166ac" stroke="white" stroke-width="0.8"/>
+<text x="143" y="360" font-family="sans-serif" font-size="11.5" fill="#222">ALE interface displacement residual (2.37e-8 at iter 5)</text>
+<line x1="109" y1="377" x2="135" y2="377" stroke="#b2182b" stroke-width="2.2" stroke-dasharray="5 2"/>
+<circle cx="122" cy="377" r="3.5" fill="#b2182b" stroke="white" stroke-width="0.8"/>
+<text x="143" y="381" font-family="sans-serif" font-size="11.5" fill="#222">CHT interface temperature residual</text>
+<line x1="109" y1="398" x2="135" y2="398" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="3 2"/>
+<circle cx="122" cy="398" r="3.5" fill="#1b9e77" stroke="white" stroke-width="0.8"/>
+<text x="143" y="402" font-family="sans-serif" font-size="11.5" fill="#222">CHT global heat flux imbalance</text>
+</svg>

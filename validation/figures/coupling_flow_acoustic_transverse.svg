@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">Pridmore-Brown Downstream Shear Refraction: Transverse Pressure Focusing Toward Duct Walls</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">-0.1116</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.2</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">0.181</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.4</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">0.4735</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.6</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">0.766</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">1.058</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">1.351</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,86.37 125.00,92.77 165.00,109.37 205.00,132.00 245.00,156.75 285.00,179.99 325.00,199.73 365.00,215.15 405.00,226.07 445.00,232.56 485.00,234.74 525.00,232.69 565.00,226.36 605.00,215.65 645.00,200.51 685.00,181.11 725.00,158.32 765.00,134.18 805.00,111.36 845.00,93.81 885.00,87.05" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<circle cx="85.00" cy="86.37" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="165.00" cy="109.37" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="245.00" cy="156.75" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="325.00" cy="199.73" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="405.00" cy="226.07" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="485.00" cy="234.74" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="565.00" cy="226.36" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="645.00" cy="200.51" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="725.00" cy="158.32" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="805.00" cy="111.36" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<circle cx="885.00" cy="87.05" r="4.0" fill="#b2182b" stroke="white" stroke-width="1"/>
+<polyline points="85.00,401.63 125.00,365.38 165.00,332.95 205.00,304.34 245.00,279.54 285.00,258.56 325.00,241.39 365.00,228.03 405.00,218.50 445.00,212.77 485.00,210.86 525.00,212.77 565.00,218.50 605.00,228.03 645.00,241.39 685.00,258.56 725.00,279.54 765.00,304.34 805.00,332.95 845.00,365.38 885.00,401.63" fill="none" stroke="#2166ac" stroke-width="2.0" stroke-dasharray="5 3"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">y [m]   (Rigid walls at y = 0 and y = 1)</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Amplitude</text>
+<rect x="441" y="360" width="430" height="58" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="451" y1="377" x2="477" y2="377" stroke="#b2182b" stroke-width="2.2"/>
+<circle cx="464" cy="377" r="3.5" fill="#b2182b" stroke="white" stroke-width="0.8"/>
+<text x="485" y="381" font-family="sans-serif" font-size="11.5" fill="#222">Acoustic pressure p'(y) at x = 2.80 m (wall/center = 1.874)</text>
+<line x1="451" y1="398" x2="477" y2="398" stroke="#2166ac" stroke-width="2.2" stroke-dasharray="5 3"/>
+<text x="485" y="402" font-family="sans-serif" font-size="11.5" fill="#222">Scaled Poiseuille shear velocity 2*U_x(y) [m/s]</text>
+</svg>

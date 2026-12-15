@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440">
+  <defs>
+    <marker id="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#137c8b"/>
+    </marker>
+    <marker id="tb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef8354"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif;fill:#183247}
+    .h{font-size:14.5px;font-weight:bold}.t{font-size:12.5px}.s{font-size:11.5px;fill:#536c7c}.c{font-size:12px;font-family:Consolas,'Courier New',monospace;fill:#103e58}
+    .tag{font-size:11.5px;font-weight:bold;fill:#a8491f}
+    .bt{fill:#e7f1f5;stroke:#137c8b;stroke-width:1.8}
+    .bo{fill:#fff1e8;stroke:#ef8354;stroke-width:1.8}
+    .bg{fill:#ffffff;stroke:#0d3f60;stroke-width:1.8}
+  </style>
+  <rect width="1120" height="440" rx="12" fill="#f7fafc"/>
+
+  <!-- top: declarative case -->
+  <rect class="bg" x="20" y="14" width="1080" height="58" rx="8"/>
+  <text x="34" y="34" class="h">耦合算例（声明式）</text>
+  <text x="34" y="55" class="c">[coupling]  scheme = picard_aitken   solvers = flow, solid   link = flow.wall_T → solid.iface_T ; solid.iface_q → flow.wall_q   transfer = conservative_cht</text>
+
+  <path d="M 560 74 L 560 92" stroke="#137c8b" stroke-width="2" marker-end="url(#ta)"/>
+
+  <!-- middle: kernel -->
+  <rect class="bo" x="380" y="94" width="360" height="190" rx="10"/>
+  <text x="560" y="116" text-anchor="middle" class="h">CouplingKernel（唯一一份循环）</text>
+  <text x="396" y="140" class="c">for step: snapshot(all)</text>
+  <text x="396" y="158" class="c">  for k: restore(all)</text>
+  <text x="396" y="176" class="c">    for link in order: send→advance</text>
+  <text x="396" y="194" class="c">    r = x̃ − x ;  x += ω(r)  // Aitken/IQN</text>
+  <text x="396" y="212" class="c">    if converged(r, tol): break</text>
+  <text x="396" y="230" class="c">  commit(all) ; monitor.record(step)</text>
+  <text x="396" y="256" class="tag">可插拔：Relaxation · 收敛判据 · 子循环顺序</text>
+  <text x="396" y="274" class="s">统一 CSV 监视器替代各 runX 的手写表头</text>
+
+  <!-- left: solvers -->
+  <rect class="bt" x="20" y="94" width="330" height="190" rx="10"/>
+  <text x="34" y="116" class="h">CoupledPhysics（扩展 PhysicsSolver）</text>
+  <text x="34" y="140" class="c">initialize() / advance(dt)</text>
+  <text x="34" y="158" class="c">snapshot() / restore() / commit()</text>
+  <text x="34" y="176" class="c">exportField("wall_T") → FieldView</text>
+  <text x="34" y="194" class="c">importField("iface_T", FieldView)</text>
+  <text x="34" y="212" class="c">fieldInfo(): 位置·分量·强/广延量</text>
+  <text x="34" y="238" class="tag">Flow · Heat · Elastic · Acoustic · Neutron</text>
+  <text x="34" y="256" class="s">每个求解器只声明自己能给/能收的量，</text>
+  <text x="34" y="272" class="s">不再暴露 setInterfaceTemperature 等专用函数</text>
+
+  <!-- right: transfers -->
+  <rect class="bt" x="770" y="94" width="330" height="190" rx="10"/>
+  <text x="784" y="116" class="h">Transfer（封装 InterfaceMapper）</text>
+  <text x="784" y="140" class="c">map(FieldView src) → FieldView</text>
+  <text x="784" y="158" class="c">adjoint(): 反向传递（虚功共轭）</text>
+  <text x="784" y="176" class="c">conservationError(): 总量检查</text>
+  <text x="784" y="198" class="t">· 面守恒（热流、牵引力）</text>
+  <text x="784" y="216" class="t">· 节点线性插值（位移、速度）</text>
+  <text x="784" y="234" class="t">· 多边形裁剪体映射（功率、温度）</text>
+  <text x="784" y="252" class="t">· 体积 IDW（背景流→声学）</text>
+  <text x="784" y="272" class="tag">按 FieldInfo 自动选默认传递方式</text>
+
+  <path d="M 352 190 L 378 190" stroke="#137c8b" stroke-width="2" marker-end="url(#ta)"/>
+  <path d="M 742 190 L 768 190" stroke="#ef8354" stroke-width="2" marker-end="url(#tb)"/>
+
+  <!-- bottom: infrastructure -->
+  <rect class="bt" x="20" y="306" width="260" height="116" rx="10"/>
+  <text x="34" y="328" class="h">StateRegistry</text>
+  <text x="34" y="348" class="t">Field/向量注册一次，</text>
+  <text x="34" y="366" class="t">snapshot/restore 自动完成，</text>
+  <text x="34" y="384" class="t">取代 22 个 saved* 成员</text>
+  <rect class="bt" x="296" y="306" width="260" height="116" rx="10"/>
+  <text x="310" y="328" class="h">Settings（带模式的配置）</text>
+  <text x="310" y="348" class="t">声明键、默认值、范围、单位；</text>
+  <text x="310" y="366" class="t">未知键报警，构造时一次读完，</text>
+  <text x="310" y="384" class="t">求解循环内不再查字符串</text>
+  <rect class="bt" x="572" y="306" width="260" height="116" rx="10"/>
+  <text x="586" y="328" class="h">CSR 矩阵 + 固定稀疏模式</text>
+  <text x="586" y="348" class="t">网格不变时模式只建一次，</text>
+  <text x="586" y="366" class="t">每次迭代只刷新数值，</text>
+  <text x="586" y="384" class="t">直通 PETSc MatSetValuesCSR</text>
+  <rect class="bt" x="848" y="306" width="252" height="116" rx="10"/>
+  <text x="862" y="328" class="h">SolverRegistry</text>
+  <text x="862" y="348" class="t">main 不再 if/else 分派；</text>
+  <text x="862" y="366" class="t">新物理场自注册，</text>
+  <text x="862" y="384" class="t">耦合器按名字取用</text>
+</svg>

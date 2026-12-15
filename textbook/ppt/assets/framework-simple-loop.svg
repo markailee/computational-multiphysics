@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340">
+  <defs>
+    <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#137c8b"/>
+    </marker>
+    <marker id="sb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef8354"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif;fill:#183247}
+    .h{font-size:14px;font-weight:bold}.t{font-size:12px}.n{font-size:12px;font-weight:bold;fill:#fff}
+    .tag{font-size:11.5px;font-weight:bold;fill:#a8491f}
+    .core{fill:#e7f1f5;stroke:#137c8b;stroke-width:1.8}
+    .mod{fill:#fff1e8;stroke:#ef8354;stroke-width:1.8}
+    .chk{fill:#ffffff;stroke:#0d3f60;stroke-width:1.8}
+  </style>
+  <rect width="1120" height="340" rx="12" fill="#f7fafc"/>
+  <text x="20" y="26" class="h">SimpleSolver::solveStep() 中的一次外迭代（蓝＝压力–速度核心，橙＝可选模块，按 case.in 是否启用）</text>
+
+  <!-- row 1 -->
+  <rect class="mod" x="20" y="44" width="200" height="104" rx="8"/>
+  <circle cx="38" cy="62" r="11" fill="#0d3f60"/><text x="38" y="66" text-anchor="middle" class="n">0</text>
+  <text x="56" y="67" class="h">本轮开始</text>
+  <text x="32" y="90" class="t">保存 U、ρ 的上一轮值</text>
+  <text x="32" y="108" class="t">Energy / Turbulence /</text>
+  <text x="32" y="124" class="t">Species / Multiphase</text>
+  <text x="32" y="140" class="t">.beginIteration()</text>
+
+  <rect class="core" x="250" y="44" width="200" height="104" rx="8"/>
+  <circle cx="268" cy="62" r="11" fill="#0d3f60"/><text x="268" y="66" text-anchor="middle" class="n">1</text>
+  <text x="286" y="67" class="h">solveMomentum</text>
+  <text x="262" y="90" class="t">组装 u、v 动量方程</text>
+  <text x="262" y="108" class="t">隐式迎风 + 延迟修正</text>
+  <text x="262" y="124" class="t">压力梯度、浮力、ALE 项</text>
+  <text x="262" y="140" class="tag">§3.1 · 保存 a_P 供 Rhie–Chow</text>
+
+  <rect class="core" x="480" y="44" width="200" height="104" rx="8"/>
+  <circle cx="498" cy="62" r="11" fill="#0d3f60"/><text x="498" y="66" text-anchor="middle" class="n">2</text>
+  <text x="516" y="67" class="h">correctPressure</text>
+  <text x="492" y="90" class="t">Rhie–Chow 面质量通量</text>
+  <text x="492" y="108" class="t">解 p′ 方程（可压含密度项）</text>
+  <text x="492" y="124" class="t">修正 U、p、ṁ_f（守恒）</text>
+  <text x="492" y="140" class="tag">§3.2 · 无定压边界时钉住参考单元</text>
+
+  <rect class="mod" x="710" y="44" width="200" height="104" rx="8"/>
+  <circle cx="728" cy="62" r="11" fill="#0d3f60"/><text x="728" y="66" text-anchor="middle" class="n">3</text>
+  <text x="746" y="67" class="h">multiphase.solve</text>
+  <text x="722" y="90" class="t">VOF / 代数滑移 /</text>
+  <text x="722" y="108" class="t">Euler–Euler / DPM</text>
+  <text x="722" y="124" class="t">更新 ρ、μ 与界面力</text>
+  <text x="722" y="140" class="tag">§3.8–3.10</text>
+
+  <rect class="mod" x="940" y="44" width="160" height="104" rx="8"/>
+  <circle cx="958" cy="62" r="11" fill="#0d3f60"/><text x="958" y="66" text-anchor="middle" class="n">4</text>
+  <text x="976" y="67" class="h">turbulence</text>
+  <text x="952" y="90" class="t">k–ε / SST</text>
+  <text x="952" y="108" class="t">更新 ν_t、壁面函数</text>
+  <text x="952" y="124" class="t">k、ε(ω) 输运方程</text>
+  <text x="952" y="140" class="tag">§3.3–3.4</text>
+
+  <path d="M 222 96 L 248 96" stroke="#137c8b" stroke-width="2" marker-end="url(#sa)"/>
+  <path d="M 452 96 L 478 96" stroke="#137c8b" stroke-width="2" marker-end="url(#sa)"/>
+  <path d="M 682 96 L 708 96" stroke="#137c8b" stroke-width="2" marker-end="url(#sa)"/>
+  <path d="M 912 96 L 938 96" stroke="#137c8b" stroke-width="2" marker-end="url(#sa)"/>
+
+  <!-- row 2 -->
+  <rect class="mod" x="940" y="176" width="160" height="104" rx="8"/>
+  <circle cx="958" cy="194" r="11" fill="#0d3f60"/><text x="958" y="198" text-anchor="middle" class="n">5</text>
+  <text x="976" y="199" class="h">chemistry</text>
+  <text x="952" y="222" class="t">Arrhenius / EDM /</text>
+  <text x="952" y="238" class="t">EDC / PaSR …</text>
+  <text x="952" y="254" class="t">或 RK2 ODE 分裂</text>
+  <text x="952" y="270" class="tag">§3.12</text>
+
+  <rect class="mod" x="710" y="176" width="200" height="104" rx="8"/>
+  <circle cx="728" cy="194" r="11" fill="#0d3f60"/><text x="728" y="198" text-anchor="middle" class="n">6</text>
+  <text x="746" y="199" class="h">multiSpecies.solve</text>
+  <text x="722" y="222" class="t">各组分 Y_k 输运</text>
+  <text x="722" y="238" class="t">零和修正 Fick 扩散</text>
+  <text x="722" y="254" class="t">有界性/归一化检查</text>
+  <text x="722" y="270" class="tag">§3.11</text>
+
+  <rect class="mod" x="480" y="176" width="200" height="104" rx="8"/>
+  <circle cx="498" cy="194" r="11" fill="#0d3f60"/><text x="498" y="198" text-anchor="middle" class="n">7</text>
+  <text x="516" y="199" class="h">energy.solve</text>
+  <text x="492" y="222" class="t">T 或总焓 H 输运方程</text>
+  <text x="492" y="238" class="t">CHT/热源/体积汇</text>
+  <text x="492" y="254" class="t">→ updateMaterialProperties</text>
+  <text x="492" y="270" class="tag">§3.6–3.7</text>
+
+  <rect class="chk" x="250" y="176" width="200" height="104" rx="8"/>
+  <circle cx="268" cy="194" r="11" fill="#0d3f60"/><text x="268" y="198" text-anchor="middle" class="n">8</text>
+  <text x="286" y="199" class="h">诊断与收敛判据</text>
+  <text x="262" y="222" class="t">cellImbalance、ΔU、Δp</text>
+  <text x="262" y="238" class="t">Δk、ΔY、ΔT、Δρ</text>
+  <text x="262" y="254" class="t">全部小于容差才收敛</text>
+  <text x="262" y="270" class="tag">FlowDiagnostics</text>
+
+  <path d="M 1020 150 L 1020 174" stroke="#137c8b" stroke-width="2" marker-end="url(#sa)"/>
+  <path d="M 938 228 L 912 228" stroke="#137c8b" stroke-width="2" marker-end="url(#sa)"/>
+  <path d="M 708 228 L 682 228" stroke="#137c8b" stroke-width="2" marker-end="url(#sa)"/>
+  <path d="M 478 228 L 452 228" stroke="#137c8b" stroke-width="2" marker-end="url(#sa)"/>
+  <path d="M 250 252 L 140 252 L 140 152" stroke="#ef8354" stroke-width="2" fill="none" marker-end="url(#sb)"/>
+  <text x="150" y="246" class="tag" style="font-size:12px">未收敛：回到 0，进入下一外迭代</text>
+
+  <text x="20" y="312" class="t">外层 run()：稳态只调用一次 solveStep；瞬态在每个 Δt 内调用 solveStep，再 updateTimeHistory()（U^{n}→U^{n-1}→U^{n-2}）。</text>
+  <text x="20" y="330" class="t">耦合接口：solveSteadyStep / advanceCoupledStep 直接复用同一个 solveStep，只是不写文件、迭代次数由 CoupledSolver 指定。</text>
+</svg>

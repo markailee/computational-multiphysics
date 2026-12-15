@@ -1,0 +1,29 @@
+physics = acoustic
+acoustic_discretization = median_dual
+mesh = ../acoustic_cavity/mesh/medium_mixed.msh
+output = results/oblique_dual.plt
+
+density = 1.0
+sound_speed = 1.0
+mean_velocity = 0.2 -0.1
+time_scheme = central_difference
+dt = 0.012019230769230769
+end_time = 0.9615384615384615
+output_interval = 80
+log_interval = 80
+
+initial_condition = plane_wave
+initial_amplitude = 1.0
+wave_direction = 0.6 0.8
+wave_number = 6.283185307179586
+wave_phase = 0.2
+probe_position = 0.25 0.25
+
+[boundary.left]
+pressure = planeWave
+[boundary.right]
+pressure = planeWave
+[boundary.bottom]
+pressure = planeWave
+[boundary.top]
+pressure = planeWave

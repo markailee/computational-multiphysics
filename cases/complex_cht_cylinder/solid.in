@@ -1,0 +1,14 @@
+physics = solid_heat
+mesh = mesh/solid_annulus.msh
+output = results/solid_heat.plt
+density = 1.0
+heat_capacity = 1.0
+conductivity = 1.0
+time_scheme = steady
+initial_temperature = 370.0
+temperature_relaxation = 1.0
+tolerance = 1.0e-10
+[boundary.inner_hot]
+temperature = fixedValue 400.0
+[boundary.interface]
+temperature = coupled

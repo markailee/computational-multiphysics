@@ -1,0 +1,16 @@
+physics = coupled
+coupling_type = flow_structure
+flow_case = flow.in
+structure_case = structure.in
+flow_interface_patch = baffle
+structure_interface_patch = wetted
+flow_fixed_patches = inlet outlet
+flow_slide_x_patches = top bottom
+ale_mesh_motion = true
+virtual_work_traction = true
+transient = false
+max_coupling_iterations = 25
+coupling_tolerance = 1.0e-7
+coupling_relaxation = 0.6
+flow_sub_iterations = 250
+output_dir = results

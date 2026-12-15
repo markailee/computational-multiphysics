@@ -1,0 +1,2 @@
+outer_iter,cht_iters,k_eff,reactivity_pcm,delta_k,rel_power_res,flux_imbal_rel,power_fission,power_solid,q_cht_solid,q_cht_fluid,q_coolant_enthalpy,mean_fuel_temp,max_fuel_temp,mean_mod_temp,outlet_mod_temp,axial_offset
+1,131,1.333906028840e+00,2.503220029151e+04,3.339060288396e-01,1.000000000000e+00,4.656612859794e-15,7.500000000000e+05,7.500000000000e+05,7.500000021394e+05,7.500000021394e+05,7.499964638341e+05,7.378287850869e+02,9.661885242090e+02,5.810206032613e+02,5.944464866179e+02,1.792019853989e-12

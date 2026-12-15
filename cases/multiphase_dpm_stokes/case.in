@@ -1,0 +1,43 @@
+mesh = mesh/box.msh
+output = results/dpm_stokes.plt
+physics = flow
+flow_model = incompressible
+density = 1.2
+viscosity = 1.8e-5
+multiphase_model = dpm
+dpm_stokes_drag = true
+dpm_two_way = false
+dpm_wall_mode = reflect
+dpm_substeps = 20
+dpm_output = results/dpm_trajectories.csv
+dpm_parcels = p1
+dpm.p1.position = 0.1 0.9
+dpm.p1.velocity = 0.0 0.0
+dpm.p1.diameter = 1.0e-4
+dpm.p1.density = 1000.0
+dpm.p1.count = 1
+gravity = 0 -9.81
+time_scheme = backward_euler
+dt = 0.02
+end_time = 0.40
+output_interval = 20
+initial_velocity = 0 0
+initial_pressure = 0
+velocity_relaxation = 0.7
+pressure_relaxation = 0.3
+maximum_iterations = 80
+tolerance = 1.0e-7
+continuity_tolerance = 1.0e-9
+log_interval = 80
+[boundary.left]
+velocity = noSlip
+pressure = zeroGradient
+[boundary.right]
+velocity = noSlip
+pressure = zeroGradient
+[boundary.bottom]
+velocity = noSlip
+pressure = zeroGradient
+[boundary.top]
+velocity = noSlip
+pressure = zeroGradient

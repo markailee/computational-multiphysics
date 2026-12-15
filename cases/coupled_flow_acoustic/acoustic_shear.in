@@ -1,0 +1,24 @@
+physics = acoustic
+acoustic_discretization = median_dual
+mesh = mesh/acoustic_shear.msh
+output = results/acoustic_shear.plt
+density = 1.0
+sound_speed = 1.0
+mean_velocity = 0.0 0.0
+time_scheme = newmark
+dt = 0.01
+end_time = 1.5
+initial_condition = gaussian_pulse
+initial_amplitude = 1.0
+gaussian_center = 1.0 0.5
+gaussian_width = 0.16
+wave_direction = 1.0 0.0
+
+[boundary.left]
+pressure = absorbing
+[boundary.right]
+pressure = absorbing
+[boundary.bottom]
+pressure = rigid
+[boundary.top]
+pressure = rigid

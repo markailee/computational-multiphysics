@@ -1,0 +1,2 @@
+time,min_pressure,max_pressure,energy,linear_iterations,linear_residual,courant,discretization,nodal_area_sum,stiffness_relative_asymmetry
+1.000000000000e+00,-5.598333792170e-01,6.409189302407e-01,1.667627642415e+00,2,1.145537039723e-13,0.000000000000e+00,median_dual,1.000000000000e+00,2.479498088330e-15

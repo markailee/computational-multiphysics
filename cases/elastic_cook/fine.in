@@ -1,0 +1,22 @@
+physics = elastic
+elastic_discretization = median_dual
+mesh = mesh/fine.msh
+output = results/cook_fine.plt
+time_scheme = steady
+youngs_modulus = 70000000.0
+poisson_ratio = 0.3333333333333333
+density = 2700.0
+thickness = 1.0
+plane_condition = plane_strain
+elastic_ksp = preonly
+elastic_pc = lu
+
+[boundary.left]
+displacement = clamped
+[boundary.right]
+displacement = free
+traction = 0.0 6250000.0
+[boundary.bottom]
+displacement = free
+[boundary.top]
+displacement = free

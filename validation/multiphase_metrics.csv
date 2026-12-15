@@ -1,0 +1,7 @@
+case,model,primary_metric,numerical,reference,relative_error,aux_metric,passed
+vof_static_droplet,vof,laplace_dp_Pa,3.9980506438266215,4.0,0.00048733904334463674,u_parasitic=8.748e-03;vol_err=8.987e-05,1
+vof_dambreak_2d,vof,toe_x_over_a_at_0.2s,3.7083333333349997,2.95,0.25706214689322016,"vol_err=2.255e-15;alpha=[0.000,1.000]",1
+asm_settling_column,algebraic_slip,terminal_slip_m_s,0.015848577163310937,0.015848573439847632,2.3493996599608448e-07,vol_err=9.758e-15;y_front=0.690 (ref 0.673);bed_alpha=0.251,1
+euler_euler_settling,euler_euler,relative_velocity_m_s,0.01710998115482195,0.017110053006195326,4.199365913673887e-06,vol_err=1.648e-14;y_front=0.681 (ref 0.663);bed_alpha=0.277,1
+dpm_stokes_settling,dpm,final_y_m,0.7883679794131,0.7883679794133247,2.028857811882748e-12,vy_err=2.943e-12,1
+dpm_poiseuille_dispersion,dpm,fine_parcel_x_m,1.642065028815,1.6,0.0,fine_y=0.1118;coarse_ymin=0.0000,1

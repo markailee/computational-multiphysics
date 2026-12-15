@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500">
+<rect width="1100" height="500" rx="24" fill="#f5f8fb"/>
+<text x="550" y="44" text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="28" font-weight="700" fill="#123b5d">吸收边界：自然通量的法向 / 切向分解</text>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#ef8354"/></marker></defs>
+<path d="M350 80 V420" stroke="#123b5d" stroke-width="6"/>
+<path d="M360 95 H540 M360 405 H540" stroke="#9fb3c2" stroke-width="2"/>
+<text x="315" y="255" transform="rotate(-90 315 255)" text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="25" fill="#123b5d">人工出口 Γb</text>
+<path d="M205 250 H315" stroke="#137c8b" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="165" y="220" font-family="Arial,Microsoft YaHei,sans-serif" font-size="25" fill="#137c8b">出射波</text>
+<path d="M350 250 H500" stroke="#ef8354" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="410" y="225" font-family="Arial,Microsoft YaHei,sans-serif" font-size="25" fill="#ef8354">n</text>
+<path d="M350 250 V115" stroke="#137c8b" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="365" y="150" font-family="Arial,Microsoft YaHei,sans-serif" font-size="24" fill="#137c8b">切向 ∇ₜp</text>
+<path d="M110 345 H295" stroke="#123b5d" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="115" y="380" font-family="Arial,Microsoft YaHei,sans-serif" font-size="24" fill="#123b5d">平均流 U，Mₙ = M·n</text>
+<g font-family="Arial,Microsoft YaHei,sans-serif" fill="#123b5d">
+<text x="600" y="120" font-size="25" font-weight="700">pₜ / [c(1+Mₙ)] + ∂p/∂n = 0</text>
+<text x="600" y="180" font-size="24">qₙ = −(1−Mₙ²)pₜ / [ρc(1+Mₙ)]</text>
+<text x="600" y="222" font-size="24">　　 − Mₙ( M·∇ₜp ) / ρ</text>
+<rect x="585" y="270" width="450" height="125" rx="16" fill="#e7f1f5" stroke="#137c8b" stroke-width="2"/>
+<text x="610" y="310" font-size="23">法向时间项 → 正阻尼 Cᵇ</text>
+<text x="610" y="350" font-size="23">切向梯度项 → 刚度 Kᵇ</text>
+<text x="610" y="383" font-size="20" fill="#4d6678">M = 0 时退化为常见一阶吸收边界</text>
+</g>
+<text x="550" y="465" text-anchor="middle" font-family="Arial,Microsoft YaHei,sans-serif" font-size="21" fill="#4d6678">边界积分使用同一个 Nₐ；内部面相消，物理边界不能遗漏</text>
+</svg>

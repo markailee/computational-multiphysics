@@ -1,0 +1,11 @@
+physics = coupled
+coupling_type = flow_acoustic
+flow_case = flow.in
+acoustic_case = acoustic.in
+transient_flow = false
+temperature_sound_speed = true
+gamma = 1.4
+gas_constant = 0.002380952380952381
+dt = 0.01
+end_time = 1.8
+output_dir = results

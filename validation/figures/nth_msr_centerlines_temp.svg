@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">CNRS 2D MSFR Centerline Temperature Profiles (P = 1.0 GW)</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">914.3</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.4</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">1001</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">1088</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.2</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">1175</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1.6</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">1262</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">1348</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,228.04 885.00,228.04" fill="none" stroke="#1b9e77" stroke-width="2.0" stroke-dasharray="6 3"/>
+<polyline points="93.33,389.48 110.00,324.76 126.67,279.40 143.33,247.39 160.00,223.22 176.67,203.96 193.33,188.15 210.00,175.28 226.67,165.57 243.33,159.73 260.00,156.06 276.67,153.78 293.33,152.09 310.00,150.40 326.67,148.55 343.33,146.73 360.00,145.02 376.67,143.26 393.33,141.23 410.00,138.87 426.67,136.14 443.33,133.09 460.00,129.75 476.67,126.21 493.33,122.55 510.00,118.90 526.67,115.41 543.33,112.25 560.00,109.62 576.67,107.73 593.33,106.83 610.00,107.16 626.67,109.02 643.33,112.74 660.00,118.62 676.67,126.61 693.33,136.81 710.00,149.20 726.67,163.87 743.33,181.05 760.00,201.14 776.67,224.43 793.33,250.90 810.00,279.80 826.67,309.71 843.33,339.09 860.00,365.18 876.67,395.03" fill="none" stroke="#2166ac" stroke-width="2.0"/>
+<polyline points="93.33,401.63 110.00,377.22 126.67,358.04 143.33,341.05 160.00,325.37 176.67,310.61 193.33,296.57 210.00,283.13 226.67,270.20 243.33,257.75 260.00,245.74 276.67,234.15 293.33,222.98 310.00,212.21 326.67,201.84 343.33,191.88 360.00,182.33 376.67,173.20 393.33,164.48 410.00,156.20 426.67,148.34 443.33,140.92 460.00,133.95 476.67,127.42 493.33,121.34 510.00,115.72 526.67,110.57 543.33,105.89 560.00,101.71 576.67,98.03 593.33,94.87 610.00,92.28 626.67,90.27 643.33,88.89 660.00,88.17 676.67,88.21 693.33,89.17 710.00,91.25 726.67,94.66 743.33,99.74 760.00,107.01 776.67,117.27 793.33,131.94 810.00,153.63 826.67,186.63 843.33,231.37 860.00,273.58 876.67,313.12" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<polyline points="97.50,392.67 122.50,356.57 147.50,329.18 172.50,305.76 197.50,284.74 222.50,265.41 247.50,247.41 272.50,230.50 297.50,214.57 322.50,199.55 347.50,185.38 372.50,172.04 397.50,159.53 422.50,147.86 447.50,137.03 472.50,127.08 497.50,118.04 522.50,109.95 547.50,102.87 572.50,96.88 597.50,92.08 622.50,88.59 647.50,86.61 672.50,86.37 697.50,88.26 722.50,92.83 747.50,100.98 772.50,114.21 797.50,135.25 822.50,169.41 847.50,227.79 872.50,330.00" fill="none" stroke="#762a83" stroke-width="2.0" stroke-dasharray="4 2"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">coordinate x or y [m]</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Temperature T [K]</text>
+<rect x="441" y="318" width="430" height="100" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="451" y1="335" x2="477" y2="335" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="485" y="339" font-family="sans-serif" font-size="11.5" fill="#222">Exact cavity mean T_mean = T_ref + P/(V*gamma) = 1150.0 K</text>
+<line x1="451" y1="356" x2="477" y2="356" stroke="#2166ac" stroke-width="2.2"/>
+<text x="485" y="360" font-family="sans-serif" font-size="11.5" fill="#222">Step 1.4 (48x48) T along horizontal AA' (y = 1 m)</text>
+<line x1="451" y1="377" x2="477" y2="377" stroke="#b2182b" stroke-width="2.2"/>
+<text x="485" y="381" font-family="sans-serif" font-size="11.5" fill="#222">Step 1.4 (48x48) T along vertical BB' (x = 1 m)</text>
+<line x1="451" y1="398" x2="477" y2="398" stroke="#762a83" stroke-width="2.2" stroke-dasharray="4 2"/>
+<text x="485" y="402" font-family="sans-serif" font-size="11.5" fill="#222">Step 1.3 natural convection T along BB' (upward thermal plume)</text>
+</svg>

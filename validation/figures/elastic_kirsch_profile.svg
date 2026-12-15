@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="sans-serif" font-size="19">Normal stress on the vertical symmetry boundary</text>
+<line x1="85.00" y1="55" x2="85.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="430.00" x2="865" y2="430.00" stroke="#e5e5e5"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">0.846</text>
+<line x1="241.00" y1="55" x2="241.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="355.00" x2="865" y2="355.00" stroke="#e5e5e5"/>
+<text x="241.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">2.8</text>
+<text x="77" y="359.00" text-anchor="end" font-family="sans-serif" font-size="11">1.31</text>
+<line x1="397.00" y1="55" x2="397.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="280.00" x2="865" y2="280.00" stroke="#e5e5e5"/>
+<text x="397.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">4.6</text>
+<text x="77" y="284.00" text-anchor="end" font-family="sans-serif" font-size="11">1.77</text>
+<line x1="553.00" y1="55" x2="553.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="205.00" x2="865" y2="205.00" stroke="#e5e5e5"/>
+<text x="553.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">6.4</text>
+<text x="77" y="209.00" text-anchor="end" font-family="sans-serif" font-size="11">2.23</text>
+<line x1="709.00" y1="55" x2="709.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="130.00" x2="865" y2="130.00" stroke="#e5e5e5"/>
+<text x="709.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">8.2</text>
+<text x="77" y="134.00" text-anchor="end" font-family="sans-serif" font-size="11">2.7</text>
+<line x1="865.00" y1="55" x2="865.00" y2="430" stroke="#e5e5e5"/>
+<line x1="85" y1="55.00" x2="865" y2="55.00" stroke="#e5e5e5"/>
+<text x="865.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">10</text>
+<text x="77" y="59.00" text-anchor="end" font-family="sans-serif" font-size="11">3.16</text>
+<rect x="85" y="55" width="780" height="375" fill="none" stroke="#333"/>
+<polyline points="85.00,158.38 99.45,211.91 114.83,284.77 131.20,326.18 148.63,351.07 167.18,366.77 186.93,377.07 207.95,384.08 230.33,388.99 254.15,392.52 279.51,395.13 306.51,397.08 335.24,398.58 365.83,399.74 398.39,400.66 433.05,401.39 469.95,401.97 509.22,402.45 551.03,402.84 595.53,403.16 642.91,403.42 693.34,403.64 747.02,403.83 804.17,403.98 865.00,404.04" fill="none" stroke="#2166ac" stroke-width="1.8"/>
+<polyline points="85.00,80.86 99.45,214.26 114.83,285.67 131.20,326.50 148.63,351.15 167.18,366.75 186.93,377.02 207.95,384.02 230.33,388.93 254.15,392.47 279.51,395.08 306.51,397.04 335.24,398.55 365.83,399.71 398.39,400.63 433.05,401.37 469.95,401.96 509.22,402.44 551.03,402.83 595.53,403.16 642.91,403.43 693.34,403.65 747.02,403.84 804.17,404.00 865.00,404.14" fill="none" stroke="#b2182b" stroke-width="1.8" stroke-dasharray="6 3"/>
+<text x="450.0" y="485" text-anchor="middle" font-family="sans-serif" font-size="14">y / a</text>
+<text x="18" y="250.0" text-anchor="middle" transform="rotate(-90 18 250.0)" font-family="sans-serif" font-size="14">sigma_xx / S</text>
+<line x1="105" y1="75" x2="133" y2="75" stroke="#2166ac" stroke-width="2"/>
+<text x="140" y="79" font-family="sans-serif" font-size="12">Numerical</text>
+<line x1="105" y1="97" x2="133" y2="97" stroke="#b2182b" stroke-width="2"/>
+<text x="140" y="101" font-family="sans-serif" font-size="12">Kirsch analytical</text>
+</svg>

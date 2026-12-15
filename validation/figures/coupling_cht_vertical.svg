@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="100%" height="100%" fill="white"/>
+<text x="460.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600">Flow-Heat (CHT) Vertical Temperature Profiles T(y) vs. Analytical Composite Limit</text>
+<line x1="85.00" y1="58" x2="85.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="430.00" x2="885" y2="430.00" stroke="#e8e8e8"/>
+<text x="85.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0</text>
+<text x="77" y="434.00" text-anchor="end" font-family="sans-serif" font-size="11">291</text>
+<line x1="245.00" y1="58" x2="245.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="355.60" x2="885" y2="355.60" stroke="#e8e8e8"/>
+<text x="245.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.2</text>
+<text x="77" y="359.60" text-anchor="end" font-family="sans-serif" font-size="11">314.6</text>
+<line x1="405.00" y1="58" x2="405.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="281.20" x2="885" y2="281.20" stroke="#e8e8e8"/>
+<text x="405.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.4</text>
+<text x="77" y="285.20" text-anchor="end" font-family="sans-serif" font-size="11">338.2</text>
+<line x1="565.00" y1="58" x2="565.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="206.80" x2="885" y2="206.80" stroke="#e8e8e8"/>
+<text x="565.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.6</text>
+<text x="77" y="210.80" text-anchor="end" font-family="sans-serif" font-size="11">361.8</text>
+<line x1="725.00" y1="58" x2="725.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="132.40" x2="885" y2="132.40" stroke="#e8e8e8"/>
+<text x="725.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">0.8</text>
+<text x="77" y="136.40" text-anchor="end" font-family="sans-serif" font-size="11">385.4</text>
+<line x1="885.00" y1="58" x2="885.00" y2="430" stroke="#e8e8e8"/>
+<line x1="85" y1="58.00" x2="885" y2="58.00" stroke="#e8e8e8"/>
+<text x="885.00" y="450" text-anchor="middle" font-family="sans-serif" font-size="11">1</text>
+<text x="77" y="62.00" text-anchor="end" font-family="sans-serif" font-size="11">409</text>
+<line x1="485.00" y1="58" x2="485.00" y2="430" stroke="#444" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="489.00" y="74" font-family="sans-serif" font-size="10.5" fill="#444">Interface y = 0.5 (T_if = 380 K)</text>
+<rect x="85" y="58" width="800" height="372" fill="none" stroke="#333"/>
+<polyline points="85.00,86.37 485.00,149.42 885.00,401.63" fill="none" stroke="#1b9e77" stroke-width="2.4" stroke-dasharray="6 3"/>
+<polyline points="105.00,89.53 145.00,95.83 185.00,102.14 225.00,108.44 265.00,114.75 305.00,121.05 345.00,127.36 385.00,133.66 425.00,139.97 465.00,146.27 505.00,162.03 545.00,187.25 585.00,212.47 625.00,237.69 665.00,262.92 705.00,288.14 745.00,313.36 785.00,338.58 825.00,363.80 865.00,389.02" fill="none" stroke="#2166ac" stroke-width="2.0"/>
+<circle cx="105.00" cy="89.53" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="185.00" cy="102.14" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="265.00" cy="114.75" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="345.00" cy="127.36" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="425.00" cy="139.97" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="505.00" cy="162.03" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="585.00" cy="212.47" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="665.00" cy="262.92" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="745.00" cy="313.36" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<circle cx="825.00" cy="363.80" r="4.0" fill="#2166ac" stroke="white" stroke-width="1"/>
+<polyline points="110.00,91.70 160.00,102.33 210.00,112.91 260.00,123.39 310.00,133.73 360.00,143.85 410.00,153.69 460.00,163.18 501.66,180.78 535.00,202.57 568.34,223.97 601.66,244.87 635.00,265.17 668.34,284.85 701.66,303.94 735.00,322.48 768.34,340.56 801.66,358.27 835.00,375.71 868.34,393.01" fill="none" stroke="#b2182b" stroke-width="2.0"/>
+<polyline points="110.00,90.34 160.00,98.26 210.00,106.19 260.00,114.11 310.00,122.03 360.00,129.94 410.00,137.84 460.00,145.73 501.66,160.19 535.00,181.21 568.34,202.21 601.66,223.22 635.00,244.22 668.34,265.22 701.66,286.21 735.00,307.20 768.34,328.19 801.66,349.17 835.00,370.15 868.34,391.14" fill="none" stroke="#ef8a62" stroke-width="2.0"/>
+<polyline points="110.00,90.31 160.00,98.20 210.00,106.08 260.00,113.96 310.00,121.84 360.00,129.72 410.00,137.61 460.00,145.49 501.66,159.94 535.00,180.95 568.34,201.97 601.66,222.99 635.00,244.00 668.34,265.02 701.66,286.04 735.00,307.05 768.34,328.07 801.66,349.09 835.00,370.10 868.34,391.12" fill="none" stroke="#762a83" stroke-width="2.0" stroke-dasharray="3 2"/>
+<text x="485.0" y="484" text-anchor="middle" font-family="sans-serif" font-size="13.5">y [m]   (Solid: 0 &lt;= y &lt;= 0.5  |  Fluid: 0.5 &lt;= y &lt;= 1.0)</text>
+<text x="20" y="244.0" text-anchor="middle" transform="rotate(-90 20 244.0)" font-family="sans-serif" font-size="13.5">Temperature T [K]</text>
+<rect x="99" y="297" width="430" height="121" fill="white" fill-opacity="0.90" stroke="#ccc" rx="3"/>
+<line x1="109" y1="314" x2="135" y2="314" stroke="#1b9e77" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="143" y="318" font-family="sans-serif" font-size="11.5" fill="#222">Exact 1D analytical composite (slope jump k_s/k_f = 4)</text>
+<line x1="109" y1="335" x2="135" y2="335" stroke="#2166ac" stroke-width="2.2"/>
+<circle cx="122" cy="335" r="3.5" fill="#2166ac" stroke="white" stroke-width="0.8"/>
+<text x="143" y="339" font-family="sans-serif" font-size="11.5" fill="#222">Matching CHT numerical (max err 5.2e-6 K)</text>
+<line x1="109" y1="356" x2="135" y2="356" stroke="#b2182b" stroke-width="2.2"/>
+<text x="143" y="360" font-family="sans-serif" font-size="11.5" fill="#222">Non-matching convection at x = 0.5 m (developing)</text>
+<line x1="109" y1="377" x2="135" y2="377" stroke="#ef8a62" stroke-width="2.2"/>
+<text x="143" y="381" font-family="sans-serif" font-size="11.5" fill="#222">Non-matching convection at x = 2.0 m</text>
+<line x1="109" y1="398" x2="135" y2="398" stroke="#762a83" stroke-width="2.2" stroke-dasharray="3 2"/>
+<text x="143" y="402" font-family="sans-serif" font-size="11.5" fill="#222">Non-matching convection at x = 3.5 m (approaching 1D limit)</text>
+</svg>
