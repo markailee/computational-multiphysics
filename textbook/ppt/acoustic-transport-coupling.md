@@ -477,7 +477,7 @@ $$
 
 ## A11. Newmark：把新时刻加速度反解成有效刚度（教材5.3.2）
 
-Newmark 假设
+Newmark 假设 （$\mathbf v_p=\dot{\mathbf p}$、$\mathbf a_p=\ddot{\mathbf p}$）
 $$
 \mathbf p_{n+1}=\mathbf p_n+\Delta t\mathbf v_n+\Delta t^2[(\tfrac12-\beta)\mathbf a_n+\beta\mathbf a_{n+1}],
 $$

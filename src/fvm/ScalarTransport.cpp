@@ -154,13 +154,20 @@ LinearSolveInfo solveScalarTransport(const Mesh& mesh, const GradientScheme& gra
 
     for (int cell = 0; cell < cellCount; ++cell) {
         if (equation.constrainedCells[cell]) {
-            for (int other = 0; other < cellCount; ++other) {
-                if (other == cell) continue;
+            // Only face neighbours can couple to this cell: move their known contribution to
+            // the right-hand side, then replace the row/column by the identity.
+            std::vector<int> neighbours;
+            for (const int faceIndex : mesh.cells[cell].faces) {
+                const Face& face = mesh.faces[faceIndex];
+                if (face.isBoundary()) continue;
+                neighbours.push_back(face.owner == cell ? face.neighbour : face.owner);
+            }
+            for (const int other : neighbours) {
                 const auto& entries = matrix.row(other);
                 const auto coefficient = entries.find(cell);
                 if (coefficient != entries.end()) rhs[other] -= coefficient->second * equation.constrainedValues[cell];
             }
-            matrix.pinZero(cell);
+            matrix.pinZero(cell, neighbours);
             rhs[cell] = equation.constrainedValues[cell];
             continue;
         }

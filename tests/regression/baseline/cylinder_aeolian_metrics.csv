@@ -1,0 +1,2 @@
+shedding_period,strouhal,strouhal_reference,mean_cd,mean_cd_reference,lift_amplitude,lift_amplitude_reference,lift_fundamental_amplitude,drag_second_harmonic_amplitude,acoustic_transverse_amplitude,acoustic_axial_amplitude,acoustic_directivity_ratio
+6.143289744783871,0.1627792341797125,0.183,1.3742190142928634,1.32,0.41492111740975,0.52,0.29690737858457433,0.013008253470754362,0.004618531697556049,0.00012503032380788124,36.93929246038569

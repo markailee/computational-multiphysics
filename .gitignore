@@ -1,4 +1,5 @@
 /build
+/build-cmake
 /multiphysics
 /texbook-ppt
 __pycache__/

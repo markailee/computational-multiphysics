@@ -37,6 +37,9 @@ public:
     // Human-readable warning (empty when every key was used). Suggests the
     // closest defaulted key for each unused key ("did you mean ...?").
     std::string unusedReport() const;
+    // Declare a key as intentionally ignored by this consumer (e.g. a sub-case file
+    // whose `physics`/`output` are only meaningful when run stand-alone).
+    void markUsed(const std::string& key) const;
     const std::string& source() const { return source_; }
 
 private:

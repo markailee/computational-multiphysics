@@ -15,6 +15,9 @@ public:
     void add(int row, int column, double value) { rows_[row][column] += value; }
     double diagonal(int row) const;
     void pinZero(int row);
+    // Same result as pinZero(row) when only the rows in `rowsWithColumn` can hold an entry in
+    // column `row` (e.g. the face neighbours of a cell): O(k) instead of O(N log k).
+    void pinZero(int row, const std::vector<int>& rowsWithColumn);
     const std::map<int, double>& row(int rowIndex) const { return rows_[rowIndex]; }
 
 private:

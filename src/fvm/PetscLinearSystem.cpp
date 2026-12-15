@@ -22,6 +22,12 @@ void SparseMatrix::pinZero(int pinnedRow) {
     rows_[pinnedRow][pinnedRow] = 1.0;
 }
 
+void SparseMatrix::pinZero(int pinnedRow, const std::vector<int>& rowsWithColumn) {
+    for (const int row : rowsWithColumn) rows_[row].erase(pinnedRow);
+    rows_[pinnedRow].clear();
+    rows_[pinnedRow][pinnedRow] = 1.0;
+}
+
 PetscLinearSystem::PetscLinearSystem(int size) : size_(size) {
     check(MatCreate(PETSC_COMM_SELF, &matrix_));
     check(MatSetType(matrix_, MATSEQAIJ));

@@ -4,6 +4,7 @@
 #include "fvm/Field.hpp"
 #include "fvm/Gradient.hpp"
 #include "fvm/PetscLinearSystem.hpp"
+#include "fvm/StateRegistry.hpp"
 #include "fvm/TimeDerivative.hpp"
 
 #include <memory>
@@ -48,7 +49,7 @@ public:
                const std::vector<double>* oldVolumes = nullptr,
                const std::vector<double>* oldOldVolumes = nullptr);
     void updateTimeHistory(bool& hasOldOld);
-    void saveState();
+    void saveState() { state_.capture(); }
     void restoreState();
 
     double kineticEnergy(std::size_t cell) const { return k_[cell]; }
@@ -147,16 +148,8 @@ private:
     std::vector<double> constrainedValues_;
     PetscLinearSystem kSystem_;
     PetscLinearSystem scaleSystem_;
-    std::vector<double> savedK_;
-    std::vector<double> savedOldK_;
-    std::vector<double> savedOldOldK_;
-    std::vector<double> savedEpsilon_;
-    std::vector<double> savedOldEpsilon_;
-    std::vector<double> savedOldOldEpsilon_;
-    std::vector<double> savedOmega_;
-    std::vector<double> savedOldOmega_;
-    std::vector<double> savedOldOldOmega_;
-    std::vector<double> savedEddyViscosity_;
+    void registerState();
+    StateRegistry state_;
     double change_ = 0.0;
     int linearIterations_ = 0;
     double linearResidual_ = 0.0;

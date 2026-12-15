@@ -69,6 +69,11 @@ const std::string* Config::lookup(const std::string& key) const {
     return &iterator->second;
 }
 
+void Config::markUsed(const std::string& key) const {
+    queried_.insert(key);
+    if (values_.find(key) != values_.end()) used_.insert(key);
+}
+
 bool Config::has(const std::string& key) const {
     return lookup(key) != nullptr;
 }

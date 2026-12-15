@@ -6,6 +6,7 @@
 #include "fvm/Field.hpp"
 #include "fvm/Gradient.hpp"
 #include "fvm/PetscLinearSystem.hpp"
+#include "fvm/StateRegistry.hpp"
 #include "fvm/TimeDerivative.hpp"
 #include "material/MaterialModel.hpp"
 
@@ -49,8 +50,8 @@ public:
     void setVolumetricHeatSink(double gamma, double referenceTemp);
     double volumetricHeatSinkCoeff() const { return volumetricSinkCoeff_; }
     double volumetricHeatSinkTemp() const { return volumetricSinkTemp_; }
-    void saveState();
-    void restoreState();
+    void saveState() { state_.capture(); }
+    void restoreState() { state_.apply(); }
 
     ScalarField& temperature() { return temperature_; }
     const ScalarField& temperature() const { return temperature_; }
@@ -106,12 +107,8 @@ private:
     std::vector<char> hasInterfaceTemp_;
     std::vector<double> interfaceFlux_;
     std::vector<char> hasInterfaceFlux_;
-    std::vector<double> savedTemp_;
-    std::vector<double> savedOldTemp_;
-    std::vector<double> savedOldOldTemp_;
-    std::vector<double> savedEnthalpy_;
-    std::vector<double> savedOldEnthalpy_;
-    std::vector<double> savedOldOldEnthalpy_;
+    void registerState();
+    StateRegistry state_;
     PetscLinearSystem energySystem_;
 
     double change_ = 0.0;

@@ -37,6 +37,7 @@ EnergyModel::EnergyModel(const Mesh& mesh, const Config& config, bool compressib
       interfaceTemp_(mesh.faces.size(), temperature_[0]), hasInterfaceTemp_(mesh.faces.size(), 0),
       interfaceFlux_(mesh.faces.size(), 0.0), hasInterfaceFlux_(mesh.faces.size(), 0),
       energySystem_(static_cast<int>(mesh.cells.size())) {
+    registerState();
     if (relaxation_ <= 0.0 || relaxation_ > 1.0) throw std::runtime_error("energy_relaxation must be in (0, 1]");
     if (!(turbulentPrandtl_ > 0.0)) throw std::runtime_error("turbulent_prandtl must be positive");
     const std::string formulation = lowercase(config.get("energy_formulation", "total_enthalpy"));
@@ -474,22 +475,13 @@ void EnergyModel::setVolumetricHeatSink(double gamma, double referenceTemp) {
     volumetricSinkTemp_ = referenceTemp;
 }
 
-void EnergyModel::saveState() {
-    savedTemp_ = temperature_.values();
-    savedOldTemp_ = oldTemperature_.values();
-    savedOldOldTemp_ = oldOldTemperature_.values();
-    savedEnthalpy_ = totalEnthalpy_.values();
-    savedOldEnthalpy_ = oldEnthalpy_.values();
-    savedOldOldEnthalpy_ = oldOldEnthalpy_.values();
-}
-
-void EnergyModel::restoreState() {
-    temperature_.values() = savedTemp_;
-    oldTemperature_.values() = savedOldTemp_;
-    oldOldTemperature_.values() = savedOldOldTemp_;
-    totalEnthalpy_.values() = savedEnthalpy_;
-    oldEnthalpy_.values() = savedOldEnthalpy_;
-    oldOldEnthalpy_.values() = savedOldOldEnthalpy_;
+void EnergyModel::registerState() {
+    state_.track("T", temperature_.values());
+    state_.track("oldT", oldTemperature_.values());
+    state_.track("oldOldT", oldOldTemperature_.values());
+    state_.track("H0", totalEnthalpy_.values());
+    state_.track("oldH0", oldEnthalpy_.values());
+    state_.track("oldOldH0", oldOldEnthalpy_.values());
 }
 
 } // namespace mp

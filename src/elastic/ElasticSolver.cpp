@@ -59,7 +59,8 @@ std::string ElasticSolver::name() const {
 }
 
 ElasticSolver::ElasticSolver(const Mesh& mesh, const Config& config, std::filesystem::path caseDirectory)
-    : mesh_(mesh), config_(config), caseDirectory_(std::move(caseDirectory)),
+    : mesh_(mesh), elements_(mesh, {"elastic", true, 1.0e-10}), config_(config),
+      caseDirectory_(std::move(caseDirectory)),
       boundaryConditions_(mesh, config), mass_(2 * mesh.nodes.size(), 0.0),
       nodalArea_(mesh.nodes.size(), 0.0), stiffness_(2 * static_cast<int>(mesh.nodes.size())),
       damping_(2 * static_cast<int>(mesh.nodes.size())), system_(2 * static_cast<int>(mesh.nodes.size())),
@@ -202,120 +203,12 @@ ElasticSolver::ElasticSolver(const Mesh& mesh, const Config& config, std::filesy
 }
 
 std::vector<Vector2> ElasticSolver::shapeGradients(int cellIndex, const Vector2& point) const {
-    const Cell& cell = mesh_.cells[cellIndex];
-    const std::size_t count = cell.nodes.size();
-    std::vector<Vector2> gradients(count);
-    if (count == 3) {
-        const Vector2& a = mesh_.nodes[cell.nodes[0]];
-        const Vector2& b = mesh_.nodes[cell.nodes[1]];
-        const Vector2& c = mesh_.nodes[cell.nodes[2]];
-        const double twiceArea = cross(b - a, c - a);
-        gradients[0] = {b.y - c.y, c.x - b.x};
-        gradients[1] = {c.y - a.y, a.x - c.x};
-        gradients[2] = {a.y - b.y, b.x - a.x};
-        for (Vector2& gradient : gradients) gradient /= twiceArea;
-        return gradients;
-    }
-    if (count != 4) throw std::runtime_error("Elastic elements must be linear triangles or quadrilaterals");
-
-    constexpr std::array<double, 4> signs{-1.0, 1.0, 1.0, -1.0};
-    double xi = 0.0;
-    double eta = 0.0;
-    double determinant = 0.0;
-    for (int iteration = 0; iteration < 20; ++iteration) {
-        Vector2 mapped;
-        Vector2 xXi;
-        Vector2 xEta;
-        for (std::size_t i = 0; i < 4; ++i) {
-            const double shape = 0.25 * (1.0 + signs[i] * xi) * (1.0 + signs[(i + 3) % 4] * eta);
-            const double dXi = 0.25 * signs[i] * (1.0 + signs[(i + 3) % 4] * eta);
-            const double dEta = 0.25 * signs[(i + 3) % 4] * (1.0 + signs[i] * xi);
-            const Vector2& coordinate = mesh_.nodes[cell.nodes[i]];
-            mapped += coordinate * shape;
-            xXi += coordinate * dXi;
-            xEta += coordinate * dEta;
-        }
-        const Vector2 residual = mapped - point;
-        if (norm(residual) <= 1.0e-12 * std::sqrt(cell.volume)) break;
-        determinant = xXi.x * xEta.y - xEta.x * xXi.y;
-        if (std::abs(determinant) <= 1.0e-15) {
-            throw std::runtime_error("Singular quadrilateral Jacobian in elastic inverse mapping");
-        }
-        const double deltaXi = (xEta.y * residual.x - xEta.x * residual.y) / determinant;
-        const double deltaEta = (-xXi.y * residual.x + xXi.x * residual.y) / determinant;
-        xi -= deltaXi;
-        eta -= deltaEta;
-        if (std::abs(deltaXi) + std::abs(deltaEta) < 1.0e-10) break;
-        if (iteration == 19) throw std::runtime_error("Elastic quadrilateral inverse mapping did not converge");
-    }
-
-    Vector2 xXi;
-    Vector2 xEta;
-    std::array<double, 4> dXi{};
-    std::array<double, 4> dEta{};
-    for (std::size_t i = 0; i < 4; ++i) {
-        dXi[i] = 0.25 * signs[i] * (1.0 + signs[(i + 3) % 4] * eta);
-        dEta[i] = 0.25 * signs[(i + 3) % 4] * (1.0 + signs[i] * xi);
-        const Vector2& coordinate = mesh_.nodes[cell.nodes[i]];
-        xXi += coordinate * dXi[i];
-        xEta += coordinate * dEta[i];
-    }
-    determinant = xXi.x * xEta.y - xEta.x * xXi.y;
-    if (std::abs(determinant) <= 1.0e-15) throw std::runtime_error("Singular quadrilateral Jacobian in elastic element");
-    for (std::size_t i = 0; i < 4; ++i) {
-        gradients[i] = {(xEta.y * dXi[i] - xXi.y * dEta[i]) / determinant,
-                        (-xEta.x * dXi[i] + xXi.x * dEta[i]) / determinant};
-    }
-    return gradients;
+    return elements_.shapeGradients(cellIndex, point);
 }
 
 ElasticSolver::QuadraturePoint ElasticSolver::quadraturePoint(
     int cellIndex, double xi, double eta, double referenceWeight) const {
-    const Cell& cell = mesh_.cells[cellIndex];
-    const std::size_t count = cell.nodes.size();
-    QuadraturePoint result;
-    result.shape.resize(count);
-    result.gradients.resize(count);
-    if (count == 3) {
-        const Vector2& a = mesh_.nodes[cell.nodes[0]];
-        const Vector2& b = mesh_.nodes[cell.nodes[1]];
-        const Vector2& c = mesh_.nodes[cell.nodes[2]];
-        const double twiceArea = cross(b - a, c - a);
-        result.gradients[0] = {b.y - c.y, c.x - b.x};
-        result.gradients[1] = {c.y - a.y, a.x - c.x};
-        result.gradients[2] = {a.y - b.y, b.x - a.x};
-        for (Vector2& gradient : result.gradients) gradient /= twiceArea;
-        result.shape = {1.0 - xi - eta, xi, eta};
-        result.weight = referenceWeight * cell.volume;
-        return result;
-    }
-    if (count != 4) throw std::runtime_error("Elastic elements must be linear triangles or quadrilaterals");
-
-    constexpr std::array<double, 4> signs{-1.0, 1.0, 1.0, -1.0};
-    Vector2 xXi;
-    Vector2 xEta;
-    for (std::size_t i = 0; i < 4; ++i) {
-        const double etaSign = signs[(i + 3) % 4];
-        result.shape[i] = 0.25 * (1.0 + signs[i] * xi) * (1.0 + etaSign * eta);
-        const double dXi = 0.25 * signs[i] * (1.0 + etaSign * eta);
-        const double dEta = 0.25 * etaSign * (1.0 + signs[i] * xi);
-        const Vector2& coordinate = mesh_.nodes[cell.nodes[i]];
-        xXi += coordinate * dXi;
-        xEta += coordinate * dEta;
-        result.gradients[i] = {dXi, dEta};
-    }
-    const double determinant = xXi.x * xEta.y - xEta.x * xXi.y;
-    if (!(determinant > 1.0e-14 * cell.volume)) {
-        throw std::runtime_error("Non-positive quadrilateral Jacobian in elastic primary-element quadrature");
-    }
-    for (std::size_t i = 0; i < 4; ++i) {
-        const double dXi = result.gradients[i].x;
-        const double dEta = result.gradients[i].y;
-        result.gradients[i] = {(xEta.y * dXi - xXi.y * dEta) / determinant,
-                               (-xEta.x * dXi + xXi.x * dEta) / determinant};
-    }
-    result.weight = referenceWeight * determinant;
-    return result;
+    return elements_.quadraturePoint(cellIndex, xi, eta, referenceWeight);
 }
 
 void ElasticSolver::assembleOperators() {
@@ -516,7 +409,7 @@ void ElasticSolver::assembleOperators() {
     }
     if (!hasExternalTemperature_) initializeTemperatureField();
     assembleThermalLoad();
-    hasCachedNewmark_ = false;
+    newmarkCache_.invalidate();
 }
 
 void ElasticSolver::initializeTemperatureField() {
@@ -934,18 +827,13 @@ void ElasticSolver::advance(double dt) {
     if (!(dt > 0.0)) throw std::runtime_error("Elastic time step must be positive");
     const int count = static_cast<int>(displacement_.size());
     const double targetTime = currentTime_ + dt;
-    const double a0 = 1.0 / (newmarkBeta_ * dt * dt);
-    const double a1 = newmarkGamma_ / (newmarkBeta_ * dt);
-    const double a2 = 1.0 / (newmarkBeta_ * dt);
-    const double a3 = 1.0 / (2.0 * newmarkBeta_) - 1.0;
-    const double a4 = newmarkGamma_ / newmarkBeta_ - 1.0;
-    const double a5 = 0.5 * dt * (newmarkGamma_ / newmarkBeta_ - 2.0);
+    const NewmarkCoefficients newmark(newmarkBeta_, newmarkGamma_, dt);
 
     std::vector<double> rhs = externalLoad(targetTime);
     std::vector<double> dampingHistory(count, 0.0);
     for (int dof = 0; dof < count; ++dof) {
-        rhs[dof] += mass_[dof] * (a0 * displacement_[dof] + a2 * velocity_[dof] + a3 * acceleration_[dof]);
-        dampingHistory[dof] = a1 * displacement_[dof] + a4 * velocity_[dof] + a5 * acceleration_[dof];
+        rhs[dof] += mass_[dof] * newmark.massHistory(displacement_[dof], velocity_[dof], acceleration_[dof]);
+        dampingHistory[dof] = newmark.dampingHistory(displacement_[dof], velocity_[dof], acceleration_[dof]);
     }
     const std::vector<double> dampingContribution = multiply(damping_, dampingHistory);
     for (int dof = 0; dof < count; ++dof) rhs[dof] += dampingContribution[dof];
@@ -955,18 +843,13 @@ void ElasticSolver::advance(double dt) {
         if (prescribed_[dof]) next[dof] = prescribedValue_[dof];
     }
 
-    if (!hasCachedNewmark_ || std::abs(dt - cachedNewmarkDt_) > 1.0e-14 * std::max(1.0, dt)) {
-        cachedNewmarkRaw_ = stiffness_;
-        for (int row = 0; row < count; ++row) {
-            cachedNewmarkRaw_.add(row, row, a0 * mass_[row]);
-            for (const auto& [column, value] : damping_.row(row)) cachedNewmarkRaw_.add(row, column, a1 * value);
-        }
-        SparseMatrix pinned = cachedNewmarkRaw_;
+    if (newmarkCache_.stale(dt)) {
+        newmarkCache_.buildNewmark(stiffness_, mass_, damping_, newmark);
+        SparseMatrix pinned = newmarkCache_.raw;
         std::vector<double> dummyRhs(count, 0.0);
         applyPrescribed(pinned, dummyRhs, next);
         system_.setMatrix(pinned);
-        cachedNewmarkDt_ = dt;
-        hasCachedNewmark_ = true;
+        newmarkCache_.markBuilt(dt);
     }
     // Apply prescribed DOF values to RHS using the unpinned effective matrix
     for (int row = 0; row < count; ++row) {
@@ -974,7 +857,7 @@ void ElasticSolver::advance(double dt) {
             rhs[row] = next[row];
             continue;
         }
-        for (const auto& [col, val] : cachedNewmarkRaw_.row(row)) {
+        for (const auto& [col, val] : newmarkCache_.raw.row(row)) {
             if (prescribed_[col] && next[col] != 0.0) rhs[row] -= val * next[col];
         }
     }
@@ -987,10 +870,8 @@ void ElasticSolver::advance(double dt) {
     std::vector<double> nextVelocity(count, 0.0);
     std::vector<double> nextAcceleration(count, 0.0);
     for (int dof = 0; dof < count; ++dof) {
-        nextAcceleration[dof] = a0 * (next[dof] - displacement_[dof]) - a2 * velocity_[dof] -
-            a3 * acceleration_[dof];
-        nextVelocity[dof] = a1 * (next[dof] - displacement_[dof]) - a4 * velocity_[dof] -
-            a5 * acceleration_[dof];
+        nextAcceleration[dof] = newmark.acceleration(next[dof], displacement_[dof], velocity_[dof], acceleration_[dof]);
+        nextVelocity[dof] = newmark.velocity(next[dof], displacement_[dof], velocity_[dof], acceleration_[dof]);
         if (prescribed_[dof]) {
             nextVelocity[dof] = 0.0;
             nextAcceleration[dof] = 0.0;

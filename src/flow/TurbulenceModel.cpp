@@ -76,6 +76,7 @@ TurbulenceModel::TurbulenceModel(const Mesh& mesh, const Config& config,
       beta_(mesh.cells.size(), beta1), gamma_(mesh.cells.size(), gamma1),
       constrainedCells_(mesh.cells.size(), 0), constrainedValues_(mesh.cells.size(), 0.0),
       kSystem_(static_cast<int>(mesh.cells.size())), scaleSystem_(static_cast<int>(mesh.cells.size())) {
+    registerState();
     if (relaxation_ <= 0.0 || relaxation_ > 1.0) {
         throw std::runtime_error("turbulence_relaxation must be in (0, 1]");
     }
@@ -553,31 +554,22 @@ void TurbulenceModel::updateTimeHistory(bool& hasOldOld) {
     hasOldOld = true;
 }
 
-void TurbulenceModel::saveState() {
-    savedK_ = k_.values();
-    savedOldK_ = oldK_.values();
-    savedOldOldK_ = oldOldK_.values();
-    savedEpsilon_ = epsilon_.values();
-    savedOldEpsilon_ = oldEpsilon_.values();
-    savedOldOldEpsilon_ = oldOldEpsilon_.values();
-    savedOmega_ = omega_.values();
-    savedOldOmega_ = oldOmega_.values();
-    savedOldOldOmega_ = oldOldOmega_.values();
-    savedEddyViscosity_ = eddyViscosity_.values();
+void TurbulenceModel::registerState() {
+    state_.track("k", k_.values());
+    state_.track("oldK", oldK_.values());
+    state_.track("oldOldK", oldOldK_.values());
+    state_.track("epsilon", epsilon_.values());
+    state_.track("oldEpsilon", oldEpsilon_.values());
+    state_.track("oldOldEpsilon", oldOldEpsilon_.values());
+    state_.track("omega", omega_.values());
+    state_.track("oldOmega", oldOmega_.values());
+    state_.track("oldOldOmega", oldOldOmega_.values());
+    state_.track("mu_t", eddyViscosity_.values());
 }
 
 void TurbulenceModel::restoreState() {
-    if (savedK_.empty()) return;
-    k_.values() = savedK_;
-    oldK_.values() = savedOldK_;
-    oldOldK_.values() = savedOldOldK_;
-    epsilon_.values() = savedEpsilon_;
-    oldEpsilon_.values() = savedOldEpsilon_;
-    oldOldEpsilon_.values() = savedOldOldEpsilon_;
-    omega_.values() = savedOmega_;
-    oldOmega_.values() = savedOldOmega_;
-    oldOldOmega_.values() = savedOldOldOmega_;
-    eddyViscosity_.values() = savedEddyViscosity_;
+    if (!state_.captured()) return;
+    state_.apply();
     updateBoundaries();
 }
 

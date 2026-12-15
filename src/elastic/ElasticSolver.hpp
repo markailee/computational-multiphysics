@@ -3,7 +3,9 @@
 #include "elastic/ElasticBoundaryConditions.hpp"
 #include "fvm/Config.hpp"
 #include "fvm/PhysicsSolver.hpp"
+#include "fvm/Newmark.hpp"
 #include "fvm/PetscLinearSystem.hpp"
+#include "mesh/ElementKernel.hpp"
 
 #include <array>
 #include <filesystem>
@@ -67,11 +69,7 @@ private:
         double gradientSum = 0.0;
     };
 
-    struct QuadraturePoint {
-        std::vector<double> shape;
-        std::vector<Vector2> gradients;
-        double weight = 0.0;
-    };
+    using QuadraturePoint = ElementQuadraturePoint;
 
     struct CellField {
         std::array<double, 3> strain{};
@@ -106,6 +104,7 @@ private:
     void writeReactions(const std::filesystem::path& file) const;
 
     const Mesh& mesh_;
+    ElementKernel elements_;
     const Config& config_;
     std::filesystem::path caseDirectory_;
     ElasticBoundaryConditions boundaryConditions_;
@@ -133,9 +132,7 @@ private:
     std::vector<Vector2> externalNodalForces_;
     bool hasExternalNodalForces_ = false;
     bool hasExternalTemperature_ = false;
-    SparseMatrix cachedNewmarkRaw_;
-    double cachedNewmarkDt_ = -1.0;
-    bool hasCachedNewmark_ = false;
+    EffectiveMatrixCache newmarkCache_;
     std::vector<char> prescribed_;
     std::vector<double> prescribedValue_;
     std::vector<GeometryCheck> geometryChecks_;

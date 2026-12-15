@@ -22,6 +22,7 @@ The primary purpose of this solver is to support **course teaching for computati
 - [Project layout](#project-layout)
 - [Prerequisites](#prerequisites)
 - [Build and run in WSL](#build-and-run-in-wsl)
+- [Testing and the CMake build](#testing-and-the-cmake-build)
 - [Case configuration](#case-configuration)
 - [Boundary conditions](#boundary-conditions)
 - [Material and multispecies configuration](#material-and-multispecies-configuration)
@@ -532,6 +533,54 @@ Run the solver directly, without `mpirun`; the current implementation intentiona
 | `make validate-neutron` | Run eight analytical/conservation neutronics cases and generate metrics, a report, and SVG distribution plots. |
 | `make cylinder-aeolian` | Run transient `Re = 150` cylinder flow, construct a Curle dipole from its force history, propagate the sound, and plot the results. |
 | `make clean` | Remove the executable and `build/`. It does not remove case results or `validation/`. |
+
+## Testing and the CMake build
+
+The Makefile remains the primary build. A CMake build (library `mpcore` + `multiphysics` + tests) is provided for tests and IDE use; it builds out of tree and does not touch `./build` or `./multiphysics`.
+
+```bash
+export PETSC_DIR=/path/to/petsc-prefix          # prefix install: contains lib/pkgconfig/PETSc.pc
+cmake -S . -B build-cmake -DCMAKE_CXX_COMPILER=mpicxx
+cmake --build build-cmake -j
+ctest --test-dir build-cmake --output-on-failure
+```
+
+| Test | Label | What it checks |
+|---|---|---|
+| `test_config` | unit | `case.in` parsing, typed accessors, unused-key tracking and "did you mean" hints |
+| `test_mesh` | unit | owner/neighbour ordering, `faceSigns`, closed-cell identity, areas, weights, ALE `recomputeGeometry` |
+| `test_gradient` | unit | Green–Gauss and least-squares exactness on linear fields, vector gradients, Barth–Jespersen bounds |
+| `test_time_derivative` | unit | Euler/BDF2 coefficients, BDF2 start-up, consistency and quadratic exactness |
+| `test_element_kernel` | unit | shape functions / gradients of the shared FE kernel (partition of unity, linear exactness, inverse mapping on skewed quads) |
+| `test_newmark` | unit | Newmark coefficients and the effective-matrix cache |
+| `test_state_registry` | unit | `StateRegistry` capture/apply/rollback semantics |
+| `test_coupling_kernel` | unit | order of snapshot / restore / commit calls of `CouplingKernel`, iteration cap, Aitken reset, `TimeSchedule` |
+| `config_unused_key_warning` | unit | the solver prints a warning for a misspelled setting and stays quiet for a clean case |
+| `metrics_vs_baseline` | regression | `validation/*_metrics.csv` against `tests/regression/baseline/` (rtol 1e-6) |
+
+Unit tests use a tiny header-only harness (`tests/TestHarness.hpp`); add a test by creating `tests/test_<name>.cpp` with `TEST(name) { CHECK(...); }` and re-running CMake.
+
+**Regression baseline.** After changing the code, re-run the validation drivers (`make validate-*`, or configure with `-DMP_REGRESSION_CASES=ON` and run `ctest -L slow`) and then `ctest -R metrics_vs_baseline`. A refactoring PR should leave every metric unchanged. When a change is intentional, refresh the baseline with
+`python3 tests/regression/compare_metrics.py --baseline tests/regression/baseline --current validation --update` and commit it together with the explanation.
+
+**Unused-setting warnings.** Every `case.in` (and each sub-case file of a coupled case) is audited at the end of a run: keys that were never read are listed on stderr, with a suggestion when a similar key was looked up and defaulted:
+
+```text
+Warning: 1 setting(s) in cases/x/case.in were never read in this run (typo, or option of a disabled module):
+  velocty_relaxation   (did you mean 'velocity_relaxation'?)
+```
+
+**Structure-only refactorings (bit-identity guard).** `tests/regression/compare_cases.py` runs every case under `cases/` with two binaries (reference and candidate) on scratch copies and compares stdout (paths normalised), stderr, exit status and every written file byte by byte:
+
+```bash
+python3 tests/regression/compare_cases.py --old /path/to/reference/multiphysics --new build-cmake/multiphysics --jobs 8 --timeout 60
+```
+
+Keep a frozen copy of the reference binary (not the one you keep rebuilding). Changes such as the `ElementKernel`/`Newmark` extraction, `StateRegistry`, and the `CouplingKernel` migration were accepted only when this comparison reported zero differences. With `-std=c++17` (no FMA contraction) a refactoring that preserves expression order is expected to be bit-identical.
+
+**Coupling kernel.** `src/coupling/CouplingKernel.*` owns the partitioned loop (snapshot, restore, Aitken relaxation, commit); `CoupledPhysics.hpp` adapts the solvers to one `snapshot/restore/trialStep/steadyStep/commit` interface; `CouplingSchemes.hpp` holds the physics-specific part of each mode (CHT, FSI, structure–acoustic, MSR transient, shared `ChtInterface`). A new coupling mode implements a `CouplingScheme` (`iterate()` returns whether it has converged) instead of re-writing the loop.
+
+The warning never changes results. A key that is legitimately ignored in some mode (for example `dt` of a sub-case inside a coupled run) also appears here; this is intentional because it is a silent override.
 
 ## Case configuration
 

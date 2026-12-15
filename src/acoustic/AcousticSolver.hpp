@@ -3,7 +3,9 @@
 #include "acoustic/AcousticBoundaryConditions.hpp"
 #include "fvm/Config.hpp"
 #include "fvm/PhysicsSolver.hpp"
+#include "fvm/Newmark.hpp"
 #include "fvm/PetscLinearSystem.hpp"
+#include "mesh/ElementKernel.hpp"
 
 #include <filesystem>
 #include <string>
@@ -58,11 +60,7 @@ private:
         double gradientSum = 0.0;
     };
 
-    struct QuadraturePoint {
-        std::vector<double> shape;
-        std::vector<Vector2> gradients;
-        double weight = 0.0;
-    };
+    using QuadraturePoint = ElementQuadraturePoint;
 
     enum class InitialKind { Zero, CavityMode, PlaneWave, GaussianPulse };
     enum class SourceKind { None, HarmonicMonopole, FlowDipole };
@@ -101,6 +99,7 @@ private:
     void writeGeometry(const std::filesystem::path& file) const;
 
     const Mesh& mesh_;
+    ElementKernel elements_;
     const Config& config_;
     std::filesystem::path caseDirectory_;
     AcousticBoundaryConditions boundaryConditions_;
@@ -129,9 +128,7 @@ private:
     bool savedHasPreviousPressure_ = false;
     bool hasLiveFlowForce_ = false;
     Vector2 liveFlowForce_;
-    SparseMatrix cachedEffectiveRaw_;
-    double cachedEffectiveDt_ = -1.0;
-    bool hasCachedEffective_ = false;
+    EffectiveMatrixCache effectiveCache_;
     bool cachedEffectiveDiagonal_ = false;
     double lastCentralDiffDt_ = -1.0;
     std::vector<double> couplingNormalAccel_;

@@ -56,7 +56,8 @@ std::string AcousticSolver::name() const {
 }
 
 AcousticSolver::AcousticSolver(const Mesh& mesh, const Config& config, std::filesystem::path caseDirectory)
-    : mesh_(mesh), config_(config), caseDirectory_(std::move(caseDirectory)),
+    : mesh_(mesh), elements_(mesh, {"acoustic", false, 1.0e-13}), config_(config),
+      caseDirectory_(std::move(caseDirectory)),
       boundaryConditions_(mesh, config), properties_(mesh.cells.size()),
       mass_(mesh.nodes.size(), 0.0), nodalArea_(mesh.nodes.size(), 0.0),
       damping_(static_cast<int>(mesh.nodes.size())), stiffness_(static_cast<int>(mesh.nodes.size())),
@@ -223,119 +224,12 @@ AcousticSolver::AcousticSolver(const Mesh& mesh, const Config& config, std::file
 }
 
 std::vector<Vector2> AcousticSolver::shapeGradients(int cellIndex, const Vector2& point) const {
-    const Cell& cell = mesh_.cells[cellIndex];
-    const std::size_t count = cell.nodes.size();
-    std::vector<Vector2> gradients(count);
-    if (count == 3) {
-        const Vector2& a = mesh_.nodes[cell.nodes[0]];
-        const Vector2& b = mesh_.nodes[cell.nodes[1]];
-        const Vector2& c = mesh_.nodes[cell.nodes[2]];
-        const double twiceArea = cross(b - a, c - a);
-        gradients[0] = {b.y - c.y, c.x - b.x};
-        gradients[1] = {c.y - a.y, a.x - c.x};
-        gradients[2] = {a.y - b.y, b.x - a.x};
-        for (Vector2& gradient : gradients) gradient /= twiceArea;
-        return gradients;
-    }
-    if (count != 4) throw std::runtime_error("Acoustic elements must be linear triangles or quadrilaterals");
-
-    constexpr std::array<double, 4> signs{-1.0, 1.0, 1.0, -1.0};
-    double xi = 0.0;
-    double eta = 0.0;
-    double determinant = 0.0;
-    for (int iteration = 0; iteration < 20; ++iteration) {
-        Vector2 mapped;
-        Vector2 xXi;
-        Vector2 xEta;
-        for (std::size_t i = 0; i < 4; ++i) {
-            const double shape = 0.25 * (1.0 + signs[i] * xi) * (1.0 + signs[(i + 3) % 4] * eta);
-            const double dXi = 0.25 * signs[i] * (1.0 + signs[(i + 3) % 4] * eta);
-            const double dEta = 0.25 * signs[(i + 3) % 4] * (1.0 + signs[i] * xi);
-            const Vector2& coordinate = mesh_.nodes[cell.nodes[i]];
-            mapped += coordinate * shape;
-            xXi += coordinate * dXi;
-            xEta += coordinate * dEta;
-        }
-        const Vector2 residual = mapped - point;
-        determinant = xXi.x * xEta.y - xEta.x * xXi.y;
-        if (std::abs(determinant) <= 1.0e-15) {
-            throw std::runtime_error("Singular quadrilateral Jacobian in acoustic inverse mapping");
-        }
-        const double deltaXi = (xEta.y * residual.x - xEta.x * residual.y) / determinant;
-        const double deltaEta = (-xXi.y * residual.x + xXi.x * residual.y) / determinant;
-        xi -= deltaXi;
-        eta -= deltaEta;
-        if (std::abs(deltaXi) + std::abs(deltaEta) < 1.0e-13) break;
-        if (iteration == 19) throw std::runtime_error("Quadrilateral inverse mapping did not converge");
-    }
-
-    Vector2 xXi;
-    Vector2 xEta;
-    std::array<double, 4> dXi{};
-    std::array<double, 4> dEta{};
-    for (std::size_t i = 0; i < 4; ++i) {
-        dXi[i] = 0.25 * signs[i] * (1.0 + signs[(i + 3) % 4] * eta);
-        dEta[i] = 0.25 * signs[(i + 3) % 4] * (1.0 + signs[i] * xi);
-        const Vector2& coordinate = mesh_.nodes[cell.nodes[i]];
-        xXi += coordinate * dXi[i];
-        xEta += coordinate * dEta[i];
-    }
-    determinant = xXi.x * xEta.y - xEta.x * xXi.y;
-    if (std::abs(determinant) <= 1.0e-15) throw std::runtime_error("Singular quadrilateral Jacobian");
-    for (std::size_t i = 0; i < 4; ++i) {
-        gradients[i] = {(xEta.y * dXi[i] - xXi.y * dEta[i]) / determinant,
-                        (-xEta.x * dXi[i] + xXi.x * dEta[i]) / determinant};
-    }
-    return gradients;
+    return elements_.shapeGradients(cellIndex, point);
 }
 
 AcousticSolver::QuadraturePoint AcousticSolver::quadraturePoint(
     int cellIndex, double xi, double eta, double referenceWeight) const {
-    const Cell& cell = mesh_.cells[cellIndex];
-    const std::size_t count = cell.nodes.size();
-    QuadraturePoint result;
-    result.shape.resize(count);
-    result.gradients.resize(count);
-    if (count == 3) {
-        const Vector2& a = mesh_.nodes[cell.nodes[0]];
-        const Vector2& b = mesh_.nodes[cell.nodes[1]];
-        const Vector2& c = mesh_.nodes[cell.nodes[2]];
-        const double twiceArea = cross(b - a, c - a);
-        result.gradients[0] = {b.y - c.y, c.x - b.x};
-        result.gradients[1] = {c.y - a.y, a.x - c.x};
-        result.gradients[2] = {a.y - b.y, b.x - a.x};
-        for (Vector2& gradient : result.gradients) gradient /= twiceArea;
-        result.shape = {1.0 - xi - eta, xi, eta};
-        result.weight = referenceWeight * cell.volume;
-        return result;
-    }
-    if (count != 4) throw std::runtime_error("Acoustic elements must be linear triangles or quadrilaterals");
-
-    constexpr std::array<double, 4> signs{-1.0, 1.0, 1.0, -1.0};
-    Vector2 xXi;
-    Vector2 xEta;
-    for (std::size_t i = 0; i < 4; ++i) {
-        const double etaSign = signs[(i + 3) % 4];
-        result.shape[i] = 0.25 * (1.0 + signs[i] * xi) * (1.0 + etaSign * eta);
-        const double dXi = 0.25 * signs[i] * (1.0 + etaSign * eta);
-        const double dEta = 0.25 * etaSign * (1.0 + signs[i] * xi);
-        const Vector2& coordinate = mesh_.nodes[cell.nodes[i]];
-        xXi += coordinate * dXi;
-        xEta += coordinate * dEta;
-        result.gradients[i] = {dXi, dEta};
-    }
-    const double determinant = xXi.x * xEta.y - xEta.x * xXi.y;
-    if (!(determinant > 1.0e-14 * cell.volume)) {
-        throw std::runtime_error("Non-positive quadrilateral Jacobian in acoustic primary-element quadrature");
-    }
-    for (std::size_t i = 0; i < 4; ++i) {
-        const double dXi = result.gradients[i].x;
-        const double dEta = result.gradients[i].y;
-        result.gradients[i] = {(xEta.y * dXi - xXi.y * dEta) / determinant,
-                               (-xEta.x * dXi + xXi.x * dEta) / determinant};
-    }
-    result.weight = referenceWeight * determinant;
-    return result;
+    return elements_.quadraturePoint(cellIndex, xi, eta, referenceWeight);
 }
 
 void AcousticSolver::assembleOperators() {
@@ -579,7 +473,7 @@ void AcousticSolver::assembleOperators() {
             dipoleWeights_[node] -= sumWeights * (nodalArea_[node] * gaussian[node] / total);
         }
     }
-    hasCachedEffective_ = false;
+    effectiveCache_.invalidate();
     // Build quadrature table for physical acoustic kinetic energy tracking (rho * |u'|^2 / 2)
     qpWeight_.clear();
     qpDensity_.clear();
@@ -903,7 +797,7 @@ void AcousticSolver::setCellProperties(const std::vector<double>& densities,
         const double meanC = meanCSum / totalVolume;
         waveFrequency_ = meanC * norm(waveVector_) + dot(meanVelocity_, waveVector_);
     }
-    hasCachedEffective_ = false;
+    effectiveCache_.invalidate();
     if (initialized_) assembleOperators();
 }
 
@@ -971,33 +865,21 @@ void AcousticSolver::advance(double dt) {
     const double targetTime = currentTime_ + dt;
     std::vector<double> nextPressure = pressure_;
     std::vector<double> rhs;
-    double a0 = 0.0, a1 = 0.0, a2 = 0.0, a3 = 0.0, a4 = 0.0, a5 = 0.0;
+    NewmarkCoefficients newmark;
 
     const std::vector<double> oldPressureForVel = pressure_;
-    const bool needRebuild = !hasCachedEffective_ ||
-        std::abs(dt - cachedEffectiveDt_) > 1.0e-14 * std::max(1.0, dt);
+    const bool needRebuild = effectiveCache_.stale(dt);
 
     if (timeScheme_ == "newmark") {
-        a0 = 1.0 / (newmarkBeta_ * dt * dt);
-        a1 = newmarkGamma_ / (newmarkBeta_ * dt);
-        a2 = 1.0 / (newmarkBeta_ * dt);
-        a3 = 1.0 / (2.0 * newmarkBeta_) - 1.0;
-        a4 = newmarkGamma_ / newmarkBeta_ - 1.0;
-        a5 = 0.5 * dt * (newmarkGamma_ / newmarkBeta_ - 2.0);
-        if (needRebuild) {
-            cachedEffectiveRaw_ = stiffness_;
-            for (int row = 0; row < count; ++row) {
-                cachedEffectiveRaw_.add(row, row, a0 * mass_[row]);
-                for (const auto& [column, value] : damping_.row(row)) cachedEffectiveRaw_.add(row, column, a1 * value);
-            }
-        }
+        newmark = NewmarkCoefficients(newmarkBeta_, newmarkGamma_, dt);
+        if (needRebuild) effectiveCache_.buildNewmark(stiffness_, mass_, damping_, newmark);
         rhs = source(targetTime);
         std::vector<double> dampingHistory(count, 0.0);
         for (int node = 0; node < count; ++node) {
-            rhs[node] += mass_[node] * (a0 * pressure_[node] + a2 * pressureRate_[node] +
-                                        a3 * pressureAcceleration_[node]);
-            dampingHistory[node] = a1 * pressure_[node] + a4 * pressureRate_[node] +
-                                   a5 * pressureAcceleration_[node];
+            rhs[node] += mass_[node] * newmark.massHistory(pressure_[node], pressureRate_[node],
+                                                           pressureAcceleration_[node]);
+            dampingHistory[node] = newmark.dampingHistory(pressure_[node], pressureRate_[node],
+                                                          pressureAcceleration_[node]);
         }
         const std::vector<double> dampingContribution = multiply(damping_, dampingHistory);
         for (int node = 0; node < count; ++node) rhs[node] += dampingContribution[node];
@@ -1015,10 +897,10 @@ void AcousticSolver::advance(double dt) {
             }
         }
         if (needRebuild) {
-            cachedEffectiveRaw_ = SparseMatrix(count);
+            effectiveCache_.raw = SparseMatrix(count);
             for (int row = 0; row < count; ++row) {
-                cachedEffectiveRaw_.add(row, row, mass_[row] / (dt * dt));
-                for (const auto& [column, value] : damping_.row(row)) cachedEffectiveRaw_.add(row, column, value / (2.0 * dt));
+                effectiveCache_.raw.add(row, row, mass_[row] / (dt * dt));
+                for (const auto& [column, value] : damping_.row(row)) effectiveCache_.raw.add(row, column, value / (2.0 * dt));
             }
         }
         rhs = source(currentTime_);
@@ -1034,15 +916,14 @@ void AcousticSolver::advance(double dt) {
         if (isPrescribed(node)) nextPressure[node] = prescribedPressure(node, targetTime);
     }
     if (needRebuild) {
-        cachedEffectiveDiagonal_ = diagonalMatrix(cachedEffectiveRaw_);
+        cachedEffectiveDiagonal_ = diagonalMatrix(effectiveCache_.raw);
         if (!cachedEffectiveDiagonal_) {
-            SparseMatrix pinned = cachedEffectiveRaw_;
+            SparseMatrix pinned = effectiveCache_.raw;
             std::vector<double> dummyRhs(count, 0.0);
             applyPrescribedPressure(pinned, dummyRhs, nextPressure);
             system_.setMatrix(pinned);
         }
-        cachedEffectiveDt_ = dt;
-        hasCachedEffective_ = true;
+        effectiveCache_.markBuilt(dt);
     }
 
     lastLinearIterations_ = 0;
@@ -1050,7 +931,7 @@ void AcousticSolver::advance(double dt) {
     if (cachedEffectiveDiagonal_) {
         for (int node = 0; node < count; ++node) {
             if (isPrescribed(node)) continue;
-            const double diagonal = cachedEffectiveRaw_.diagonal(node);
+            const double diagonal = effectiveCache_.raw.diagonal(node);
             if (std::abs(diagonal) <= 1.0e-30) throw std::runtime_error("Singular diagonal acoustic update");
             nextPressure[node] = rhs[node] / diagonal;
         }
@@ -1060,7 +941,7 @@ void AcousticSolver::advance(double dt) {
                 rhs[row] = nextPressure[row];
                 continue;
             }
-            for (const auto& [col, val] : cachedEffectiveRaw_.row(row)) {
+            for (const auto& [col, val] : effectiveCache_.raw.row(row)) {
                 if (isPrescribed(col) && nextPressure[col] != 0.0) rhs[row] -= val * nextPressure[col];
             }
         }
@@ -1075,10 +956,10 @@ void AcousticSolver::advance(double dt) {
         std::vector<double> nextRate(count, 0.0);
         std::vector<double> nextAcceleration(count, 0.0);
         for (int node = 0; node < count; ++node) {
-            nextAcceleration[node] = a0 * (nextPressure[node] - pressure_[node]) - a2 * pressureRate_[node] -
-                a3 * pressureAcceleration_[node];
-            nextRate[node] = a1 * (nextPressure[node] - pressure_[node]) - a4 * pressureRate_[node] -
-                a5 * pressureAcceleration_[node];
+            nextAcceleration[node] = newmark.acceleration(nextPressure[node], pressure_[node], pressureRate_[node],
+                                                          pressureAcceleration_[node]);
+            nextRate[node] = newmark.velocity(nextPressure[node], pressure_[node], pressureRate_[node],
+                                              pressureAcceleration_[node]);
         }
         pressure_ = std::move(nextPressure);
         pressureRate_ = std::move(nextRate);

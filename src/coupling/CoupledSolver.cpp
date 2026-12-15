@@ -1,6 +1,9 @@
 #include "coupling/CoupledSolver.hpp"
 
 #include "acoustic/AcousticSolver.hpp"
+#include "coupling/CoupledPhysics.hpp"
+#include "coupling/CouplingKernel.hpp"
+#include "coupling/CouplingSchemes.hpp"
 #include "coupling/InterfaceMapper.hpp"
 #include "elastic/ElasticSolver.hpp"
 #include "flow/SimpleSolver.hpp"
@@ -11,6 +14,7 @@
 #include <algorithm>
 #include <cmath>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <memory>
@@ -46,37 +50,11 @@ bool meshesCoincide(const Mesh& a, const Mesh& b, double tol = 1.0e-10) {
     return true;
 }
 
-double vecNorm(const std::vector<double>& v) {
-    double s = 0.0;
-    for (double x : v) s += x * x;
-    return std::sqrt(s);
-}
-
-double patchIntegral(const Mesh& mesh, int patchIdx, const std::vector<double>& faceValues) {
-    const auto& faces = mesh.patches.at(patchIdx).faces;
-    double sum = 0.0;
-    for (std::size_t i = 0; i < faces.size(); ++i) {
-        sum += faceValues[i] * mesh.faces[faces[i]].area;
-    }
-    return sum;
-}
-
-Vector2 patchVectorIntegral(const Mesh& mesh, int patchIdx, const std::vector<Vector2>& faceValues) {
-    const auto& faces = mesh.patches.at(patchIdx).faces;
-    Vector2 sum;
-    for (std::size_t i = 0; i < faces.size(); ++i) {
-        sum += faceValues[i] * mesh.faces[faces[i]].area;
-    }
-    return sum;
-}
-
-Vector2 sumVector(const std::vector<Vector2>& values) {
-    Vector2 total;
-    for (const Vector2& v : values) total += v;
-    return total;
-}
 
 Mesh loadMeshFromConfig(const Config& cfg, const std::filesystem::path& cfgDir) {
+    // Sub-case files are stand-alone case.in files; these keys only matter when run alone.
+    cfg.markUsed("physics");
+    cfg.markUsed("output");
     std::filesystem::path m = cfg.require("mesh");
     if (m.is_relative()) m = cfgDir / m;
     return readGmsh(m);
@@ -158,114 +136,20 @@ void CoupledSolver::runFlowHeat() {
     hist << std::setprecision(12) << std::scientific
          << "step,time,iteration,interface_temp_change,fluid_heat_rate,solid_heat_rate,flux_imbalance_rel,mean_interface_temp\n";
 
-    std::vector<double> tFlowFace(flowMesh.patches[flowPatch].faces.size(), 300.0);
-    std::vector<double> tSolidFace(solidMesh.patches[solidPatch].faces.size(), 300.0);
-    std::vector<double> tCombined(tFlowFace.size() + tSolidFace.size(), 300.0);
-    AitkenRelaxation chtAitken(relax, 0.2, 2.5);
-    bool firstPass = true;
-
-    auto runCoupledStep = [&](int step, double time, double dt) {
-        if (isTransient) {
-            flow.saveState();
-            solid.saveState();
-        }
-        chtAitken.reset();
-        double lastTempChange = 0.0;
-        double lastImbalance = 0.0;
-        for (int iter = 1; iter <= maxCouplingIters; ++iter) {
-            if (isTransient && iter > 1) {
-                flow.restoreState();
-                solid.restoreState();
-            }
-            const std::vector<double> tFluidCell = flow.boundaryCellTemperatures(flowPatch);
-            const std::vector<double> hFluid = flow.boundaryConductances(flowPatch);
-            const std::vector<double> tSolidCell = solid.boundaryCellTemperatures(solidPatch);
-            const std::vector<double> hSolid = solid.boundaryConductances(solidPatch);
-
-            std::vector<double> tPredFlow;
-            std::vector<double> tPredSolid;
-            mapper.computeConservativeChtTemperatures(
-                flowMesh, flowPatch, tFluidCell, hFluid,
-                solidMesh, solidPatch, tSolidCell, hSolid,
-                contactResistance, tPredFlow, tPredSolid);
-
-            std::vector<double> tPred(tFlowFace.size() + tSolidFace.size(), 0.0);
-            for (std::size_t i = 0; i < tFlowFace.size(); ++i) tPred[i] = tPredFlow[i];
-            for (std::size_t i = 0; i < tSolidFace.size(); ++i) tPred[tFlowFace.size() + i] = tPredSolid[i];
-
-            double maxChange = 0.0;
-            if (firstPass) {
-                for (std::size_t k = 0; k < tCombined.size(); ++k) {
-                    maxChange = std::max(maxChange, std::abs(tPred[k] - tCombined[k]));
-                    tCombined[k] = tPred[k];
-                }
-                firstPass = false;
-            } else {
-                const std::vector<double> prev = tCombined;
-                chtAitken.update(tCombined, tPred);
-                for (std::size_t k = 0; k < tCombined.size(); ++k) {
-                    maxChange = std::max(maxChange, std::abs(tPred[k] - prev[k]));
-                }
-            }
-            for (std::size_t i = 0; i < tFlowFace.size(); ++i) tFlowFace[i] = tCombined[i];
-            for (std::size_t i = 0; i < tSolidFace.size(); ++i) tSolidFace[i] = tCombined[tFlowFace.size() + i];
-
-            flow.setInterfaceTemperature(flowPatch, tFlowFace);
-            solid.setInterfaceTemperature(solidPatch, tSolidFace);
-
-            if (isTransient) {
-                flow.advanceCoupledStep(dt, flowSubIters);
-                solid.advanceCoupledStep(dt, solidSubIters);
-            } else {
-                flow.solveSteadyStep(flowSubIters);
-                solid.solveSteadyStep(solidSubIters);
-            }
-
-            const std::vector<double> qFluid = flow.boundaryHeatFluxes(flowPatch);
-            const std::vector<double> qSolid = solid.boundaryHeatFluxes(solidPatch);
-            const double totalQFluid = patchIntegral(flowMesh, flowPatch, qFluid);
-            const double totalQSolid = patchIntegral(solidMesh, solidPatch, qSolid);
-            const double qScale = std::max(std::abs(totalQFluid), std::max(std::abs(totalQSolid), 1.0e-12));
-            const double relImbalance = std::abs(totalQFluid + totalQSolid) / qScale;
-            double meanT = 0.0;
-            double totArea = 0.0;
-            const auto& fFaces = flowMesh.patches[flowPatch].faces;
-            for (std::size_t i = 0; i < fFaces.size(); ++i) {
-                const double a = flowMesh.faces[fFaces[i]].area;
-                meanT += a * tFlowFace[i];
-                totArea += a;
-            }
-            meanT /= std::max(totArea, 1.0e-30);
-
-            hist << step << ',' << time << ',' << iter << ',' << maxChange << ','
-                 << totalQFluid << ',' << totalQSolid << ',' << relImbalance << ',' << meanT << '\n';
-            lastTempChange = maxChange;
-            lastImbalance = relImbalance;
-
-            if (iter == 1 || iter % 10 == 0 || (maxChange < tol && relImbalance < 1.0e-5)) {
-                std::cout << "[CHT step " << step << " iter " << iter << "] dT=" << maxChange
-                          << " Qf=" << totalQFluid << " Qs=" << totalQSolid
-                          << " imbal=" << relImbalance << " meanT=" << meanT << '\n';
-            }
-            if (iter >= 3 && maxChange < tol && relImbalance < 1.0e-5) break;
-        }
-        if (isTransient) {
-            flow.commitTimeStep(dt);
-            solid.commitTimeStep(dt);
-        }
-        std::cout << "CHT step " << step << " finished: dT=" << lastTempChange
-                  << ", flux_imbal=" << lastImbalance << '\n';
-    };
+    FlowPhysics flowPhysics(flow);
+    SolidHeatPhysics solidPhysics(solid);
+    ChtInterface cht(flow, solid, flowMesh, flowPatch, solidMesh, solidPatch, mapper, contactResistance);
+    ChtScheme scheme(cht, flowPhysics, solidPhysics, {tol, flowSubIters, solidSubIters}, hist);
+    CouplingKernel kernel({&flowPhysics, &solidPhysics}, std::vector<double>(cht.stateSize(), 300.0),
+                          {maxCouplingIters, relax, 0.2, 2.5, false});
 
     if (!isTransient) {
-        runCoupledStep(0, 0.0, 0.0);
+        kernel.runStep(scheme, {0, 0.0, 0.0, false});
     } else {
-        const double endTime = config_.number("end_time", 1.0);
-        const double dt = config_.number("dt", 0.05);
-        const int steps = static_cast<int>(std::ceil(endTime / dt - 1.0e-12));
-        const double stepDt = endTime / steps;
-        for (int s = 1; s <= steps; ++s) {
-            runCoupledStep(s, s * stepDt, stepDt);
+        const TimeSchedule schedule = TimeSchedule::fromEndTime(config_.number("end_time", 1.0),
+                                                                config_.number("dt", 0.05));
+        for (int s = 1; s <= schedule.steps; ++s) {
+            kernel.runStep(scheme, {s, s * schedule.dt, schedule.dt, true});
         }
     }
 
@@ -277,6 +161,7 @@ void CoupledSolver::runFlowHeat() {
     const std::vector<double> tSolidOnFluid = mapper.mapFaceToFaceReverse(solid.boundaryFaceTemperatures(solidPatch));
     const std::vector<double> qSolidOnFluid = mapper.mapFaceToFaceReverse(solid.boundaryHeatFluxes(solidPatch));
     const auto& fFaces = flowMesh.patches[flowPatch].faces;
+    const std::vector<double>& tFlowFace = cht.flowFaceTemperatures();
     for (std::size_t i = 0; i < fFaces.size(); ++i) {
         const Vector2& c = flowMesh.faces[fFaces[i]].centre;
         prof << c.x << ',' << c.y << ',' << tFlowFace[i] << ',' << qFluid[i] << ','
@@ -310,17 +195,18 @@ void CoupledSolver::runFlowStructure() {
     const int structPatch = structMesh.patchIndex(config_.require("structure_interface_patch"));
     if (flowPatch < 0 || structPatch < 0) throw std::runtime_error("Invalid FSI interface patch");
 
-    const std::vector<int> fixedFlowPatches = parsePatchList(flowMesh, config_.get("flow_fixed_patches", ""), "flow_fixed_patches");
-    const std::vector<int> slideXFlowPatches = parsePatchList(flowMesh, config_.get("flow_slide_x_patches", ""), "flow_slide_x_patches");
-    const std::vector<int> slideYFlowPatches = parsePatchList(flowMesh, config_.get("flow_slide_y_patches", ""), "flow_slide_y_patches");
-    const bool enableALE = config_.boolean("ale_mesh_motion", true);
-    const bool useNodalTraction = config_.boolean("virtual_work_traction", true);
+    FsiScheme::Settings settings;
+    settings.fixedFlowPatches = parsePatchList(flowMesh, config_.get("flow_fixed_patches", ""), "flow_fixed_patches");
+    settings.slideXFlowPatches = parsePatchList(flowMesh, config_.get("flow_slide_x_patches", ""), "flow_slide_x_patches");
+    settings.slideYFlowPatches = parsePatchList(flowMesh, config_.get("flow_slide_y_patches", ""), "flow_slide_y_patches");
+    settings.enableALE = config_.boolean("ale_mesh_motion", true);
+    settings.useNodalTraction = config_.boolean("virtual_work_traction", true);
     const bool isTransient = config_.boolean("transient", false);
-    const int maxCouplingIters = config_.integer("max_coupling_iterations", 40);
-    const double tol = config_.number("coupling_tolerance", 1.0e-7);
+    settings.maxIterations = config_.integer("max_coupling_iterations", 40);
+    settings.tolerance = config_.number("coupling_tolerance", 1.0e-7);
     const double initOmega = config_.number("coupling_relaxation", 0.5);
-    const int flowSubIters = config_.integer("flow_sub_iterations", 150);
-    const int smoothIters = config_.integer("ale_smooth_iterations", 250);
+    settings.flowSubIterations = config_.integer("flow_sub_iterations", 150);
+    settings.smoothIterations = config_.integer("ale_smooth_iterations", 250);
     const int outputInterval = config_.integer("output_interval", 0);
 
     InterfaceMapper flowToStruct(flowMesh, flowPatch, structMesh, structPatch);
@@ -333,134 +219,20 @@ void CoupledSolver::runFlowStructure() {
          << "step,time,iteration,disp_residual,aitken_omega,fluid_force_x,fluid_force_y,"
             "struct_force_x,struct_force_y,max_struct_disp,struct_energy\n";
 
-    std::vector<Vector2> zeroStructNodes(structMesh.nodes.size());
-    const auto initialMap = structToFlow.mapNodesToTargetPatchNodes(zeroStructNodes);
-    const std::size_t nIfNodes = initialMap.size();
-    std::vector<double> relaxedDisp(2 * nIfNodes, 0.0);
-    std::vector<double> prevStepDisp(2 * nIfNodes, 0.0);
-    std::vector<Vector2> relaxedFaceVel(flowMesh.patches[flowPatch].faces.size());
-    AitkenRelaxation aitken(initOmega, 0.05, 1.0);
-
-    auto makeIfDispPairs = [&](const std::vector<double>& dispVec) {
-        std::vector<std::pair<int, Vector2>> ifDisp(nIfNodes);
-        for (std::size_t k = 0; k < nIfNodes; ++k) {
-            ifDisp[k] = {initialMap[k].first, {dispVec[2 * k], dispVec[2 * k + 1]}};
-        }
-        return ifDisp;
-    };
-
-    auto runStep = [&](int step, double time, double dt) {
-        if (isTransient) {
-            flow.saveState();
-            structure.saveState();
-        }
-        aitken.reset();
-        const double hThick = structure.thickness();
-        for (int iter = 1; iter <= maxCouplingIters; ++iter) {
-            if (isTransient && iter > 1) {
-                flow.restoreState();
-                structure.restoreState();
-            }
-
-            // Apply current ALE mesh displacement & GCL swept volume BEFORE solving fluid
-            if (enableALE && (isTransient || iter > 1)) {
-                const auto updatedNodes = InterfaceMapper::smoothMeshNodes(
-                    flowMesh, flowRefNodes, makeIfDispPairs(relaxedDisp),
-                    fixedFlowPatches, smoothIters, slideXFlowPatches, slideYFlowPatches);
-                flow.setMeshMotion(updatedNodes, isTransient ? dt : 0.0);
-            }
-            if (isTransient) {
-                flow.setInterfaceVelocity(flowPatch, relaxedFaceVel);
-            }
-
-            if (isTransient) {
-                flow.advanceCoupledStep(dt, flowSubIters);
-            } else {
-                flow.solveSteadyStep(flowSubIters);
-            }
-
-            // Transfer fluid tractions -> structure (virtual-work-consistent nodal loads by default)
-            const std::vector<Vector2> fluidTractions = flow.boundaryTractions(flowPatch);
-            const Vector2 totalFluidForce = patchVectorIntegral(flowMesh, flowPatch, fluidTractions) * hThick;
-            Vector2 totalStructForce;
-            if (useNodalTraction) {
-                const std::vector<Vector2> nodalForces = flowToStruct.mapTractionToTargetNodes(
-                    flowMesh, flowPatch, structMesh, structPatch, fluidTractions);
-                totalStructForce = sumVector(nodalForces) * hThick;
-                structure.clearCouplingLoads();
-                structure.setExternalNodalForces(nodalForces);
-            } else {
-                const std::vector<Vector2> structTractions = flowToStruct.mapFaceToFaceConservative(
-                    flowMesh, flowPatch, structMesh, structPatch, fluidTractions);
-                totalStructForce = patchVectorIntegral(structMesh, structPatch, structTractions) * hThick;
-                structure.clearCouplingLoads();
-                structure.setBoundaryTraction(structPatch, structTractions);
-            }
-
-            if (isTransient) {
-                structure.advance(dt);
-            } else {
-                structure.solveSteadyStep();
-            }
-
-            std::vector<Vector2> structDisp(structMesh.nodes.size());
-            std::vector<Vector2> structVel(structMesh.nodes.size());
-            for (std::size_t n = 0; n < structMesh.nodes.size(); ++n) {
-                structDisp[n] = structure.nodalDisplacement(static_cast<int>(n));
-                structVel[n] = structure.nodalVelocity(static_cast<int>(n));
-            }
-            const auto predNodes = structToFlow.mapNodesToTargetPatchNodes(structDisp);
-            std::vector<double> predVec(2 * nIfNodes, 0.0);
-            for (std::size_t k = 0; k < nIfNodes; ++k) {
-                predVec[2 * k] = predNodes[k].second.x;
-                predVec[2 * k + 1] = predNodes[k].second.y;
-            }
-            const double resNorm = aitken.update(relaxedDisp, predVec);
-            const double refScale = std::max(vecNorm(predVec), 1.0e-12);
-            const double relRes = resNorm / refScale;
-
-            if (isTransient) {
-                const std::vector<Vector2> predFaceVel = structToFlow.mapNodesToTargetPatchFaces(structVel);
-                const double om = aitken.omega();
-                for (std::size_t i = 0; i < relaxedFaceVel.size(); ++i) {
-                    relaxedFaceVel[i] = relaxedFaceVel[i] * (1.0 - om) + predFaceVel[i] * om;
-                }
-            }
-
-            hist << step << ',' << time << ',' << iter << ',' << relRes << ',' << aitken.omega() << ','
-                 << totalFluidForce.x << ',' << totalFluidForce.y << ','
-                 << totalStructForce.x << ',' << totalStructForce.y << ','
-                 << structure.maxDisplacement() << ',' << structure.totalEnergy() << '\n';
-
-            if (!isTransient || iter == 1 || (iter >= 2 && relRes < tol) || iter == maxCouplingIters) {
-                std::cout << "[FSI step " << step << " iter " << iter << "] relDispRes=" << relRes
-                          << " omega=" << aitken.omega() << " Ff=(" << totalFluidForce.x << "," << totalFluidForce.y
-                          << ") max|u|=" << structure.maxDisplacement() << '\n';
-            }
-            if (iter >= 2 && relRes < tol) break;
-        }
-        // Keep final steady ALE mesh synchronized with converged structural displacement
-        if (!isTransient && enableALE) {
-            const auto finalNodes = InterfaceMapper::smoothMeshNodes(
-                flowMesh, flowRefNodes, makeIfDispPairs(relaxedDisp),
-                fixedFlowPatches, smoothIters, slideXFlowPatches, slideYFlowPatches);
-            flow.setMeshMotion(finalNodes, 0.0);
-        }
-        if (isTransient) {
-            prevStepDisp = relaxedDisp;
-            flow.commitTimeStep(dt);
-        }
-    };
+    FlowPhysics flowPhysics(flow);
+    ElasticPhysics structurePhysics(structure);
+    FsiScheme scheme(flow, structure, flowPhysics, structurePhysics, flowMesh, flowRefNodes, structMesh,
+                     flowPatch, structPatch, flowToStruct, structToFlow, settings, hist);
+    CouplingKernel kernel({&flowPhysics, &structurePhysics}, std::vector<double>(scheme.stateSize(), 0.0),
+                          {settings.maxIterations, initOmega, 0.05, 1.0, false});
 
     if (!isTransient) {
-        runStep(0, 0.0, 0.0);
+        kernel.runStep(scheme, {0, 0.0, 0.0, false});
     } else {
-        const double endTime = config_.number("end_time", 0.5);
-        const double dt = config_.number("dt", 0.01);
-        const int steps = static_cast<int>(std::ceil(endTime / dt - 1.0e-12));
-        const double stepDt = endTime / steps;
-        for (int s = 1; s <= steps; ++s) {
-            runStep(s, s * stepDt, stepDt);
+        const TimeSchedule schedule = TimeSchedule::fromEndTime(config_.number("end_time", 0.5),
+                                                                config_.number("dt", 0.01));
+        for (int s = 1; s <= schedule.steps; ++s) {
+            kernel.runStep(scheme, {s, s * schedule.dt, schedule.dt, true});
             if (outputInterval > 0 && s % outputInterval == 0) {
                 flow.write(outDir / ("flow_" + std::to_string(s) + ".plt"));
                 structure.writeStepOutputs(outDir / ("structure_" + std::to_string(s) + ".plt"), false);
@@ -681,15 +453,14 @@ void CoupledSolver::runStructureAcoustic() {
     InterfaceMapper acToStruct(acMesh, acPatch, structMesh, structPatch);
     InterfaceMapper structToAc(structMesh, structPatch, acMesh, acPatch);
 
-    const double endTime = config_.number("end_time", 1.0);
-    const double dt = config_.number("dt", 0.005);
-    const int steps = static_cast<int>(std::ceil(endTime / dt - 1.0e-12));
-    const double stepDt = endTime / steps;
+    const TimeSchedule schedule = TimeSchedule::fromEndTime(config_.number("end_time", 1.0),
+                                                            config_.number("dt", 0.005));
     const int maxCouplingIters = config_.integer("max_coupling_iterations", 25);
-    const double tol = config_.number("coupling_tolerance", 1.0e-8);
+    StructureAcousticScheme::Settings settings;
+    settings.tolerance = config_.number("coupling_tolerance", 1.0e-8);
     const double initOmega = config_.number("coupling_relaxation", 0.7);
-    const bool useNodalPressure = config_.boolean("virtual_work_traction", true);
-    const double hThick = structure.thickness();
+    settings.useNodalPressure = config_.boolean("virtual_work_traction", true);
+    settings.totalSteps = schedule.steps;
 
     const std::filesystem::path outDir = resolvePath(config_.get("output_dir", "results"));
     std::filesystem::create_directories(outDir);
@@ -698,101 +469,17 @@ void CoupledSolver::runStructureAcoustic() {
          << "step,time,iterations,pressure_residual,interface_disp_x,interface_disp_y,interface_pressure,"
             "struct_energy,acoustic_energy,total_energy,struct_energy_plus_work,interface_power,work_transferred\n";
 
-    const auto& acFaces = acMesh.patches[acPatch].faces;
-    const auto& sFaces = structMesh.patches[structPatch].faces;
-    std::vector<double> relaxedP(acFaces.size(), 0.0);
-    std::vector<double> predP(acFaces.size(), 0.0);
-    AitkenRelaxation aitken(initOmega, 0.05, 1.0);
-    double cumulativeWork = 0.0;
-    double prevPower = 0.0;
+    ElasticPhysics structurePhysics(structure);
+    AcousticPhysics acousticPhysics(acoustic);
+    StructureAcousticScheme scheme(structure, acoustic, structurePhysics, acousticPhysics, structMesh, acMesh,
+                                   structPatch, acPatch, acToStruct, structToAc, settings, hist);
+    // The structural and acoustic trial steps commit internally; each pass therefore starts
+    // from a restored snapshot, including the first one.
+    CouplingKernel kernel({&structurePhysics, &acousticPhysics}, std::vector<double>(scheme.stateSize(), 0.0),
+                          {maxCouplingIters, initOmega, 0.05, 1.0, true});
 
-    for (int s = 1; s <= steps; ++s) {
-        structure.saveState();
-        acoustic.saveState();
-        for (std::size_t i = 0; i < acFaces.size(); ++i) {
-            const Face& f = acMesh.faces[acFaces[i]];
-            relaxedP[i] = 0.5 * (acoustic.pressure()[f.node0] + acoustic.pressure()[f.node1]);
-        }
-        aitken.reset();
-
-        int usedIters = 0;
-        double lastRes = 0.0;
-        for (int iter = 1; iter <= maxCouplingIters; ++iter) {
-            usedIters = iter;
-            structure.restoreState();
-            acoustic.restoreState();
-
-            // 1. Acoustic pressure -> Structure load (t_s = +p' * n_a = -p' * n_s)
-            if (useNodalPressure) {
-                std::vector<Vector2> acTraction(acFaces.size());
-                for (std::size_t i = 0; i < acFaces.size(); ++i) {
-                    acTraction[i] = acMesh.faces[acFaces[i]].normal * relaxedP[i];
-                }
-                const std::vector<Vector2> nodalForces = acToStruct.mapTractionToTargetNodes(
-                    acMesh, acPatch, structMesh, structPatch, acTraction);
-                structure.clearCouplingLoads();
-                structure.setExternalNodalForces(nodalForces);
-            } else {
-                const std::vector<double> pOnStruct = acToStruct.mapFaceToFace(relaxedP);
-                structure.clearCouplingLoads();
-                structure.setBoundaryPressure(structPatch, pOnStruct);
-            }
-            structure.advance(stepDt);
-
-            // 2. Curved-interface vector acceleration transfer: a_s -> -a_s . n_a (inward to acoustics)
-            std::vector<Vector2> structAccelNodes(structMesh.nodes.size());
-            for (std::size_t n = 0; n < structMesh.nodes.size(); ++n) {
-                structAccelNodes[n] = structure.nodalAcceleration(static_cast<int>(n));
-            }
-            const std::vector<Vector2> aVecOnAc = structToAc.mapNodesToTargetPatchFaces(structAccelNodes);
-            std::vector<double> aOnAcoustic(acFaces.size(), 0.0);
-            for (std::size_t i = 0; i < acFaces.size(); ++i) {
-                aOnAcoustic[i] = -dot(aVecOnAc[i], acMesh.faces[acFaces[i]].normal);
-            }
-            acoustic.setBoundaryNormalAcceleration(acPatch, aOnAcoustic);
-            acoustic.advance(stepDt);
-
-            // 3. Extract predicted acoustic pressure on interface & relax
-            for (std::size_t i = 0; i < acFaces.size(); ++i) {
-                const Face& f = acMesh.faces[acFaces[i]];
-                predP[i] = 0.5 * (acoustic.pressure()[f.node0] + acoustic.pressure()[f.node1]);
-            }
-            const double res = aitken.update(relaxedP, predP);
-            const double scale = std::max(vecNorm(predP), 1.0e-10);
-            lastRes = res / scale;
-            if (iter >= 2 && lastRes < tol) break;
-        }
-
-        // Evaluate interface diagnostics using converged acoustic pressure predP
-        double meanUx = 0.0, meanUy = 0.0, meanP = 0.0, power = 0.0, sLen = 0.0;
-        const std::vector<double> pOnStruct = acToStruct.mapFaceToFace(predP);
-        for (std::size_t i = 0; i < sFaces.size(); ++i) {
-            const Face& f = structMesh.faces[sFaces[i]];
-            const Vector2 uMid = 0.5 * (structure.nodalDisplacement(f.node0) + structure.nodalDisplacement(f.node1));
-            const Vector2 vMid = 0.5 * (structure.nodalVelocity(f.node0) + structure.nodalVelocity(f.node1));
-            meanUx += uMid.x * f.area;
-            meanUy += uMid.y * f.area;
-            meanP += pOnStruct[i] * f.area;
-            power += hThick * pOnStruct[i] * dot(vMid, f.normal) * f.area;
-            sLen += f.area;
-        }
-        meanUx /= std::max(sLen, 1.0e-30);
-        meanUy /= std::max(sLen, 1.0e-30);
-        meanP /= std::max(sLen, 1.0e-30);
-        const double eS = structure.totalEnergy();
-        const double eA = hThick * acoustic.physicalEnergy();
-        const double eTotPhysical = eS + eA;
-        cumulativeWork += 0.5 * (prevPower + power) * stepDt;
-        prevPower = power;
-
-        hist << s << ',' << structure.currentTime() << ',' << usedIters << ',' << lastRes << ','
-             << meanUx << ',' << meanUy << ',' << meanP << ',' << eS << ',' << eA << ','
-             << eTotPhysical << ',' << (eS + cumulativeWork) << ',' << power << ',' << cumulativeWork << '\n';
-        if (s == 1 || s == steps || s % std::max(steps / 10, 1) == 0) {
-            std::cout << "[Vibro step " << s << "/" << steps << "] t=" << structure.currentTime()
-                      << " iters=" << usedIters << " u=(" << meanUx << "," << meanUy << ") p=" << meanP
-                      << " Es+Ea=" << eTotPhysical << " Es+W=" << (eS + cumulativeWork) << '\n';
-        }
+    for (int s = 1; s <= schedule.steps; ++s) {
+        kernel.runStep(scheme, {s, s * schedule.dt, schedule.dt, true});
     }
 
     structure.writeStepOutputs(outDir / "structure.plt", false);
@@ -871,11 +558,11 @@ void CoupledSolver::runFlowHeatStructure() {
          << "outer_iter,cht_iters,temp_residual,flux_imbalance_rel,disp_residual,"
             "max_struct_disp,mean_interface_temp,fluid_force_x,fluid_force_y,struct_force_x,struct_force_y\n";
 
-    std::vector<double> tFlowFace(flowMesh.patches[flowPatch].faces.size(), 300.0);
-    std::vector<double> tHeatFace(solidHeatMesh.patches[heatPatch].faces.size(), 300.0);
-    std::vector<double> tCombined(tFlowFace.size() + tHeatFace.size(), 300.0);
+    // The inner conductive-heat-transfer iteration is the same algorithm as the stand-alone
+    // CHT coupling (see ChtInterface). `flowToHeat` is re-assigned after every ALE update.
+    ChtInterface cht(flow, solidHeat, flowMesh, flowPatch, solidHeatMesh, heatPatch, flowToHeat, contactResistance);
+    std::vector<double> tCombined(cht.stateSize(), 300.0);
     AitkenRelaxation chtAitken(chtRelax, 0.2, 2.5);
-    bool firstCht = true;
 
     std::vector<Vector2> zeroStruct(structMesh.nodes.size());
     const auto initNodes = structToFlow.mapNodesToTargetPatchNodes(zeroStruct);
@@ -893,55 +580,14 @@ void CoupledSolver::runFlowHeatStructure() {
         double meanT = 0.0;
         for (int iter = 1; iter <= maxChtIters; ++iter) {
             chtUsed = iter;
-            const std::vector<double> tF = flow.boundaryCellTemperatures(flowPatch);
-            const std::vector<double> hF = flow.boundaryConductances(flowPatch);
-            const std::vector<double> tS = solidHeat.boundaryCellTemperatures(heatPatch);
-            const std::vector<double> hS = solidHeat.boundaryConductances(heatPatch);
-
-            std::vector<double> tPredF;
-            std::vector<double> tPredS;
-            flowToHeat.computeConservativeChtTemperatures(
-                flowMesh, flowPatch, tF, hF,
-                solidHeatMesh, heatPatch, tS, hS,
-                contactResistance, tPredF, tPredS);
-
-            std::vector<double> tPred(tCombined.size(), 0.0);
-            for (std::size_t i = 0; i < tFlowFace.size(); ++i) tPred[i] = tPredF[i];
-            for (std::size_t i = 0; i < tHeatFace.size(); ++i) tPred[tFlowFace.size() + i] = tPredS[i];
-
-            chtChange = 0.0;
-            if (firstCht) {
-                for (std::size_t k = 0; k < tCombined.size(); ++k) {
-                    chtChange = std::max(chtChange, std::abs(tPred[k] - tCombined[k]));
-                    tCombined[k] = tPred[k];
-                }
-                firstCht = false;
-            } else {
-                const std::vector<double> prev = tCombined;
-                chtAitken.update(tCombined, tPred);
-                for (std::size_t k = 0; k < tCombined.size(); ++k) {
-                    chtChange = std::max(chtChange, std::abs(tPred[k] - prev[k]));
-                }
-            }
-            for (std::size_t i = 0; i < tFlowFace.size(); ++i) tFlowFace[i] = tCombined[i];
-            for (std::size_t i = 0; i < tHeatFace.size(); ++i) tHeatFace[i] = tCombined[tFlowFace.size() + i];
-
-            flow.setInterfaceTemperature(flowPatch, tFlowFace);
-            solidHeat.setInterfaceTemperature(heatPatch, tHeatFace);
+            const std::vector<double> tPred = cht.predict();
+            chtChange = cht.relaxAndApply(tCombined, tPred, chtAitken);
             flow.solveSteadyStep(flowSubIters);
             solidHeat.solveSteadyStep(solidSubIters);
 
-            const double qF = patchIntegral(flowMesh, flowPatch, flow.boundaryHeatFluxes(flowPatch));
-            const double qS = patchIntegral(solidHeatMesh, heatPatch, solidHeat.boundaryHeatFluxes(heatPatch));
-            fluxImbal = std::abs(qF + qS) / std::max(std::abs(qF), std::max(std::abs(qS), 1.0e-12));
-            meanT = 0.0;
-            double totA = 0.0;
-            const auto& fFaces = flowMesh.patches[flowPatch].faces;
-            for (std::size_t i = 0; i < fFaces.size(); ++i) {
-                meanT += flowMesh.faces[fFaces[i]].area * tFlowFace[i];
-                totA += flowMesh.faces[fFaces[i]].area;
-            }
-            meanT /= std::max(totA, 1.0e-30);
+            const ChtInterface::Measurement measured = cht.measure();
+            fluxImbal = measured.relImbalance;
+            meanT = measured.meanT;
             if (iter >= 3 && chtChange < chtTol && fluxImbal < 1.0e-5) break;
         }
 
@@ -1249,6 +895,12 @@ void CoupledSolver::runNeutronFlowHeatMsr() {
     computeTempStats(baseSinkCoeff, hRem0, mT0, xT0);
     thist << 0 << ',' << 0.0 << ',' << p0 << ',' << 1.0 << ',' << hRem0 << ',' << mT0 << ',' << xT0 << ',' << baseSinkCoeff << ',' << 0 << '\n';
 
+    FlowPhysics flowPhysics(flow);
+    NeutronPhysics neutronPhysics(neutron);
+    MsrTransientScheme msrScheme(neutron, flow, flowPhysics, neutronPhysics, updateNeutronFromFlow, mapPowerToFlow,
+                                 flowSubIters, transTol);
+    CouplingKernel kernel({&flowPhysics, &neutronPhysics}, {}, {maxSubIters, 1.0, 1.0, 1.0, false});
+
     const double pi = std::acos(-1.0);
     for (int step = 1; step <= nSteps; ++step) {
         const double t = step * stepDt;
@@ -1259,35 +911,7 @@ void CoupledSolver::runNeutronFlowHeatMsr() {
             gammaT = baseSinkCoeff * (1.0 + pertAmp * std::sin(2.0 * pi * pertFreq * t));
         }
         flow.setVolumetricHeatSink(gammaT, baseSinkTemp);
-        flow.saveState();
-        neutron.saveCoupledState();
-
-        std::vector<double> prevIterQ = neutron.powerDensity();
-        int usedSub = 0;
-        for (int sub = 1; sub <= maxSubIters; ++sub) {
-            usedSub = sub;
-            // Capture predicted (U^{n+1,(sub-1)}, T^{n+1,(sub-1)}) BEFORE restoring flow to t^n!
-            updateNeutronFromFlow();
-            if (sub > 1) {
-                flow.restoreState();
-                neutron.restoreCoupledState();
-            }
-            neutron.advanceCoupledTransientStep(stepDt);
-            const std::vector<double> qNow = neutron.powerDensity();
-            flow.setCellHeatSource(mapPowerToFlow(qNow));
-            flow.advanceCoupledStep(stepDt, flowSubIters);
-
-            double diff2 = 0.0, norm2 = 0.0;
-            for (std::size_t c = 0; c < qNow.size(); ++c) {
-                diff2 += (qNow[c] - prevIterQ[c]) * (qNow[c] - prevIterQ[c]);
-                norm2 += qNow[c] * qNow[c];
-            }
-            const double qRes = std::sqrt(diff2) / std::max(std::sqrt(norm2), 1.0e-30);
-            prevIterQ = qNow;
-            if (sub >= 2 && qRes < transTol) break;
-        }
-        flow.commitTimeStep(stepDt);
-        neutron.commitCoupledTransientStep(stepDt);
+        const int usedSub = kernel.runStep(msrScheme, {step, t, stepDt, true});
 
         const double pNow = neutron.totalPower();
         double hRem = 0.0, mT = 0.0, xT = 0.0;
@@ -1375,9 +999,9 @@ void CoupledSolver::runNeutronFlowHeatPwr() {
             "power_fission,power_solid,q_cht_solid,q_cht_fluid,q_coolant_enthalpy,"
             "mean_fuel_temp,max_fuel_temp,mean_mod_temp,outlet_mod_temp,axial_offset\n";
 
-    std::vector<double> tFlowFace(flowMesh.patches[flowPatch].faces.size(), refModTemp);
-    std::vector<double> tSolidFace(solidMesh.patches[solidPatch].faces.size(), refModTemp);
-    std::vector<double> tChtCombined(tFlowFace.size() + tSolidFace.size(), refModTemp);
+    ChtInterface cht(flow, solidHeat, flowMesh, flowPatch, solidMesh, solidPatch, chtMapper, contactResistance,
+                     refModTemp);
+    std::vector<double> tChtCombined(cht.stateSize(), refModTemp);
     std::vector<double> qRelaxed(neutMesh.cells.size(), 0.0);
     AitkenRelaxation powerAitken(outerRelax, 0.15, 1.2);
     double prevK = 1.0;
@@ -1473,44 +1097,16 @@ void CoupledSolver::runNeutronFlowHeatPwr() {
         double qChtFluid = 0.0;
         for (int cIter = 1; cIter <= maxChtIters; ++cIter) {
             chtUsed = cIter;
-            const std::vector<double> tFluidCell = flow.boundaryCellTemperatures(flowPatch);
-            const std::vector<double> hFluid = flow.boundaryConductances(flowPatch);
-            const std::vector<double> tSolidCell = solidHeat.boundaryCellTemperatures(solidPatch);
-            const std::vector<double> hSolid = solidHeat.boundaryConductances(solidPatch);
-
-            std::vector<double> tPredF;
-            std::vector<double> tPredS;
-            chtMapper.computeConservativeChtTemperatures(
-                flowMesh, flowPatch, tFluidCell, hFluid,
-                solidMesh, solidPatch, tSolidCell, hSolid,
-                contactResistance, tPredF, tPredS);
-
-            std::vector<double> tPred(tChtCombined.size(), 0.0);
-            for (std::size_t i = 0; i < tFlowFace.size(); ++i) tPred[i] = tPredF[i];
-            for (std::size_t i = 0; i < tSolidFace.size(); ++i) tPred[tFlowFace.size() + i] = tPredS[i];
-
-            double maxChange = 0.0;
-            if (outer == 1 && cIter == 1) {
-                tChtCombined = tPred;
-                maxChange = 1.0;
-            } else {
-                const std::vector<double> oldCombined = tChtCombined;
-                chtAitken.update(tChtCombined, tPred);
-                for (std::size_t k = 0; k < tChtCombined.size(); ++k) {
-                    maxChange = std::max(maxChange, std::abs(tPred[k] - oldCombined[k]));
-                }
-            }
-            for (std::size_t i = 0; i < tFlowFace.size(); ++i) tFlowFace[i] = tChtCombined[i];
-            for (std::size_t i = 0; i < tSolidFace.size(); ++i) tSolidFace[i] = tChtCombined[tFlowFace.size() + i];
-
-            flow.setInterfaceTemperature(flowPatch, tFlowFace);
-            solidHeat.setInterfaceTemperature(solidPatch, tSolidFace);
+            const std::vector<double> tPred = cht.predict();
+            const double maxChange = cht.relaxAndApply(tChtCombined, tPred, chtAitken,
+                                                       ChtInterface::FirstPassChange::Unity);
             flow.solveSteadyStep(flowSubIters);
             solidHeat.solveSteadyStep(solidSubIters);
 
-            qChtFluid = patchIntegral(flowMesh, flowPatch, flow.boundaryHeatFluxes(flowPatch));
-            qChtSolid = patchIntegral(solidMesh, solidPatch, solidHeat.boundaryHeatFluxes(solidPatch));
-            fluxImbal = std::abs(qChtFluid + qChtSolid) / std::max({std::abs(qChtFluid), std::abs(qChtSolid), 1.0e-12});
+            const ChtInterface::Measurement measured = cht.measure();
+            qChtFluid = measured.qFluid;
+            qChtSolid = measured.qSolid;
+            fluxImbal = measured.relImbalance;
             if (cIter >= 3 && maxChange < chtTol && fluxImbal < 1.0e-4) break;
         }
 
@@ -1591,7 +1187,7 @@ void CoupledSolver::runNeutronFlowHeatPwr() {
         const auto qS = chtMapper.mapFaceToFaceReverse(solidHeat.boundaryHeatFluxes(solidPatch));
         for (std::size_t i = 0; i < fFaces.size(); ++i) {
             const Vector2& c = flowMesh.faces[fFaces[i]].centre;
-            prof << c.x << ',' << c.y << ',' << tFlowFace[i] << ',' << qF[i] << ',' << tS[i] << ',' << qS[i] << '\n';
+            prof << c.x << ',' << c.y << ',' << cht.flowFaceTemperatures()[i] << ',' << qF[i] << ',' << tS[i] << ',' << qS[i] << '\n';
         }
     }
 
