@@ -325,6 +325,9 @@ void MultiSpeciesModel::solve(double dt, bool hasOldOld, const std::vector<doubl
             config_.get("species_pc", "ilu")};
         equation.gradientLimiter = readGradientLimiter(config_);
         equation.secondOrderConvection = secondOrder;
+        // The Hessian skewness correction is not part of the face fluxes used for the sum-of-fluxes (Sum J_k = 0)
+        // correction below, so it is disabled here to keep the composition closure exact.
+        equation.skewCorrection = false;
         equation.additionalFaceFlux = &correctionFluxes_[k];
         equation.densityField = &density;
         equation.oldDensityField = &oldDensity;

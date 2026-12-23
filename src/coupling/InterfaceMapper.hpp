@@ -53,6 +53,11 @@ public:
     std::vector<std::pair<int, Vector2>> mapNodesToTargetPatchNodes(
         const std::vector<Vector2>& sourceNodalField) const;
 
+    // Transpose of mapNodesToTargetPatchNodes: distributes a sensitivity given per target patch node
+    // (same order) onto the source nodes, so that dot(result, u_source) == dot(values, H u_source).
+    std::vector<Vector2> mapNodalSensitivityToSource(const std::vector<Vector2>& targetNodeValues,
+                                                     std::size_t sourceNodeCount) const;
+
     // Linear interpolation from source patch nodal field to target patch face centres
     std::vector<Vector2> mapNodesToTargetPatchFaces(
         const std::vector<Vector2>& sourceNodalField) const;

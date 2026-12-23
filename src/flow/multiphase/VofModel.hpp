@@ -48,6 +48,9 @@ private:
     ScalarField oldAlpha_;
     ScalarField curvature_;
     VectorField surfaceTension_;
+    // Face-normal surface-tension force sigma*kappa_f*(alpha_N-alpha_O)/delta_f. The same face value feeds both the
+    // cell-centred force reconstruction and the Rhie-Chow face jump, which is what makes the force balanced.
+    std::vector<double> faceSurfaceTension_;
     ScalarField densityField_;
     ScalarField viscosityField_;
 

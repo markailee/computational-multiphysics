@@ -139,6 +139,9 @@ void Mesh::buildGeometry(const BoundaryFaceMap& boundaryFacePatches) {
             const double ownerDistance = norm(face.centre - owner.centre);
             const double neighbourDistance = norm(face.centre - neighbour.centre);
             face.ownerWeight = neighbourDistance / (ownerDistance + neighbourDistance);
+            const double ownerNormal = dot(face.normal, face.centre - owner.centre);
+            face.lineWeight = face.delta > 0.0 ? 1.0 - ownerNormal / face.delta : 0.5;
+            face.skew = face.centre - (owner.centre + centreDistance * (1.0 - face.lineWeight));
         }
         if (face.delta <= 1.0e-12 * std::sqrt(owner.volume)) {
             throw std::runtime_error("Mesh contains a strongly non-convex or inverted cell");
@@ -204,6 +207,9 @@ void Mesh::recomputeGeometry() {
             const double ownerDistance = norm(face.centre - owner.centre);
             const double neighbourDistance = norm(face.centre - neighbour.centre);
             face.ownerWeight = neighbourDistance / (ownerDistance + neighbourDistance);
+            const double ownerNormal = dot(face.normal, face.centre - owner.centre);
+            face.lineWeight = face.delta > 0.0 ? 1.0 - ownerNormal / face.delta : 0.5;
+            face.skew = face.centre - (owner.centre + centreDistance * (1.0 - face.lineWeight));
         }
         if (face.delta <= 1.0e-12 * std::sqrt(owner.volume)) {
             throw std::runtime_error("Mesh became strongly non-convex or inverted during ALE motion");

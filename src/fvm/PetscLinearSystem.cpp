@@ -88,12 +88,26 @@ LinearSolveInfo PetscLinearSystem::solve(const std::vector<double>& rightHandSid
     PC preconditionerObject = nullptr;
     check(KSPGetPC(ksp_, &preconditionerObject));
     check(PCSetType(preconditionerObject, preconditioner.c_str()));
-    check(KSPSetTolerances(ksp_, relativeTolerance, absoluteTolerance, PETSC_DEFAULT, maximumIterations));
+    check(KSPSetTolerances(ksp_, relativeTolerance, absoluteTolerance, 1.0e12, maximumIterations));
     check(KSPSetFromOptions(ksp_));
     check(KSPSetUp(ksp_));
     check(KSPSolve(ksp_, rhs_, solution_));
     KSPConvergedReason reason;
     check(KSPGetConvergedReason(ksp_, &reason));
+    if (reason == KSP_DIVERGED_BREAKDOWN || reason == KSP_DIVERGED_BREAKDOWN_BICG || reason == KSP_DIVERGED_DTOL ||
+        reason == KSP_DIVERGED_NANORINF) {
+        // BiCGStab/BiCG can break down on nearly decoupled or exactly-zero right-hand sides (e.g. a species that
+        // has not been produced yet). Restart from the original guess with restarted GMRES, which cannot break down.
+        for (int i = 0; i < size_; ++i) check(VecSetValue(solution_, i, solution[i], INSERT_VALUES));
+        check(VecAssemblyBegin(solution_));
+        check(VecAssemblyEnd(solution_));
+        check(KSPSetType(ksp_, KSPGMRES));
+        check(KSPGMRESSetRestart(ksp_, 100));
+        check(KSPSetUp(ksp_));
+        check(KSPSolve(ksp_, rhs_, solution_));
+        check(KSPGetConvergedReason(ksp_, &reason));
+        check(KSPSetType(ksp_, solver.c_str()));
+    }
     if (reason < 0) {
         throw std::runtime_error("PETSc " + solver + " solve failed with convergence reason " + std::to_string(reason));
     }

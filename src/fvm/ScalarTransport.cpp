@@ -3,6 +3,9 @@
 #include "fvm/Operators.hpp"
 
 #include <cmath>
+#include <cstdlib>
+#include <cstdio>
+#include <algorithm>
 #include <stdexcept>
 
 namespace mp {
@@ -36,6 +39,8 @@ LinearSolveInfo solveScalarTransport(const Mesh& mesh, const GradientScheme& gra
         limitedGradient = applyGradientLimiter(equation.field, gradient, activeLimiter);
         convectionGradient = &limitedGradient;
     }
+    std::vector<Hessian2> hessian;
+    if (equation.skewCorrection) hessian = estimateHessian(equation.field);
     SparseMatrix matrix(cellCount);
     std::vector<double> rhs(cellCount);
     for (int cell = 0; cell < cellCount; ++cell) {
@@ -76,7 +81,15 @@ LinearSolveInfo solveScalarTransport(const Mesh& mesh, const GradientScheme& gra
         const Vector2 correctionVector = nonOrthogonalVector(mesh, faceIndex);
         const Vector2 faceGradient = face.ownerWeight * gradient[owner] +
             (1.0 - face.ownerWeight) * gradient[neighbour];
-        const double correction = faceDiffusivity * dot(correctionVector, faceGradient);
+        double skewTerm = hessian.empty() ? 0.0 : skewDiffusionCorrection(mesh, faceIndex, hessian);
+        {
+            // The Hessian term is explicit and has no sign guarantee: bound it by the two-point diffusive
+            // flux so that under-resolved fronts (flames, shocks) fall back to the plain TPFA stencil.
+            const double bound = std::abs(equation.field[neighbour] - equation.field[owner]) * diffusion /
+                std::max(faceDiffusivity, 1.0e-300);
+            skewTerm = saturateCorrection(skewTerm, bound);
+        }
+        const double correction = faceDiffusivity * (dot(correctionVector, faceGradient) + skewTerm);
         rhs[owner] += correction;
         rhs[neighbour] -= correction;
 
@@ -88,7 +101,7 @@ LinearSolveInfo solveScalarTransport(const Mesh& mesh, const GradientScheme& gra
         matrix.add(neighbour, owner, convection.neighbourToOwner);
         const double upwind = flux >= 0.0 ? equation.field[owner] : equation.field[neighbour];
         const double reconstructed = equation.secondOrderConvection
-            ? secondOrderUpwindFaceValue(mesh, equation.field, *convectionGradient, faceIndex, flux) : upwind;
+            ? secondOrderUpwindFaceValue(mesh, equation.field, *convectionGradient, faceIndex, flux, equation.gradientLimiter) : upwind;
         const double deferred = flux * (reconstructed - upwind);
         rhs[owner] -= deferred;
         rhs[neighbour] += deferred;
@@ -123,7 +136,7 @@ LinearSolveInfo solveScalarTransport(const Mesh& mesh, const GradientScheme& gra
         const double flux = equation.massFlux[faceIndex];
         const double upwind = flux >= 0.0 ? equation.field[owner] : equation.field.boundary(faceIndex);
         const double reconstructed = equation.secondOrderConvection
-            ? secondOrderUpwindFaceValue(mesh, equation.field, *convectionGradient, faceIndex, flux) : upwind;
+            ? secondOrderUpwindFaceValue(mesh, equation.field, *convectionGradient, faceIndex, flux, equation.gradientLimiter) : upwind;
         if (flux >= 0.0) matrix.add(owner, owner, flux);
         else rhs[owner] -= flux * upwind;
         rhs[owner] -= flux * (reconstructed - upwind);

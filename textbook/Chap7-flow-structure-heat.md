@@ -86,8 +86,8 @@ $$
 | 类别 | 验证算例 | 关键结果 | 详细位置 |
 |---|---|---|---|
 | 流—声与非均匀介质声学（4） | `uniform_convected_wave`、`poiseuille_shear_refraction`、`complex_aeroacoustic_thermal_refraction`、`complex_acoustic_oblique_absorbing` | 对流行波 $L_2=1.044\%$；剪切聚焦 $1.874\times$；热声聚焦 $2.48\times$；斜流多普勒比差 $1.10\%$ | [第8章](Chap8-acoustic-flow-structure.md)，§8.7.2，图8.8—8.10 |
-| ALE 与流固耦合（4） | `complex_ale_gcl_freestream`、`ale_channel_fsi`、`complex_fsi_cavity_transient_ale`、`complex_fsi_baffle_bending` | GCL 误差约 $10^{-14}$；通道最大位移 $11.06$ mm；弹性底腔 $0.7032$ mm；折板端部 $75.87$ mm | [第8章](Chap8-acoustic-flow-structure.md)，§8.7.4，图8.15—8.19 |
-| 共轭传热与 FTSI（5） | `cht_matching_exact`、`cht_nonmatching_convection`、`complex_cht_heated_cylinder`、`heated_channel_thermoelastic_ftsi`、`complex_ftsi_heated_fin` | 非匹配 CHT 不平衡 $4.48\times10^{-15}$；热弹性出口抬升 $29.62$ mm；双域几何缝隙 $4.9\times10^{-13}$ m | [第7章](Chap7-flow-structure-heat.md)，§7.9.4，图6.9—6.14 |
+| ALE 与流固耦合（4） | `complex_ale_gcl_freestream`、`ale_channel_fsi`、`complex_fsi_cavity_transient_ale`、`complex_fsi_baffle_bending` | GCL 误差约 $10^{-14}$；通道最大位移 $11.06$ mm；弹性底腔面积守恒、峰值 $0.415$ mm；折板端部 $76.41$ mm | [第8章](Chap8-acoustic-flow-structure.md)，§8.7.4，图8.15—8.19 |
+| 共轭传热与 FTSI（5） | `cht_matching_exact`、`cht_nonmatching_convection`、`complex_cht_heated_cylinder`、`heated_channel_thermoelastic_ftsi`、`complex_ftsi_heated_fin` | 非匹配 CHT 不平衡 $2.24\times10^{-15}$；热弹性出口抬升 $29.62$ mm；双域几何缝隙 $5.0\times10^{-13}$ m | [第7章](Chap7-flow-structure-heat.md)，§7.9.4，图6.9—6.14 |
 | 固—声双向耦合（2） | `coupled_bar_cavity_vibroacoustics`、`complex_vibro_2d_plate_cavity` | 耦合基频差 $0.606\%$；板—腔 $89.2\%$ 能量交换下总漂移 $0.007\%$ | [第8章](Chap8-acoustic-flow-structure.md)，§8.7.3，图8.11—8.14 |
 | 核—热—流（12） | CNRS 2D MSFR Steps 0.2—2.1（9 项）；2D PWR 通道（3 项） | 先驱核漂移 $-48.09$ pcm；PWR 额定工况 $AO=-5.51\%$；CHT 不平衡 $2.07\times10^{-15}$ | [第9章](Chap9-neutron-heat-flow.md)，§9.5，图9.7—9.15 |
 | 固体导热基础算子（3） | `solid_heat_composite_jump`、`solid_heat_transient_bdf2`、`solid_heat_robin_source` | 10:1 导热跃变、BDF2 时间精度和隐式 Robin + 体热源验证 | [第2章](Chap2-finite-volume-method.md)，§2.5.2、2.7.2、2.9.3 与 2.12.5 |
@@ -116,6 +116,7 @@ make validate-coupling-complex
 make validate-nth
 ```
 
+- [结构力学与流—固—热耦合：直观解释、完整推导与算例（第4、7章讲义）](ppt/structure-elasticity-coupling.md)
 - [声学输运与全部声学/耦合声学算例（简明讲义）](ppt/acoustic-transport-coupling.md)
 - [中子输运与全部中子/耦合中子算例（简明讲义）](ppt/neutron-transport-coupling.md)
 - [标准耦合验证报告](../validation/coupling_validation.md)
@@ -287,6 +288,41 @@ $$
 
 结构载荷由流体总 Cauchy 应力积分得到，不能只保留压力而遗漏重要黏性面力。若流声分解同时存在，则总法向压力应由 $P+p'$ 组成，但平均预载和声学扰动载荷不能重复计算。
 
+**封闭流体域的不可压缩约束与压力水平。** 若不可压流体域的所有边界都给定速度（顶盖方腔、充液容器等，没有任何固定压力边界），对 $\nabla\cdot\mathbf U=0$ 在整个域上积分可得流体面积不能改变：
+
+$$
+\oint_{\partial\Omega_f}\mathbf U\cdot\mathbf n_f\,\mathrm dS=0
+\quad\Longrightarrow\quad
+|\Omega_f(\mathbf d)|=|\Omega_f(\mathbf 0)|.
+\tag{6.34a}
+$$
+
+同时，流场方程只能把压力确定到一个任意常数。SIMPLE 通常固定某个参考单元的压力修正值，得到相对压力 $\hat P$；真实压力是 $P=\hat P+p_0$，其中**压力水平 $p_0$ 由结构决定**：它是使式（6.34a）成立的拉格朗日乘子。记当前流体网格对应的界面位移为 $\mathbf d^{(k)}$，结构每次求解变为
+
+$$
+\mathbf K_{\mathrm{eff}}\mathbf d
+=\mathbf F_{\mathrm{eff}}(\hat P,\boldsymbol\tau)+p_0\,\mathbf g_0,
+\qquad
+\mathbf g^{\mathrm T}\bigl(\mathbf d-\mathbf d^{(k)}\bigr)
+=|\Omega_f(\mathbf 0)|-|\Omega_f(\mathbf d^{(k)})|.
+\tag{6.34b}
+$$
+
+其中 $\mathbf K_{\mathrm{eff}}$ 是静力刚度或 Newmark 有效矩阵；$\mathbf g_0$ 是单位压力按界面载荷映射（第7.8.4节）得到的结构节点力；$\mathbf g=\mathbf H_{f\leftarrow s}^{\mathrm T}\mathbf g_f$ 是流体面积对结构节点位移的导数，$\mathbf g_{f,a}=\sum_{f\ni a}\tfrac12A_f\mathbf n_f$。约束只有一个标量，用两次线性求解即可消去：
+
+$$
+\mathbf K_{\mathrm{eff}}\hat{\mathbf d}=\mathbf F_{\mathrm{eff}},
+\quad
+\mathbf K_{\mathrm{eff}}\mathbf z=\mathbf g_0,
+\quad
+p_0=\frac{\mathbf g^{\mathrm T}(\mathbf d^{(k)}-\hat{\mathbf d})+|\Omega_f(\mathbf 0)|-|\Omega_f(\mathbf d^{(k)})|}{\mathbf g^{\mathrm T}\mathbf z},
+\quad
+\mathbf d=\hat{\mathbf d}+p_0\mathbf z.
+\tag{6.34c}
+$$
+
+动力计算中速度和加速度必须由约束后的 $\mathbf d$ 按 Newmark 公式更新。耦合收敛时 $\mathbf d=\mathbf d^{(k)}$，约束的右端归零，多边形面积精确守恒。如果忽略这一约束，参考单元的连续性方程不被满足，它就成为一个隐性质量源：结构整体鼓出或凹陷，而各项耦合残差依然收敛，仅看残差无法发现。这是分区算法处理纯 Dirichlet 流体域时的“不可压缩困境”（Küttler、Förster 和 Wall，2006）。有固定压力出口的开放域不需要该约束。实现见 `ClosedVolumeConstraint`（`CouplingSchemes.hpp`）与 `ElasticSolver::setVolumeConstraint()`，稳态、瞬态 FSI 和 FTSI 共用。
+
 ### 7.8.4 非匹配网格与异构离散上的守恒数据传递
 
 非匹配流固网格以及**单元中心流场—节点中心对偶结构场**之间需要严格守恒的空间映射。设流体侧界面由边界边集合 $\{f_j\}$ 组成（中心 $\mathbf x_{f,j}$、长度 $A_{f,j}$、流体外法向 $\mathbf n_{f,j}$），结构侧界面由边界边集合 $\{e_i\}$ 组成（两端点 $a_{i,0},a_{i,1}$、长度 $A_{s,i}$、结构外法向 $\mathbf n_{s,i}=-\mathbf n_{f}$）。
@@ -384,14 +420,14 @@ $$
 
 | 算例名称 | 关键定量数值结果 | 解析解或对照 | 守恒性与收敛性能 |
 |---|---|---|---|
-| `complex_ale_gcl_freestream` | BE 速度误差 `2.29e-14`，BDF2 速度误差 `3.61e-14`，$\max|\Delta p|=1.13\times10^{-13}$ | 精确自由来流 `0.0` | 全局质量不平衡 `5.55e-17` |
+| `complex_ale_gcl_freestream` | BE 速度误差 `2.26e-14`，BDF2 速度误差 `3.62e-14`，$\max|\Delta p|=1.13\times10^{-13}$ | 精确自由来流 `0.0` | 全局质量不平衡 `5.55e-17` |
 | `ale_channel_fsi` | 最大位移 $|\mathbf u|_{\max}=11.06\ \mathrm{mm}$，ALE 压降由 `3.593` 柔化至 `3.587 Pa` | 刚性壁 `3.593 Pa`，1D 压缩参考曲线 | 总力守恒误差 `0.00`，`7` 步 Aitken 收敛 |
-| `complex_fsi_cavity_transient_ale` | 底板最大位移：30步中峰值 `0.7032 mm`（末步 `0.7016 mm`） | 无参考解 | 总力误差 `0.00`，步均 Aitken `7.8` 步 |
-| `complex_fsi_baffle_bending` | 气动阻力 $F_x=0.951\ \mathrm{N}$，板端挠度 $u_x=75.87\ \mathrm{mm}$，背风回流 $U_{x,\min}=-0.170\ \mathrm{m/s}$ | Timoshenko 悬臂梁估算 `84.86 mm`（差 `10.59%`） | 总力误差 `0.00`，变形网格零反转 |
+| `complex_fsi_cavity_transient_ale` | 底板最大位移：30步中峰值 `0.415 mm`（末步 `0.210 mm`）；末时刻压力水平 $p_0=-0.0199\ \mathrm{Pa}$ | 无参考解；流体面积应恒为 $1\ \mathrm{m^2}$ | 面积误差 $<10^{-14}$，总力误差 `8.5e-15`，步均 Aitken `5.8` 步 |
+| `complex_fsi_baffle_bending` | 气动阻力 $F_x=0.964\ \mathrm{N}$，板端挠度 $u_x=76.41\ \mathrm{mm}$，背风回流 $U_{x,\min}=-0.181\ \mathrm{m/s}$ | Timoshenko 悬臂梁估算 `85.99 mm`（差 `11.13%`） | 总力误差 `0.00`，变形网格零反转 |
 
 - **离散 GCL 精度检验（图6.4）**：在内部单元体积波动超过 $30\%$ 的极端变形下，基于精确面扫过体积的 BE 与 BDF2 离散格式均将自由来流速度与压力误差控制在 $10^{-14}$—$10^{-13}$ 机器精度量级，全局质量守恒达 `5.55e-17`；这从根源上消除了动网格虚假质量源对后续瞬态 FSI 压力场的污染。
 - **弹性通道双向压降柔化与非匹配总力守恒（图6.5、图6.6）**：流体入口高压将弹性底壁向下压陷（最大位移 $11.06\ \mathrm{mm}$），拉普拉斯光顺将界面变形光滑衰减至静止顶壁，全部流体单元保持正体积和良好正交性；通道有效过流面积的增大反过来使驱动压降由刚性通道的 `3.593 Pa` 柔化至 `3.587 Pa`。图6.6 表明二维中位对偶结构挠度沿程紧贴一维受限压缩解析线，同时界面法向与切向载荷共同引发的微小下游剪切拉伸位移在二维模型中被自然捕捉。
-- **瞬态弹性底腔与三面悬臂折板大弯曲（图6.7、图6.8）**：在 `complex_fsi_cavity_transient_ale`（图6.7）中，顶盖带动方腔内形成旋转主涡，压力最高点位于右上角（顶盖推向右壁处）；弹性底板整体下凹，最大下沉点偏向右侧（$x\approx0.62\ \mathrm m$），30 个瞬态 ALE+GCL 时间步均稳定收敛（最大位移峰值 `0.7032 mm`，总力误差 `0.00`）。该算例没有参考解，精度仍需用时间步与网格收敛确认。在 `complex_fsi_baffle_bending`（图6.8）中，流体在折板迎风面形成高压滞止区、绕过顶端加速并在背风侧分离形成清晰的回流涡（$U_{x,\min}=-0.170\ \mathrm{m/s}$），流体阻力 $F_x=0.951\ \mathrm{N}$ 使折板顶端顺流弯曲达 $75.87\ \mathrm{mm}$（与 Timoshenko 梁估算 `84.86 mm` 量级一致；该估算假设合力沿高度均匀分布，只作量级对照），且切向滑移 ALE 网格在大挠度弯曲下无一单元畸变反转。
+- **瞬态弹性底腔与三面悬臂折板大弯曲（图6.7、图6.8）**：在 `complex_fsi_cavity_transient_ale`（图6.7）中，顶盖带动方腔内形成旋转主涡，压力最高点位于右上角（顶盖推向右壁处），底部压力左低右高。方腔四壁都是给定速度边界，流体面积必须保持不变（式6.34a），因此底板呈 **S 形**：左半上凸、右半下凹（$t=1.5$ s 时约 $\pm0.20\ \mathrm{mm}$，极值位于 $x=0.25$ 与 $0.75\ \mathrm m$），净面积为零。压力水平 $p_0$ 随时间在 $-0.096$ 到 $-0.016\ \mathrm{Pa}$ 之间变化，与相对压力叠加后底部总压力左负右正，近似反对称。30 个瞬态 ALE+GCL 时间步均稳定收敛。该算例没有参考解，精度仍需用时间步与网格收敛确认。在 `complex_fsi_baffle_bending`（图6.8）中，流体在折板迎风面形成高压滞止区、绕过顶端加速并在背风侧分离形成清晰的回流涡（$U_{x,\min}=-0.181\ \mathrm{m/s}$），流体阻力 $F_x=0.964\ \mathrm{N}$ 使折板顶端顺流弯曲达 $76.41\ \mathrm{mm}$（与 Timoshenko 梁估算 `85.99 mm` 量级一致；该估算假设合力沿高度均匀分布，只作量级对照），且切向滑移 ALE 网格在大挠度弯曲下无一单元畸变反转。需要注意端部挠度已达板高的 $15\%$，超出了小变形线弹性的适用范围，本算例只用于检验界面传递与动网格，定量预测应改用几何非线性结构模型。
 
 ![动网格大变形几何守恒律自由流验证](../validation/figures/coupling_complex_ale_gcl.svg)
 
@@ -407,11 +443,11 @@ $$
 
 ![瞬态双向 ALE-GCL 弹性底腔流固耦合结果](../validation/figures/coupling_complex_fsi_cavity.svg)
 
-**图6.7** `complex_fsi_cavity_transient_ale`：30 步瞬态双向 ALE+GCL 顶盖驱动弹性底腔：$t=1.5$ s 的速度大小与底板变形（放大40倍），以及底板最大位移时程（峰值 `0.7032 mm`，步均 Aitken `7.8` 步）。
+**图6.7** `complex_fsi_cavity_transient_ale`：30 步瞬态双向 ALE+GCL 顶盖驱动弹性底腔：左：$t=1.5$ s 的速度大小与底板变形（放大约96倍）；中：面积守恒约束下的 S 形底板表面位移；右：最大位移与压力水平 $p_0$ 的时程（步均 Aitken `5.8` 步）。
 
 ![流道内三面非匹配悬臂折板双向 FSI 弯曲与尾流结果](figures/chap8/res8-fsi-baffle.svg)
 
-**图6.8** `complex_fsi_baffle_bending`：流道内三面非匹配悬臂折板双向 FSI 大弯曲变形（$u_x=75.87\ \mathrm{mm}$）、背风侧回流区（$U_{x,\min}=-0.170\ \mathrm{m/s}$），右图为挠度沿高度的分布与梁估算。
+**图6.8** `complex_fsi_baffle_bending`：流道内三面非匹配悬臂折板双向 FSI 大弯曲变形（$u_x=76.41\ \mathrm{mm}$）、背风侧回流区（$U_{x,\min}=-0.181\ \mathrm{m/s}$），右图为挠度沿高度的分布与梁估算。
 
 ## 7.9 流固热耦合与结构热应力
 
@@ -568,7 +604,7 @@ $$
 在完整的**流—热—固（FTSI）三场耦合**中，三个求解器在一个稳态外迭代或瞬态时间层内按如下顺序协同工作：
 1. `SimpleSolver` + `EnergyModel` 在流体区域 $\Omega_f$ 求解 $(\mathbf U,P,T_f)$，并计算流体施加于结构的总面力 $\mathbf t_{f\to s}=-\boldsymbol\sigma_f\mathbf n_f=(P\mathbf I-\boldsymbol\tau)\mathbf n_f$、等效单元温度 $\widetilde T_f$ 与界面传热系数 $h_f$；
 2. `SolidHeatSolver` 在固体区域 $\Omega_s$ 通过式（6.38b—c）与流体侧执行重叠段严格守恒共轭传热耦合，求得收敛的固体温度场 $T_s$；
-3. 将单元中心温度 $T_s$ 插值到结构节点（并在全部外边界节点融合边界温度 $T_b$ 消除外推误差），传递给 `ElasticSolver`，同时将流体面力 $\mathbf t_{f\to s}$ 经重叠段守恒映射器式（6.35b）传给结构界面；
+3. 将单元中心温度 $T_s$ 插值到结构节点：固体导热网格与结构网格重合时直接取 `SolidHeatSolver::nodalTemperature()`，它在全部外边界节点融合边界温度 $T_b$ 以消除外推误差；两套网格不同时由单元中心场做面积/距离加权插值（不含边界值融合）。节点温度传递给 `ElasticSolver`，同时将流体面力 $\mathbf t_{f\to s}$ 经重叠段守恒映射器式（6.35b）传给结构界面；
 4. `ElasticSolver` 组装式（6.42）热载荷与流体机械载荷，求解热—机联合位移 $\mathbf d_s$ 与总应力 $\boldsymbol\sigma=\mathbf D\boldsymbol\varepsilon-\boldsymbol\sigma_{\mathrm{th}}$；
 5. 若启用双向几何反馈，将松弛后的结构位移同步传递并**协同变形流体网格 $\Omega_f$ 与固体导热网格 $\Omega_{T,s}$**，同时刷新变形构形上的流体—固热几何映射器 `flowToHeat`（保持界面几何缝隙为零），重复外迭代直至流、热、固界面残差同时满足收敛判据。
 
@@ -596,14 +632,14 @@ $$
 
 | 算例名称 | 核心定量结果 | 解析/理论参考 | 守恒误差与收敛性 |
 |---|---|---|---|
-| `cht_matching_exact` | $T_\Gamma=379.99995\ \mathrm{K}$，$Q_s=640.002\ \mathrm{W}$，最大逐点温差 `5.24e-6 K` | $T_\Gamma=380.000\ \mathrm{K}$，$Q=640.000\ \mathrm{W}$，斜率比 $4:1$ | 热流不平衡 `1.82e-8`（134 步） |
-| `cht_nonmatching_convection` | $T_\Gamma$ 沿程 `359.35 -> 380.00 K`，$Q_s=-Q_f=710.702\ \mathrm{W}$（较 1D 强化 `+11.0%`） | 下游渐近收敛至 1D 精确剖面 | 热流不平衡 `4.48e-15`（131 步） |
-| `complex_cht_heated_cylinder` | $T_{\mathrm{stag}}=386.0\ \mathrm{K}<T_{\mathrm{wake}}=395.7\ \mathrm{K}$，$\overline{Nu}=2.953$，$Nu_{\mathrm{stag}}/Nu_{\mathrm{wake}}=4.32$ | 低 $Re$ 圆柱绕流经验关联 $\overline{Nu}\approx2.55$ | 曲面非正交热流不平衡 `2.47e-6` |
-| `heated_channel_thermoelastic_ftsi` | 热弹性抬升 $u_y: 26.03\to29.62\ \mathrm{mm}$，平均固体温 `375.95 K` | 1D 出口参考 `29.64 mm`（相对差 `0.059%`） | CHT 不平衡 `1.56e-15`，力误差 `0.00`，`5` 步外迭代 |
-| `complex_ftsi_heated_fin` | 翅片端部位移 `(82.26, +13.05) mm`，$T_{\mathrm{wind}}=377.3\ \mathrm{K}<T_{\mathrm{lee}}=377.7\ \mathrm{K}$ | 气动弯曲（相对冷态 `75.87 mm`）叠加轴向热膨胀 | 流—热界面几何缝隙 `4.9e-13 m`，CHT 不平衡 `4.99e-7` |
+| `cht_matching_exact` | $T_\Gamma=379.99995\ \mathrm{K}$，$Q_s=640.002\ \mathrm{W}$，最大逐点温差 `5.24e-6 K` | $T_\Gamma=380.000\ \mathrm{K}$，$Q=640.000\ \mathrm{W}$，斜率比 $4:1$ | 热流不平衡 `1.78e-16`（139 步） |
+| `cht_nonmatching_convection` | $T_\Gamma$ 沿程 `359.35 -> 380.00 K`，$Q_s=-Q_f=710.702\ \mathrm{W}$（较 1D 强化 `+11.0%`） | 下游渐近收敛至 1D 精确剖面 | 热流不平衡 `2.24e-15`（127 步） |
+| `complex_cht_heated_cylinder` | $T_{\mathrm{stag}}=386.0\ \mathrm{K}<T_{\mathrm{wake}}=395.7\ \mathrm{K}$，$\overline{Nu}=2.960$，$Nu_{\mathrm{stag}}/Nu_{\mathrm{wake}}=4.35$ | 低 $Re$ 圆柱绕流经验关联 $\overline{Nu}\approx2.55$ | 曲面非正交热流不平衡 `2.46e-6` |
+| `heated_channel_thermoelastic_ftsi` | 热弹性抬升 $u_y: 26.03\to29.62\ \mathrm{mm}$，平均固体温 `375.95 K` | 1D 出口参考 `29.64 mm`（相对差 `0.059%`） | CHT 不平衡 `7.81e-16`，力误差 `0.00`，`5` 步外迭代 |
+| `complex_ftsi_heated_fin` | 翅片端部位移 `(82.68, +13.02) mm`，$T_{\mathrm{wind}}=377.3\ \mathrm{K}<T_{\mathrm{lee}}=377.7\ \mathrm{K}$ | 气动弯曲（相对冷态 `76.41 mm`）叠加轴向热膨胀 | 流—热界面几何缝隙 `5.0e-13 m`，CHT 不平衡 `4.22e-7` |
 
-- **平直与封闭曲面非匹配 CHT 守恒精度（图6.9—图6.11）**：图6.9 与图6.10 显示，在 `cht_matching_exact` 中温度剖面精确复现 $y=0.5$ 处的 $4:1$ 导热系数斜率突变（最大误差 `5.24e-6 K`）；在 `cht_nonmatching_convection` 中，冷来流入口冲刷使前缘界面温度被拉低至 `359.35 K`，局部热流突破 $400\ \mathrm{W/m}^2$，总换热量增至 `710.702 W`，而非匹配重叠段调和格式仍实现 `4.48e-15` 机器精度级热流守恒。在更具挑战的封闭曲线非匹配网格 `complex_cht_heated_cylinder`（图6.11）中，前驻点薄热边界层带来极强对流冷却，使壁面温度低于尾流回流区近 $10\ \mathrm{K}$（$386.0\ \mathrm{K}$ vs. $395.7\ \mathrm{K}$），局部 Nusselt 数呈现 $Nu_{\mathrm{stag}}/Nu_{\mathrm{wake}}=4.32$ 的显著周向非均匀性，全周非正交热流不平衡仍低至 `2.47e-6`。
-- **热膨胀主导的流道收缩效应与双域协同变形（图6.12—图6.14）**：与纯水力 FSI 中流压下压壁面相反，在 `heated_channel_thermoelastic_ftsi`（图6.12、图6.13）中热膨胀占主导，将整个流固界面向上抬升 `26.03 -> 29.62 mm`（出口与一维受限解析参考 `29.64 mm` 仅差 `0.059%`），迫使流体通道收缩并加快下游流速，5 步三场外迭代即同时实现 CHT 不平衡 `1.56e-15` 与 FSI 力误差 `0.00`（位移残差 `5.47e-8`）。在 `complex_ftsi_heated_fin`（图6.14）中，加热柔性翅片在大挠度弯曲的同时发生显著的轴向热伸长（端部综合位移 `(82.26, +13.05) mm`，热伸长延长了受流力臂从而使水平弯曲略大于冷态折板的 `75.87 mm`）；由于求解器同步协同变形流体网格与固体导热网格并刷新映射，变形后流—热界面几何缝隙保持在 `4.9e-13 m`，准确分辨出迎风面（`377.3 K`）强于背风面（`377.7 K`）的非对称冷却特征。
+- **平直与封闭曲面非匹配 CHT 守恒精度（图6.9—图6.11）**：图6.9 与图6.10 显示，在 `cht_matching_exact` 中温度剖面精确复现 $y=0.5$ 处的 $4:1$ 导热系数斜率突变（最大误差 `5.24e-6 K`）；在 `cht_nonmatching_convection` 中，冷来流入口冲刷使前缘界面温度被拉低至 `359.35 K`，局部热流突破 $400\ \mathrm{W/m}^2$，总换热量增至 `710.702 W`，而非匹配重叠段调和格式仍实现 `2.24e-15` 机器精度级热流守恒。在更具挑战的封闭曲线非匹配网格 `complex_cht_heated_cylinder`（图6.11）中，前驻点薄热边界层带来极强对流冷却，使壁面温度低于尾流回流区近 $10\ \mathrm{K}$（$386.0\ \mathrm{K}$ vs. $395.7\ \mathrm{K}$），局部 Nusselt 数呈现 $Nu_{\mathrm{stag}}/Nu_{\mathrm{wake}}=4.35$ 的显著周向非均匀性，全周非正交热流不平衡仍低至 `2.46e-6`。
+- **热膨胀主导的流道收缩效应与双域协同变形（图6.12—图6.14）**：与纯水力 FSI 中流压下压壁面相反，在 `heated_channel_thermoelastic_ftsi`（图6.12、图6.13）中热膨胀占主导，将整个流固界面向上抬升 `26.03 -> 29.62 mm`（出口与一维受限解析参考 `29.64 mm` 仅差 `0.059%`），迫使流体通道收缩并加快下游流速，5 步三场外迭代即同时实现 CHT 不平衡 `7.81e-16` 与 FSI 力误差 `0.00`（位移残差 `5.41e-8`）。在 `complex_ftsi_heated_fin`（图6.14）中，加热柔性翅片在大挠度弯曲的同时发生显著的轴向热伸长（端部综合位移 `(82.68, +13.02) mm`，热伸长使翅片更高、阻塞比和受流力臂增大，水平弯曲略大于冷态折板的 `76.41 mm`）；由于求解器同步协同变形流体网格与固体导热网格并刷新映射，变形后流—热界面几何缝隙保持在 `5.0e-13 m`，准确分辨出迎风面（`377.3 K`）强于背风面（`377.7 K`）的非对称冷却特征。
 
 ![匹配与非匹配网格通道共轭传热温度场云图](../validation/figures/coupling_cht_contour.svg)
 
@@ -615,7 +651,7 @@ $$
 
 ![横掠加热圆柱封闭曲面非匹配网格共轭传热结果](../validation/figures/coupling_complex_cht_cylinder.svg)
 
-**图6.11** `complex_cht_heated_cylinder`：64 vs. 48 封闭曲线非匹配网格横掠加热圆柱的温度场、流线及圆周局部 Nusselt 数分布（$Re_D=20,\ Pr=1,\ \overline{Nu}=2.953,\ Nu_{\mathrm{stag}}/Nu_{\mathrm{wake}}=4.32$）。
+**图6.11** `complex_cht_heated_cylinder`：64 vs. 48 封闭曲线非匹配网格横掠加热圆柱的温度场、流线及圆周局部 Nusselt 数分布（$Re_D=20,\ Pr=1,\ \overline{Nu}=2.960,\ Nu_{\mathrm{stag}}/Nu_{\mathrm{wake}}=4.35$）。
 
 ![加热弹性通道流-热-固三场协同变形耦合云图](../validation/figures/coupling_ftsi_contour.svg)
 
@@ -627,7 +663,7 @@ $$
 
 ![加热柔性翅片三场协同变形 FTSI 结果](../validation/figures/coupling_complex_ftsi_fin.svg)
 
-**图6.14** `complex_ftsi_heated_fin`：流场与固体导热网格双域协同变形（界面缝隙 `4.9e-13 m`）的三场 FTSI 耦合结果，同时呈现大挠度气动弯曲（`82.26 mm`）、热伸长（`+13.05 mm`）与迎风/背风非对称传热。
+**图6.14** `complex_ftsi_heated_fin`：流场与固体导热网格双域协同变形（界面缝隙 `5.0e-13 m`）的三场 FTSI 耦合结果，同时呈现大挠度气动弯曲（`82.68 mm`）、热伸长（`+13.02 mm`）与迎风/背风非对称传热。
 
 ## 7.10 统一分区求解与多速率策略
 
@@ -756,7 +792,7 @@ $$
 1. **独立物理求解器封装与耦合接口**：每个物理求解器保持完整独立运行能力，同时暴露标准耦合读写接口：
    - `SimpleSolver`：支持不可压缩/Boussinesq/可压缩流动与被动或变物性传热、多相流、多组分反应和 RANS 湍流，提供含湍流切应力的边界总面力、非正交等效单元温度 $\widetilde T_P$、含湍流热导率的界面热流、单元中心 $(\mathbf U,P,T,\rho,c)$ 读取、在线 Curle 偶极子积分、状态保存/回滚，以及含精确扫过体积离散 GCL 的 ALE 动网格接口；
    - `SolidHeatSolver`：面向固体区域的单元中心 FVM 稳态/瞬态热传导求解器，默认启用距离加权调和导热系数插值，支持固定温度、绝热、固定热流、隐式 Robin 及非正交守恒共轭传热界面条件、协同几何变形、全边界一致节点温度插值与边界热流输出；
-   - `ElasticSolver`（节点中心中位对偶 FVM，支持 `finite_element` 对照）：提供外部节点力注入、节点温度场注入（自动重装对偶面热应力载荷与热弹性应变能）、厚度 $h$ 支持、定步长 Newmark 有效矩阵缓存分解、稳态/瞬态状态保存回滚与界面运动学读取；
+   - `ElasticSolver`（节点中心中位对偶 FVM，支持 `finite_element` 对照）：提供外部节点力注入、节点温度场注入（自动重装对偶面热应力载荷与热弹性应变能）、封闭流体域的体积约束与压力水平求解、厚度 $h$ 支持、定步长 Newmark 有效矩阵缓存分解、稳态/瞬态状态保存回滚与界面运动学读取；
    - `AcousticSolver`（节点中心中位对偶 FVM，支持 `finite_element` 对照）：提供空间非均匀单元背景 $(\rho_0,c_0,\mathbf M)$ 实时更新与算子重装、逐面振动壁法向加速度注入、在线内存 Curle 偶极子与压力时间导数体声源注入、Gauss 点质点振速真实物理声能计算以及状态保存回滚；
    - `NeutronSolver`：提供多群扩散/$S_N$ 本征值、固定源、瞬态动力学与 8 组对流缓发先驱核求解，暴露逐单元温度/密度反馈截面更新、流场速度导入、裂变热源密度导出及瞬态状态保存/回滚接口。
 2. **几何映射器 `InterfaceMapper`**：基于局部切向投影与法向对置筛查，统一支持直线、封闭曲线（如加热圆柱）与双面折板（如悬臂薄板/翅片）的非匹配界面映射，提供四类算子：重叠段守恒 CHT 温度消元、形函数加权面力投影（总力守恒）、节点到面心/节点的运动学线性插值，以及体积映射（Sutherland–Hodgman 二维凸多边形裁剪的守恒映射，和点在单元内的反距离加权插值）。
@@ -819,6 +855,7 @@ $$
 13. 强流固耦合出现发散时只盲目减小结构时间步，不分析附加质量和分区稳定性；
 14. 多速率插值使用未来值或不一致外推，造成非因果更新和能量漂移；
 15. 只展示收敛后的位移或声压云图，没有网格、时间步和守恒验证。
+16. 封闭不可压流体域中沿用固定参考单元压力的分区迭代而不约束流体面积：参考单元成为隐性质量源，结构整体鼓出或凹陷，而耦合残差和力守恒检查仍然全部通过。应检查流体面积（体积）是否守恒，并按式（6.34a—c）确定压力水平。
 
 ## 本章小结
 
@@ -846,3 +883,4 @@ $$
 4. Badia, S., Nobile, F., and Vergara, C. Fluid–structure partitioned procedures based on Robin transmission conditions. *Journal of Computational Physics*, 2008, 227: 7027–7051.
 5. Zienkiewicz, O. C., Taylor, R. L., and Zhu, J. Z. *The Finite Element Method: Its Basis and Fundamentals*. 7th ed., Butterworth-Heinemann, 2013.
 6. Bathe, K. J. *Finite Element Procedures*. Prentice Hall, 1996.
+7. Küttler, U., Förster, C., and Wall, W. A. A solution for the incompressibility dilemma in partitioned fluid–structure interaction with pure Dirichlet fluid domains. *Computational Mechanics*, 2006, 38: 417–429.

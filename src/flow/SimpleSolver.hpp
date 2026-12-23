@@ -107,6 +107,9 @@ public:
     const std::vector<double>& heatCapacityField() const { return heatCapacityField_; }
     const std::vector<double>& gasConstantField() const { return gasConstantField_; }
     bool isCompressible() const { return flowModel_ == FlowModel::Compressible; }
+    // Incompressible flow without any fixed-pressure boundary (a closed domain): the flow equations then
+    // leave the pressure level undetermined, and a moving boundary must preserve the enclosed area.
+    bool hasUndeterminedPressureLevel() const { return !isCompressible() && !boundaryConditions_.hasFixedPressure(); }
     const EnergyModel* energy() const { return energy_.get(); }
     FlowForceDiagnostics patchForce(int patchIndex) const;
 
@@ -126,6 +129,7 @@ private:
     FlowForceDiagnostics forceDiagnostics() const;
     std::filesystem::path forceFile() const;
     void writeForceHistory(const std::filesystem::path& file, double time, bool append) const;
+    void writeWallDistribution(const std::filesystem::path& file) const;
     std::filesystem::path outputFile() const;
     void writeSummary(const std::filesystem::path& file, double time,
                       const FlowDiagnostics& diagnostics, bool append) const;
@@ -157,6 +161,7 @@ private:
     TimeDerivative timeDerivative_;
     FlowBoundaryConditions boundaryConditions_;
     std::unique_ptr<GradientScheme> gradient_;
+    std::unique_ptr<GradientScheme> pressureGradient_;
     VectorField velocity_;
     ScalarField pressure_;
     ScalarField pressureCorrection_;
@@ -176,7 +181,12 @@ private:
     std::vector<double> heatCapacityField_;
     std::vector<double> gasConstantField_;
     std::vector<double> pressureDerivativeField_;
-    std::vector<double> momentumDiagonal_;
+    std::vector<double> momentumDiagonal_;      // relaxed momentum diagonal a_P/alpha_u (used by Rhie-Chow)
+    std::vector<double> correctionDiagonal_;    // diagonal used by the pressure-correction step (SIMPLE or SIMPLEC)
+    bool simplec_ = false;
+    bool wallForceReconstruction_ = false;      // second-order wall pressure / compact wall shear in patchForce
+    bool skewCorrection_ = true;                // Hessian-based skewness correction of diffusive fluxes
+    bool relaxationCorrection_ = false;         // Majumdar relaxation-independent Rhie-Chow interpolation
     std::vector<double> lastImbalance_;
     PetscLinearSystem momentumSystem_;
     PetscLinearSystem pressureSystem_;

@@ -403,6 +403,20 @@ std::vector<std::pair<int, Vector2>> InterfaceMapper::mapNodesToTargetPatchNodes
     return result;
 }
 
+std::vector<Vector2> InterfaceMapper::mapNodalSensitivityToSource(const std::vector<Vector2>& targetNodeValues,
+                                                                  std::size_t sourceNodeCount) const {
+    if (targetNodeValues.size() != nodeInterps_.size()) {
+        throw std::runtime_error("InterfaceMapper::mapNodalSensitivityToSource size mismatch");
+    }
+    std::vector<Vector2> result(sourceNodeCount);
+    for (std::size_t k = 0; k < nodeInterps_.size(); ++k) {
+        const NodeInterp& interp = nodeInterps_[k];
+        result.at(interp.srcNode0) += targetNodeValues[k] * (1.0 - interp.xi);
+        result.at(interp.srcNode1) += targetNodeValues[k] * interp.xi;
+    }
+    return result;
+}
+
 std::vector<Vector2> InterfaceMapper::mapNodesToTargetPatchFaces(
     const std::vector<Vector2>& sourceNodalField) const {
     std::vector<Vector2> result(faceInterps_.size());

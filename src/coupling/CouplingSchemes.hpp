@@ -223,6 +223,77 @@ private:
 // ----------------------------------------------------------------------------
 // 2. FSI: Dirichlet (displacement/velocity) <- Neumann (traction), ALE mesh motion
 // ----------------------------------------------------------------------------
+// A fluid domain without any fixed-pressure boundary is closed: incompressibility requires the interface
+// motion to preserve its area, and the pressure level (which the flow equations cannot determine) is the
+// multiplier enforcing this on the structure (the "incompressibility dilemma" of partitioned FSI,
+// Kuettler, Foerster & Wall 2006). Inactive for open domains.
+class ClosedVolumeConstraint {
+public:
+    ClosedVolumeConstraint(const SimpleSolver& flow, const Mesh& flowMesh, int flowPatch, const Mesh& structMesh,
+                           int structPatch, const InterfaceMapper& flowToStruct, const InterfaceMapper& structToFlow,
+                           bool meshMoves)
+        : flowMesh_(flowMesh), structMesh_(structMesh), flowPatch_(flowPatch), structPatch_(structPatch),
+          flowToStruct_(flowToStruct), structToFlow_(structToFlow), active_(flow.hasUndeterminedPressureLevel()),
+          meshMoves_(meshMoves), referenceArea_(fluidArea()) {}
+
+    bool active() const { return active_; }
+
+    // Call after the coupling loads are set and before the structure solve. `applied` holds the interface
+    // displacements (x, y pairs in the order of structToFlow) carried by the fluid mesh during the flow solve.
+    void constrain(ElasticSolver& structure, const std::vector<double>& applied) {
+        if (!active_) return;
+        std::vector<Vector2> flowGradient(flowMesh_.nodes.size());
+        std::vector<Vector2> unitPressure;
+        for (int f : flowMesh_.patches.at(flowPatch_).faces) {
+            const Face& face = flowMesh_.faces[f];
+            // d(area)/d(node) of the fluid polygon: half of each adjacent outward edge vector
+            flowGradient[face.node0] += face.normal * (0.5 * face.area);
+            flowGradient[face.node1] += face.normal * (0.5 * face.area);
+            unitPressure.push_back(face.normal);
+        }
+        const auto nodes =
+            structToFlow_.mapNodesToTargetPatchNodes(std::vector<Vector2>(structMesh_.nodes.size()));
+        std::vector<Vector2> interfaceGradient(nodes.size());
+        double linearPart = 0.0;
+        for (std::size_t k = 0; k < nodes.size(); ++k) {
+            interfaceGradient[k] = flowGradient[nodes[k].first];
+            linearPart += dot(interfaceGradient[k], Vector2{applied[2 * k], applied[2 * k + 1]});
+        }
+        // Newton step on the exact polygon area about the applied state; without mesh motion the
+        // constraint is its linearisation about the reference shape.
+        const double target = meshMoves_ ? linearPart - (fluidArea() - referenceArea_) : 0.0;
+        const std::vector<Vector2> unitLoad = flowToStruct_.mapTractionToTargetNodes(
+            flowMesh_, flowPatch_, structMesh_, structPatch_, unitPressure);
+        unitForce_ = sumVector(unitLoad) * structure.thickness();
+        structure.setVolumeConstraint(
+            structToFlow_.mapNodalSensitivityToSource(interfaceGradient, structMesh_.nodes.size()), unitLoad,
+            target);
+    }
+
+    // Resultant of the pressure level found by the last structure solve
+    Vector2 levelForce(const ElasticSolver& structure) const {
+        return active_ ? unitForce_ * structure.pressureLevel() : Vector2{};
+    }
+
+private:
+    double fluidArea() const {
+        double area = 0.0;
+        for (const Cell& cell : flowMesh_.cells) area += cell.volume;
+        return area;
+    }
+
+    const Mesh& flowMesh_;
+    const Mesh& structMesh_;
+    int flowPatch_;
+    int structPatch_;
+    const InterfaceMapper& flowToStruct_;
+    const InterfaceMapper& structToFlow_;
+    bool active_;
+    bool meshMoves_;
+    double referenceArea_;
+    Vector2 unitForce_;
+};
+
 class FsiScheme final : public CouplingScheme {
 public:
     struct Settings {
@@ -244,7 +315,9 @@ public:
         : flow_(flow), structure_(structure), flowPhysics_(flowPhysics), structurePhysics_(structurePhysics),
           flowMesh_(flowMesh), flowRefNodes_(flowRefNodes), structMesh_(structMesh), flowPatch_(flowPatch),
           structPatch_(structPatch), flowToStruct_(flowToStruct), structToFlow_(structToFlow),
-          settings_(settings), hist_(history), hThick_(structure.thickness()) {
+          settings_(settings), hist_(history), hThick_(structure.thickness()),
+          volume_(flow, flowMesh, flowPatch, structMesh, structPatch, flowToStruct, structToFlow,
+                  settings.enableALE) {
         const std::vector<Vector2> zeroStructNodes(structMesh.nodes.size());
         initialMap_ = structToFlow_.mapNodesToTargetPatchNodes(zeroStructNodes);
         nIfNodes_ = initialMap_.size();
@@ -291,12 +364,14 @@ public:
             structure_.clearCouplingLoads();
             structure_.setBoundaryTraction(structPatch_, structTractions);
         }
+        volume_.constrain(structure_, relaxedDisp);
 
         if (isTransient) {
             structurePhysics_.trialStep(info.dt, 0);
         } else {
             structurePhysics_.steadyStep(0);
         }
+        const Vector2 levelForce = volume_.levelForce(structure_);
 
         std::vector<Vector2> structDisp(structMesh_.nodes.size());
         std::vector<Vector2> structVel(structMesh_.nodes.size());
@@ -323,15 +398,18 @@ public:
         }
 
         hist_ << info.step << ',' << info.time << ',' << iter << ',' << relRes << ',' << aitken.omega() << ','
-              << totalFluidForce.x << ',' << totalFluidForce.y << ','
-              << totalStructForce.x << ',' << totalStructForce.y << ','
-              << structure_.maxDisplacement() << ',' << structure_.totalEnergy() << '\n';
+              << totalFluidForce.x + levelForce.x << ',' << totalFluidForce.y + levelForce.y << ','
+              << totalStructForce.x + levelForce.x << ',' << totalStructForce.y + levelForce.y << ','
+              << structure_.maxDisplacement() << ',' << structure_.totalEnergy() << ','
+              << structure_.pressureLevel() << '\n';
 
         if (!isTransient || iter == 1 || (iter >= 2 && relRes < settings_.tolerance) ||
             iter == settings_.maxIterations) {
             std::cout << "[FSI step " << info.step << " iter " << iter << "] relDispRes=" << relRes
-                      << " omega=" << aitken.omega() << " Ff=(" << totalFluidForce.x << "," << totalFluidForce.y
-                      << ") max|u|=" << structure_.maxDisplacement() << '\n';
+                      << " omega=" << aitken.omega() << " Ff=(" << totalFluidForce.x + levelForce.x << ","
+                      << totalFluidForce.y + levelForce.y << ") max|u|=" << structure_.maxDisplacement();
+            if (volume_.active()) std::cout << " p0=" << structure_.pressureLevel();
+            std::cout << '\n';
         }
         return iter >= 2 && relRes < settings_.tolerance;
     }
@@ -370,6 +448,7 @@ private:
     Settings settings_;
     std::ostream& hist_;
     double hThick_;
+    ClosedVolumeConstraint volume_;
     std::vector<std::pair<int, Vector2>> initialMap_;
     std::size_t nIfNodes_ = 0;
     std::vector<Vector2> relaxedFaceVel_;

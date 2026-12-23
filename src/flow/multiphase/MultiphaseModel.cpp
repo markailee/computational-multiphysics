@@ -263,6 +263,7 @@ void VofModel::computeSurfaceTension(const GradientScheme& gradient) {
     // Balanced-force CSF (Francois et al. 2006): compute face normal surface-tension force
     // and reconstruct cell-center vector consistently via exact Green identity.
     std::vector<double> faceCurv(mesh_.internalFaceCount(), 0.0);
+    faceSurfaceTension_.assign(mesh_.internalFaceCount(), 0.0);
     for (std::size_t f = 0; f < mesh_.internalFaceCount(); ++f) {
         const Face& face = mesh_.faces[f];
         const int o = face.owner, n = face.neighbour;
@@ -274,6 +275,7 @@ void VofModel::computeSurfaceTension(const GradientScheme& gradient) {
             faceCurv[f] = face.ownerWeight * curvature_[o] + (1.0 - face.ownerWeight) * curvature_[n];
         }
         const double fNorm = surfaceTensionCoeff_ * faceCurv[f] * (alpha_[n] - alpha_[o]) / face.delta;
+        faceSurfaceTension_[f] = fNorm;
         surfaceTension_[o] += (face.centre - mesh_.cells[o].centre) * (fNorm * face.area);
         surfaceTension_[n] -= (face.centre - mesh_.cells[n].centre) * (fNorm * face.area);
     }
@@ -287,15 +289,8 @@ double VofModel::faceBodyForceJump(std::size_t faceIndex) const {
     const Face& face = mesh_.faces[faceIndex];
     const int o = face.owner;
     const int n = face.neighbour;
-    const double dAlpha = alpha_[n] - alpha_[o];
-    const double kO = curvature_[o];
-    const double kN = curvature_[n];
-    const double mO = norm(surfaceTension_[o]);
-    const double mN = norm(surfaceTension_[n]);
-    const double kFace = (mO + mN > 1.0e-15)
-        ? (mO * kO + mN * kN) / (mO + mN)
-        : (face.ownerWeight * kO + (1.0 - face.ownerWeight) * kN);
-    const double faceNormalForce = surfaceTensionCoeff_ * kFace * dAlpha / face.delta;
+    // Use exactly the face force that built the cell-centred force field (balanced-force condition).
+    const double faceNormalForce = faceIndex < faceSurfaceTension_.size() ? faceSurfaceTension_[faceIndex] : 0.0;
     const Vector2 interpForce = face.ownerWeight * surfaceTension_[o] +
         (1.0 - face.ownerWeight) * surfaceTension_[n];
     const Vector2 dVec = mesh_.cells[n].centre - mesh_.cells[o].centre;

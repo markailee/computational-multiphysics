@@ -33,6 +33,13 @@ public:
     void setBoundaryTraction(int patchIndex, const std::vector<Vector2>& faceTractions);
     void setBoundaryPressure(int patchIndex, const std::vector<double>& facePressures);
     void setExternalNodalForces(const std::vector<Vector2>& nodalForces);
+    // Constraint of a structure that bounds a closed incompressible fluid. The next solves satisfy
+    // sum_a gradient[a] . u_a = target, and the multiplier p0 of this constraint (the pressure level,
+    // which the flow equations leave undetermined) acts through the nodal forces p0 * unitLoad, where
+    // unitLoad is the force per unit thickness produced by a unit fluid pressure.
+    void setVolumeConstraint(const std::vector<Vector2>& gradient, const std::vector<Vector2>& unitLoad,
+                             double target);
+    double pressureLevel() const { return pressureLevel_; }
     void clearCouplingLoads();
     double thickness() const { return material_.thickness; }
     Vector2 nodalDisplacement(int node) const { return {displacement_[2 * node], displacement_[2 * node + 1]}; }
@@ -89,6 +96,9 @@ private:
     void applyPrescribed(SparseMatrix& matrix, std::vector<double>& rhs,
                          const std::vector<double>& values) const;
     void solveSteady();
+    // Adds the pressure level to the unconstrained solution `next` of the operator held by system_
+    void enforceVolumeConstraint(std::vector<double>& next);
+    LinearSolveInfo solveSystem(const std::vector<double>& rhs, std::vector<double>& solution);
     void recoverFields();
     double kineticEnergy() const;
     double strainEnergy() const;
@@ -131,6 +141,11 @@ private:
     std::vector<char> hasCouplingPressure_;
     std::vector<Vector2> externalNodalForces_;
     bool hasExternalNodalForces_ = false;
+    std::vector<Vector2> constraintGradient_;
+    std::vector<Vector2> constraintUnitLoad_;
+    double constraintTarget_ = 0.0;
+    double pressureLevel_ = 0.0;
+    bool hasVolumeConstraint_ = false;
     bool hasExternalTemperature_ = false;
     EffectiveMatrixCache newmarkCache_;
     std::vector<char> prescribed_;

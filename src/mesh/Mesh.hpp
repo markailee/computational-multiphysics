@@ -28,6 +28,11 @@ struct Face {
     double area = 0.0;
     double delta = 0.0;
     double ownerWeight = 0.5;
+    // Linear weight of the owner value at the point f' where the segment owner->neighbour crosses the face
+    // plane, and the skewness vector (x_f - x_f') between that point and the face centre. A face value that is
+    // second-order accurate on skewed meshes is  lineWeight*phi_P + (1-lineWeight)*phi_N + grad(phi) . skew.
+    double lineWeight = 0.5;
+    Vector2 skew;
 
     bool isBoundary() const { return neighbour < 0; }
 };

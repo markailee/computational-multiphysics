@@ -217,7 +217,7 @@ void CoupledSolver::runFlowStructure() {
     std::ofstream hist(outDir / "coupling_history.csv");
     hist << std::setprecision(12) << std::scientific
          << "step,time,iteration,disp_residual,aitken_omega,fluid_force_x,fluid_force_y,"
-            "struct_force_x,struct_force_y,max_struct_disp,struct_energy\n";
+            "struct_force_x,struct_force_y,max_struct_disp,struct_energy,pressure_level\n";
 
     FlowPhysics flowPhysics(flow);
     ElasticPhysics structurePhysics(structure);
@@ -570,6 +570,8 @@ void CoupledSolver::runFlowHeatStructure() {
     std::vector<double> relaxedDisp(2 * nIfNodes, 0.0);
     std::vector<Vector2> relaxedStructNodes(structMesh.nodes.size());
     AitkenRelaxation aitken(dispRelax, 0.05, 1.0);
+    ClosedVolumeConstraint volume(flow, flowMesh, flowPatch, structMesh, structPatch, flowToStruct, structToFlow,
+                                  enableALE);
 
     for (int outer = 1; outer <= maxOuterIters; ++outer) {
         // Stage 1: Tight conservative CHT loop between Fluid and SolidHeat with Aitken acceleration
@@ -617,7 +619,9 @@ void CoupledSolver::runFlowHeatStructure() {
             structure.clearCouplingLoads();
             structure.setBoundaryTraction(structPatch, structTractions);
         }
+        volume.constrain(structure, relaxedDisp);
         structure.solveSteadyStep();
+        const Vector2 levelForce = volume.levelForce(structure);
 
         // Stage 3: Consistent ALE update of BOTH fluid mesh AND solidHeat mesh
         std::vector<Vector2> structDisp(structMesh.nodes.size());
@@ -666,7 +670,8 @@ void CoupledSolver::runFlowHeatStructure() {
 
         hist << outer << ',' << chtUsed << ',' << chtChange << ',' << fluxImbal << ','
              << relDispRes << ',' << structure.maxDisplacement() << ',' << meanT << ','
-             << totalFf.x << ',' << totalFf.y << ',' << totalFs.x << ',' << totalFs.y << '\n';
+             << totalFf.x + levelForce.x << ',' << totalFf.y + levelForce.y << ','
+             << totalFs.x + levelForce.x << ',' << totalFs.y + levelForce.y << '\n';
 
         std::cout << "[FTSI outer " << outer << "] chtIters=" << chtUsed << " fluxImbal=" << fluxImbal
                   << " meanT=" << meanT << " relDispRes=" << relDispRes

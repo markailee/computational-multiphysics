@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 360" width="1060" height="360">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef8354"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1060" height="360" rx="12" fill="#f7fafc"/>
+
+  <!-- Left panel: Median-Dual FVM -->
+  <rect x="16" y="14" width="500" height="332" rx="10" fill="#ffffff" stroke="#bdccd6" stroke-width="1.5"/>
+  <text x="266" y="42" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="18" font-weight="bold" fill="#0d3f60">节点中心中位对偶有限体积法（Median-Dual FVM）</text>
+  <text x="266" y="64" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" fill="#536c7c">权函数 w = 1（控制体特征函数），对偶面面力严格局部平衡</text>
+
+  <g stroke="#9bb2c0" stroke-width="1.6" fill="none">
+    <polygon points="245,195 115,120 250,95"/>
+    <polygon points="245,195 250,95 390,135 375,265"/>
+    <polygon points="245,195 375,265 220,292"/>
+    <polygon points="245,195 220,292 110,245 115,120"/>
+  </g>
+
+  <polygon points="180,157.5 203,137 247.5,145 315,172.5 310,230 280,250 232.5,244 172.5,214"
+           fill="#d6eef2" fill-opacity="0.72" stroke="#137c8b" stroke-width="2.6"/>
+
+  <line x1="281" y1="158" x2="306" y2="128" stroke="#ef8354" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="314" y="122" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13" font-weight="bold" fill="#d66b38">n_s, t_s</text>
+  <line x1="200" y1="229" x2="179" y2="262" stroke="#ef8354" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <g fill="#137c8b">
+    <circle cx="203" cy="137" r="3.5"/>
+    <circle cx="315" cy="172.5" r="3.5"/>
+    <circle cx="280" cy="250" r="3.5"/>
+    <circle cx="172.5" cy="214" r="3.5"/>
+  </g>
+  <g fill="#ffffff" stroke="#137c8b" stroke-width="1.6">
+    <circle cx="180" cy="157.5" r="3.2"/>
+    <circle cx="247.5" cy="145" r="3.2"/>
+    <circle cx="310" cy="230" r="3.2"/>
+    <circle cx="232.5" cy="244" r="3.2"/>
+  </g>
+
+  <circle cx="245" cy="195" r="6" fill="#0d3f60"/>
+  <text x="256" y="199" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="14.5" font-weight="bold" fill="#0d3f60">节点 a (u_a)</text>
+  <text x="198" y="184" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="14" font-weight="bold" fill="#0d6370">Ω_a</text>
+  <text x="326" y="177" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.5" fill="#137c8b">单元中心 x_c</text>
+  <text x="72" y="162" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.5" fill="#536c7c">边中点 m</text>
+  <text x="394" y="218" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.5" fill="#536c7c">原始单元 Ω_e</text>
+  <text x="394" y="236" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12" fill="#536c7c">(D, ρ, h)</text>
+
+  <rect x="34" y="302" width="464" height="34" rx="6" fill="#e7f1f5"/>
+  <text x="266" y="324" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" font-weight="bold" fill="#0d3f60">K^e_ab = − h ∫_(Γ_(a,e)) N(n) D B_b dΓ（局部力平衡）</text>
+
+  <!-- Right panel: P1/Q1 Galerkin FEM -->
+  <rect x="544" y="14" width="500" height="332" rx="10" fill="#ffffff" stroke="#bdccd6" stroke-width="1.5"/>
+  <text x="794" y="42" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="18" font-weight="bold" fill="#0d3f60">原单元 Galerkin 有限元法（P₁/Q₁ FEM 对照）</text>
+  <text x="794" y="64" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" fill="#536c7c">权函数 w = N_a（共享节点形函数），在原单元上直接 Gauss 求积</text>
+
+  <g stroke="#137c8b" stroke-width="2" fill="#e7f1f5" fill-opacity="0.55">
+    <polygon points="775,195 645,120 780,95"/>
+    <polygon points="775,195 780,95 920,135 905,265"/>
+    <polygon points="775,195 905,265 750,292"/>
+    <polygon points="775,195 750,292 640,245 645,120"/>
+  </g>
+  <g fill="#ef8354">
+    <circle cx="733" cy="137" r="4"/>
+    <circle cx="810" cy="250" r="4"/>
+    <circle cx="810" cy="150" r="4"/>
+    <circle cx="877" cy="158" r="4"/>
+    <circle cx="817" cy="212" r="4"/>
+    <circle cx="875" cy="224" r="4"/>
+    <circle cx="683" cy="175" r="4"/>
+    <circle cx="733" cy="185" r="4"/>
+    <circle cx="677" cy="228" r="4"/>
+    <circle cx="729" cy="242" r="4"/>
+  </g>
+  <circle cx="775" cy="195" r="6" fill="#0d3f60"/>
+  <text x="786" y="191" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="14.5" font-weight="bold" fill="#0d3f60">节点 a (N_a)</text>
+  <text x="928" y="156" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.5" font-weight="bold" fill="#d66b38">Gauss 点</text>
+  <text x="580" y="102" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.5" fill="#0d6370">T3: 与 FVM 完全一致</text>
+  <text x="868" y="288" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="12.5" fill="#0d6370">Q4: 2×2点 ≠ FVM</text>
+
+  <rect x="562" y="302" width="464" height="34" rx="6" fill="#fff1e8"/>
+  <text x="794" y="324" text-anchor="middle" font-family="'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif" font-size="13.5" font-weight="bold" fill="#a8491f">K^e_ab = + h ∫_(Ω_e) B_aᵀ D B_b dΩ（永远对称）</text>
+</svg>

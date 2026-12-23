@@ -167,10 +167,16 @@ std::vector<Gradient<Value>> leastSquares(const Field<Value>& field) {
     return gradients;
 }
 
+// Smoothness constant K of the Venkatakrishnan limiter (eps^2 = (K h)^3); set from `limiter_smoothness`.
+double& venkatakrishnanK() {
+    static double value = 0.3;
+    return value;
+}
+
 template <typename Value>
 void limitReconstructedGradient(const Field<Value>& field, std::vector<Gradient<Value>>& gradients,
                                 GradientLimiter limiter) {
-    if (limiter == GradientLimiter::None) return;
+    if (limiter == GradientLimiter::None || isFaceTvdLimiter(limiter)) return;
     const Mesh& mesh = field.mesh();
     constexpr int componentCount = std::is_same_v<Value, double> ? 1 : 2;
     double minX = mesh.nodes.front().x, maxX = minX;
@@ -208,7 +214,7 @@ void limitReconstructedGradient(const Field<Value>& field, std::vector<Gradient<
             const double tolerance = std::numeric_limits<double>::epsilon() * std::max(1.0, localScale);
             // Standard Venkatakrishnan O(h^3) smoothness parameter scaled to local field magnitude
             // (avoids an artificial O(1) eps^2 floor that causes negative undershoots on small-scale scalars like Y_k)
-            const double kh = 0.3 * relLength;
+            const double kh = venkatakrishnanK() * relLength;
             const double epsSquared = kh * kh * kh * localScale * localScale;
             for (int faceIndex : cell.faces) {
                 const Vector2 displacement = mesh.faces[faceIndex].centre - cell.centre;
@@ -248,11 +254,15 @@ void limitReconstructedGradient(const Field<Value>& field, std::vector<Gradient<
 } // namespace
 
 GradientLimiter readGradientLimiter(const Config& config) {
+    venkatakrishnanK() = config.number("limiter_smoothness", 0.3);
     const std::string limiter = lowercase(config.get("gradient_limiter", "none"));
     if (limiter == "none" || limiter == "off" || limiter == "false") return GradientLimiter::None;
     if (limiter == "barth_jespersen" || limiter == "barth-jespersen" || limiter == "bj") {
         return GradientLimiter::BarthJespersen;
     }
+    if (limiter == "van_leer" || limiter == "vanleer") return GradientLimiter::VanLeer;
+    if (limiter == "van_albada" || limiter == "vanalbada") return GradientLimiter::VanAlbada;
+    if (limiter == "minmod") return GradientLimiter::Minmod;
     if (limiter == "venkatakrishnan" || limiter == "venkat" || limiter == "smooth") {
         return GradientLimiter::Venkatakrishnan;
     }
@@ -303,6 +313,94 @@ std::vector<ScalarGradient> LeastSquaresGradient::scalar(const ScalarField& fiel
 
 std::vector<VectorGradient> LeastSquaresGradient::vector(const VectorField& field) const {
     return leastSquares(field);
+}
+
+namespace {
+
+// Solves the small dense system A x = b (n <= 5) by Gaussian elimination with partial pivoting.
+bool solveDense(double (&a)[5][5], double (&b)[5], int n, double (&x)[5]) {
+    double scale = 0.0;
+    for (int i = 0; i < n; ++i) scale = std::max(scale, std::abs(a[i][i]));
+    for (int column = 0; column < n; ++column) {
+        int pivot = column;
+        for (int row = column + 1; row < n; ++row) {
+            if (std::abs(a[row][column]) > std::abs(a[pivot][column])) pivot = row;
+        }
+        if (std::abs(a[pivot][column]) <= 1.0e-10 * scale) return false;
+        if (pivot != column) {
+            for (int k = 0; k < n; ++k) std::swap(a[pivot][k], a[column][k]);
+            std::swap(b[pivot], b[column]);
+        }
+        for (int row = column + 1; row < n; ++row) {
+            const double factor = a[row][column] / a[column][column];
+            for (int k = column; k < n; ++k) a[row][k] -= factor * a[column][k];
+            b[row] -= factor * b[column];
+        }
+    }
+    for (int row = n - 1; row >= 0; --row) {
+        double value = b[row];
+        for (int k = row + 1; k < n; ++k) value -= a[row][k] * x[k];
+        x[row] = value / a[row][row];
+    }
+    return true;
+}
+
+} // namespace
+
+std::vector<Hessian2> estimateHessian(const ScalarField& field) {
+    const Mesh& mesh = field.mesh();
+    std::vector<Hessian2> hessian(mesh.cells.size());
+    std::vector<std::vector<int>> nodeCells(mesh.nodes.size());
+    for (std::size_t c = 0; c < mesh.cells.size(); ++c) {
+        for (const int node : mesh.cells[c].nodes) nodeCells[node].push_back(static_cast<int>(c));
+    }
+    std::vector<int> stencil;
+    for (std::size_t cellIndex = 0; cellIndex < mesh.cells.size(); ++cellIndex) {
+        const Cell& cell = mesh.cells[cellIndex];
+        stencil.clear();
+        for (const int node : cell.nodes) {
+            for (const int other : nodeCells[node]) {
+                if (other != static_cast<int>(cellIndex) &&
+                    std::find(stencil.begin(), stencil.end(), other) == stencil.end()) {
+                    stencil.push_back(other);
+                }
+            }
+        }
+        const double length = std::sqrt(cell.volume);
+        double a[5][5] = {};
+        double b[5] = {};
+        const auto addPoint = [&](const Vector2& distance, double difference) {
+            const double xi = distance.x / length;
+            const double eta = distance.y / length;
+            const double weight = 1.0 / (xi * xi + eta * eta);
+            const double v[5] = {xi, eta, 0.5 * xi * xi, xi * eta, 0.5 * eta * eta};
+            for (int row = 0; row < 5; ++row) {
+                for (int column = 0; column < 5; ++column) a[row][column] += weight * v[row] * v[column];
+                b[row] += weight * v[row] * difference;
+            }
+        };
+        for (const int other : stencil) {
+            addPoint(mesh.cells[other].centre - cell.centre, field[other] - field[cellIndex]);
+        }
+        for (const int faceIndex : cell.faces) {
+            const Face& face = mesh.faces[faceIndex];
+            if (face.isBoundary() && field.boundaryDirichlet(faceIndex)) {
+                addPoint(face.centre - cell.centre, field.boundary(faceIndex) - field[cellIndex]);
+            }
+        }
+        double x[5] = {};
+        if (!solveDense(a, b, 5, x)) continue;
+        const double inverseSquare = 1.0 / (length * length);
+        hessian[cellIndex] = {x[2] * inverseSquare, x[3] * inverseSquare, x[4] * inverseSquare};
+    }
+    return hessian;
+}
+
+double skewDiffusionCorrection(const Mesh& mesh, std::size_t faceIndex, const std::vector<Hessian2>& hessian) {
+    const Face& face = mesh.faces[faceIndex];
+    if (face.isBoundary() || normSquared(face.skew) == 0.0) return 0.0;
+    const Hessian2 average = hessian[face.owner] * face.lineWeight + hessian[face.neighbour] * (1.0 - face.lineWeight);
+    return face.area * average.bilinear(face.normal, face.skew);
 }
 
 std::unique_ptr<GradientScheme> makeGradientScheme(const std::string& name) {

@@ -14,6 +14,21 @@
 namespace mp {
 namespace {
 
+FlowModel readFlowModel(const Config& config);
+
+// Pressure-gradient scheme used by the momentum source and by Rhie-Chow.  Least squares is not a sum of face forces:
+// it is inconsistent for the pressure on triangular meshes (the O(1) error does not vanish under refinement) and it
+// does not conserve momentum across shocks, which then ring.  Meshes with triangles and compressible flow therefore
+// default to Green-Gauss; other pure quadrilateral cases follow `gradient`.
+std::string pressureGradientName(const Config& config, const Mesh& mesh) {
+    if (config.has("pressure_gradient")) return config.get("pressure_gradient", "gauss");
+    if (readFlowModel(config) == FlowModel::Compressible) return "gauss";
+    for (const Cell& cell : mesh.cells) {
+        if (cell.nodes.size() == 3) return "gauss";
+    }
+    return config.get("gradient", "least_squares");
+}
+
 FlowModel readFlowModel(const Config& config) {
     const std::string model = lowercase(config.get("flow_model", "incompressible"));
     if (model == "incompressible" || model == "constant_density") return FlowModel::Incompressible;
@@ -50,6 +65,7 @@ SimpleSolver::SimpleSolver(Mesh& mesh, const Config& config, std::filesystem::pa
       timeDerivative_(config.get("time_scheme", "steady")),
       boundaryConditions_(mesh, config),
       gradient_(makeGradientScheme(config.get("gradient", "least_squares"))),
+      pressureGradient_(makeGradientScheme(pressureGradientName(config, mesh))),
       velocity_("U", mesh, config.vector("initial_velocity", {})),
       pressure_("p", mesh, initialFlowPressure(config)),
       pressureCorrection_("pCorrection", mesh, 0.0),
@@ -63,7 +79,7 @@ SimpleSolver::SimpleSolver(Mesh& mesh, const Config& config, std::filesystem::pa
       oldOldDensityField_(mesh.cells.size(), density_), viscosityField_(mesh.cells.size(), viscosity_),
       conductivityField_(mesh.cells.size(), 0.0), heatCapacityField_(mesh.cells.size(), 0.0),
       gasConstantField_(mesh.cells.size(), gasConstant_),
-      pressureDerivativeField_(mesh.cells.size(), 0.0), momentumDiagonal_(mesh.cells.size(), 1.0),
+      pressureDerivativeField_(mesh.cells.size(), 0.0), momentumDiagonal_(mesh.cells.size(), 1.0), correctionDiagonal_(mesh.cells.size(), 1.0),
       lastImbalance_(mesh.cells.size(), 0.0),
       momentumSystem_(static_cast<int>(mesh.cells.size())), pressureSystem_(static_cast<int>(mesh.cells.size())),
       interfaceVelocity_(mesh.faces.size()), hasInterfaceVelocity_(mesh.faces.size(), 0),
@@ -78,6 +94,14 @@ SimpleSolver::SimpleSolver(Mesh& mesh, const Config& config, std::filesystem::pa
     if (velocityRelaxation_ <= 0.0 || velocityRelaxation_ > 1.0 ||
         pressureRelaxation_ <= 0.0 || pressureRelaxation_ > 1.0) {
         throw std::runtime_error("SIMPLE relaxation factors must be in (0, 1]");
+    }
+    {
+        const std::string coupling = lowercase(config.get("pressure_velocity_coupling", "simple"));
+        if (coupling == "simplec") simplec_ = true;
+        else if (coupling != "simple") throw std::runtime_error("Unknown pressure_velocity_coupling: " + coupling);
+        relaxationCorrection_ = config.boolean("rhie_chow_relaxation_correction", timeDerivative_.isSteady());
+        skewCorrection_ = config.boolean("skew_correction", true);
+        wallForceReconstruction_ = config.boolean("wall_force_reconstruction", false);
     }
     if (flowModel_ == FlowModel::Incompressible && config.boolean("energy", false)) {
         energy_ = std::make_unique<EnergyModel>(mesh_, config_, false);
@@ -316,6 +340,25 @@ void SimpleSolver::updateBoundaries() {
             throw std::runtime_error("Compressible boundary pressure must be absolute and positive");
         }
     }
+    if (flowModel_ == FlowModel::Compressible && config_.boolean("wall_pressure_curvature", false)) {
+        // Normal momentum balance at an inviscid slip wall: dp/dn = -rho n.(U.grad U) = rho |U_t|^2 kappa.  A
+        // zero-gradient wall pressure ignores this centrifugal term and produces an O(h) pressure-force error (entropy
+        // and symmetry error) on curved walls such as the bump.
+        const std::vector<VectorGradient> velocityGradient = gradient_->vector(velocity_);
+        for (std::size_t face = mesh_.internalFaceCount(); face < mesh_.faces.size(); ++face) {
+            if (!boundaryConditions_.slip(face) || boundaryConditions_.fixedPressure(face)) continue;
+            const Face& boundaryFace = mesh_.faces[face];
+            const int owner = boundaryFace.owner;
+            const Vector2& u = velocity_[owner];
+            const Vector2 normal = boundaryFace.normal;
+            // n . (U . grad) U = n_i U_j d_j U_i
+            const double normalAcceleration = normal.x * dot(velocityGradient[owner][0], u) +
+                                              normal.y * dot(velocityGradient[owner][1], u);
+            const double distance = dot(boundaryFace.centre - mesh_.cells[owner].centre, normal);
+            pressure_.boundary(face) = std::max(1.0e-3 * pressure_[owner],
+                pressure_[owner] - densityField_[owner] * normalAcceleration * distance);
+        }
+    }
     if (energy_) energy_->updateBoundaries(velocity_, heatCapacityField_, material_.get(), multiSpecies_.get());
     if (turbulence_) turbulence_->updateBoundaries();
 }
@@ -435,12 +478,29 @@ void SimpleSolver::computeMassFlux(bool rhieChow) {
                 cellPgForce[c] /= mesh_.cells[c].volume;
             }
         } else {
-            pressureGradient = gradient_->scalar(pressure_);
+            pressureGradient = pressureGradient_->scalar(pressure_);
         }
     }
+    // Skewness-corrected face velocity: u_f = w u_P + (1-w) u_N + grad(u)_f . (x_f - x_f').
+    // Without the correction the continuity equation is inconsistent on skewed (e.g. centroid-based triangular) meshes.
+    const std::vector<VectorGradient> velocityGradient = gradient_->vector(velocity_);
+    const auto skewedFaceVelocity = [&](const VectorField& field, std::size_t faceIndex) {
+        const Face& face = mesh_.faces[faceIndex];
+        Vector2 value = face.lineWeight * field[face.owner] + (1.0 - face.lineWeight) * field[face.neighbour];
+        for (int component = 0; component < 2; ++component) {
+            const Vector2 gradientComponent = face.lineWeight * velocityGradient[face.owner][component] +
+                (1.0 - face.lineWeight) * velocityGradient[face.neighbour][component];
+            value[component] += dot(gradientComponent, face.skew);
+        }
+        return value;
+    };
+    // Majumdar/Choi relaxation correction: adding (1-alpha_u)(F_old - interp(u_old).S) removes the dependence of the
+    // converged flux on alpha_u (the Rhie-Chow smoothing scales with V/a_P^relaxed = alpha_u V/a_P otherwise).
+    const bool majumdar = relaxationCorrection_ && rhieChow && !aleActive_ &&
+        velocityRelaxation_ < 1.0 && previousVelocity_.size() == mesh_.cells.size();
     std::vector<ScalarGradient> densityGradient;
+    ScalarField densityScalar("rho", mesh_);
     if (flowModel_ == FlowModel::Compressible && gradientLimiter_ != GradientLimiter::None) {
-        ScalarField densityScalar("rho", mesh_);
         densityScalar.values() = densityField_;
         for (std::size_t faceIndex = mesh_.internalFaceCount(); faceIndex < mesh_.faces.size(); ++faceIndex) {
             densityScalar.boundary(faceIndex) = boundaryDensity(faceIndex);
@@ -451,8 +511,13 @@ void SimpleSolver::computeMassFlux(bool rhieChow) {
     }
     for (std::size_t faceIndex = 0; faceIndex < mesh_.internalFaceCount(); ++faceIndex) {
         const Face& face = mesh_.faces[faceIndex];
-        const Vector2 interpolatedVelocity = interpolate(mesh_, velocity_, faceIndex);
+        const Vector2 interpolatedVelocity = skewedFaceVelocity(velocity_, faceIndex);
         double normalVelocity = dot(interpolatedVelocity, face.normal);
+        if (majumdar) {
+            const double oldVolumetricFlux = massFlux_[faceIndex] / std::max(faceDensityField_[faceIndex], 1.0e-30);
+            const double oldInterpolated = dot(skewedFaceVelocity(previousVelocity_, faceIndex), face.normal) * face.area;
+            normalVelocity += (1.0 - velocityRelaxation_) * (oldVolumetricFlux - oldInterpolated) / face.area;
+        }
         if (rhieChow) {
             const double ownerD = mesh_.cells[face.owner].volume / momentumDiagonal_[face.owner];
             const double neighbourD = mesh_.cells[face.neighbour].volume / momentumDiagonal_[face.neighbour];
@@ -467,16 +532,21 @@ void SimpleSolver::computeMassFlux(bool rhieChow) {
             } else {
                 const Vector2 interpolatedGradient = face.ownerWeight * pressureGradient[face.owner] +
                     (1.0 - face.ownerWeight) * pressureGradient[face.neighbour];
-                const double normalPressureGradient = (pressure_[face.neighbour] - pressure_[face.owner]) / face.delta;
-                normalVelocity -= faceD * (normalPressureGradient - dot(interpolatedGradient, face.normal) - bodyForceJump);
+                // Rhie-Chow: compact face-normal gradient minus the interpolated cell gradient, both evaluated
+                // consistently with the over-relaxed split S = (A/delta) d + k used by the pressure equation:
+                // [(pN - pP) - grad(p)_f . d] / delta  vanishes identically for a linear pressure field even
+                // on non-orthogonal meshes (the old (pN-pP)/delta - grad(p).n did not).
+                const double compactJump = ((pressure_[face.neighbour] - pressure_[face.owner]) -
+                                            dot(interpolatedGradient, centreDistance)) / face.delta;
+                normalVelocity -= faceD * (compactJump - bodyForceJump);
             }
         }
         if (flowModel_ == FlowModel::Compressible) {
             const int upwindCell = normalVelocity >= 0.0 ? face.owner : face.neighbour;
             double rhoFace = densityField_[upwindCell];
             if (gradientLimiter_ != GradientLimiter::None) {
-                rhoFace = std::max(1.0e-12, reconstruct(densityField_[upwindCell], densityGradient[upwindCell],
-                                                        face.centre - mesh_.cells[upwindCell].centre));
+                rhoFace = std::max(1.0e-12, secondOrderUpwindFaceValue(mesh_, densityScalar, densityGradient, faceIndex,
+                                                                       normalVelocity, gradientLimiter_));
             }
             faceDensityField_[faceIndex] = rhoFace;
         } else if (multiphase_) {
@@ -492,6 +562,12 @@ void SimpleSolver::computeMassFlux(bool rhieChow) {
         const Face& face = mesh_.faces[faceIndex];
         const Vector2 value = velocity_.boundary(faceIndex);
         double normalVelocity = dot(value, face.normal);
+        if (majumdar && boundaryConditions_.fixedPressure(faceIndex) && !boundaryConditions_.fixedVelocity(faceIndex)) {
+            const double oldVolumetricFlux = massFlux_[faceIndex] / std::max(faceDensityField_[faceIndex], 1.0e-30);
+            const Vector2 oldBoundaryVelocity = boundaryConditions_.velocity(faceIndex, previousVelocity_[face.owner]);
+            normalVelocity += (1.0 - velocityRelaxation_) *
+                (oldVolumetricFlux / face.area - dot(oldBoundaryVelocity, face.normal));
+        }
         if (rhieChow && boundaryConditions_.fixedPressure(faceIndex) && !boundaryConditions_.fixedVelocity(faceIndex)) {
             const double ownerD = mesh_.cells[face.owner].volume / momentumDiagonal_[face.owner];
             const Vector2 centreDistance = face.centre - mesh_.cells[face.owner].centre;
@@ -501,7 +577,7 @@ void SimpleSolver::computeMassFlux(bool rhieChow) {
             } else {
                 const double pressureJump = (pressure_.boundary(faceIndex) - pressure_[face.owner]) -
                     dot(pressureGradient[face.owner], centreDistance);
-                normalVelocity -= ownerD * pressureJump * (face.delta / normSquared(centreDistance));
+                normalVelocity -= ownerD * pressureJump / face.delta;
             }
         }
         faceDensityField_[faceIndex] = boundaryDensity(faceIndex);
@@ -524,7 +600,19 @@ std::array<LinearSolveInfo, 2> SimpleSolver::solveMomentum(double dt) {
         limitedVelocityGradient = applyGradientLimiter(velocity_, velocityGradient, gradientLimiter_);
         convectionGradient = &limitedVelocityGradient;
     }
-    const auto pressureGradient = gradient_->scalar(pressure_);
+    const auto pressureGradient = pressureGradient_->scalar(pressure_);
+    std::array<std::vector<Hessian2>, 2> velocityHessian;
+    if (skewCorrection_) {
+        for (int component = 0; component < 2; ++component) {
+            ScalarField componentField("U_component", mesh_);
+            for (std::size_t c = 0; c < mesh_.cells.size(); ++c) componentField[c] = velocity_[c][component];
+            for (std::size_t f = mesh_.internalFaceCount(); f < mesh_.faces.size(); ++f) {
+                componentField.boundary(f) = velocity_.boundary(f)[component];
+                componentField.boundaryDirichlet(f) = velocity_.boundaryDirichlet(f);
+            }
+            velocityHessian[component] = estimateHessian(componentField);
+        }
+    }
     std::vector<ScalarGradient> rhoKGradient;
     if (turbulence_) {
         ScalarField rhoK("rhoK", mesh_);
@@ -534,7 +622,7 @@ std::array<LinearSolveInfo, 2> SimpleSolver::solveMomentum(double dt) {
             rhoK.boundary(f) = boundaryDensity(f) * kField.boundary(f);
             rhoK.boundaryDirichlet(f) = kField.boundaryDirichlet(f);
         }
-        rhoKGradient = gradient_->scalar(rhoK);
+        rhoKGradient = pressureGradient_->scalar(rhoK);
     }
     const TimeCoefficients time = timeDerivative_.coefficients(dt, hasOldOldVelocity_);
     const int cellCount = static_cast<int>(mesh_.cells.size());
@@ -637,6 +725,17 @@ std::array<LinearSolveInfo, 2> SimpleSolver::solveMomentum(double dt) {
         const Vector2 secondaryFlux = turbulentStressFlux(faceIndex, faceGradient, secondaryViscosity);
         rhs[owner] += secondaryFlux;
         rhs[neighbour] -= secondaryFlux;
+        if (skewCorrection_) {
+            for (int component = 0; component < 2; ++component) {
+                double skewTerm = skewDiffusionCorrection(mesh_, faceIndex, velocityHessian[component]);
+                const double bound = std::abs(velocity_[neighbour][component] - velocity_[owner][component]) *
+                    diffusionConductance(mesh_, faceIndex, 1.0);
+                skewTerm = saturateCorrection(skewTerm, bound);
+                const double skewFlux = effectiveViscosity * skewTerm;
+                rhs[owner][component] += skewFlux;
+                rhs[neighbour][component] -= skewFlux;
+            }
+        }
 
         const double flux = massFlux_[faceIndex];
         const ConvectionCoefficients convection = upwindConvection(flux);
@@ -645,7 +744,7 @@ std::array<LinearSolveInfo, 2> SimpleSolver::solveMomentum(double dt) {
         matrix.add(neighbour, neighbour, convection.neighbourDiagonal);
         matrix.add(neighbour, owner, convection.neighbourToOwner);
         const Vector2 upwind = flux >= 0.0 ? velocity_[owner] : velocity_[neighbour];
-        const Vector2 reconstructed = secondOrderUpwindFaceValue(mesh_, velocity_, *convectionGradient, faceIndex, flux);
+        const Vector2 reconstructed = secondOrderUpwindFaceValue(mesh_, velocity_, *convectionGradient, faceIndex, flux, gradientLimiter_);
         const Vector2 deferred = flux * (reconstructed - upwind);
         rhs[owner] -= deferred;
         rhs[neighbour] += deferred;
@@ -681,7 +780,7 @@ std::array<LinearSolveInfo, 2> SimpleSolver::solveMomentum(double dt) {
 
         const double flux = massFlux_[faceIndex];
         const Vector2 upwind = flux >= 0.0 ? velocity_[owner] : velocity_.boundary(faceIndex);
-        const Vector2 reconstructed = secondOrderUpwindFaceValue(mesh_, velocity_, *convectionGradient, faceIndex, flux);
+        const Vector2 reconstructed = secondOrderUpwindFaceValue(mesh_, velocity_, *convectionGradient, faceIndex, flux, gradientLimiter_);
         if (flux >= 0.0) matrix.add(owner, owner, flux);
         else rhs[owner] -= flux * upwind;
         rhs[owner] -= flux * (reconstructed - upwind);
@@ -712,6 +811,14 @@ std::array<LinearSolveInfo, 2> SimpleSolver::solveMomentum(double dt) {
         matrix.add(cell, cell, relaxation);
         rhs[cell] += relaxation * previousVelocity_[cell];
         momentumDiagonal_[cell] = matrix.diagonal(cell);
+        double neighbourSum = 0.0;
+        for (const auto& entry : matrix.row(cell)) {
+            if (entry.first != cell) neighbourSum -= entry.second;
+        }
+        // SIMPLEC: u' = V/(a_P - sum a_nb) * grad p' ; SIMPLE: u' = V/a_P * grad p'
+        correctionDiagonal_[cell] = simplec_
+            ? std::max(momentumDiagonal_[cell] - neighbourSum, 0.05 * momentumDiagonal_[cell])
+            : momentumDiagonal_[cell];
         rhsX[cell] = rhs[cell].x;
         rhsY[cell] = rhs[cell].y;
     }
@@ -762,7 +869,7 @@ LinearSolveInfo SimpleSolver::correctPressure(double dt) {
         const double density = faceDensityField_[faceIndex];
         const double coeffDensity = variableDensityMultiphase ? 1.0 : density;
         const double faceFlow = variableDensityMultiphase ? massFlux_[faceIndex] / std::max(density, 1.0e-30) : massFlux_[faceIndex];
-        const double coefficient = rhieChowCoefficient(mesh_, faceIndex, momentumDiagonal_, coeffDensity);
+        const double coefficient = rhieChowCoefficient(mesh_, faceIndex, correctionDiagonal_, coeffDensity);
         matrix.add(face.owner, face.owner, coefficient);
         matrix.add(face.owner, face.neighbour, -coefficient);
         matrix.add(face.neighbour, face.neighbour, coefficient);
@@ -791,7 +898,7 @@ LinearSolveInfo SimpleSolver::correctPressure(double dt) {
             totalInletCoefficients[faceIndex - mesh_.internalFaceCount()] = coefficient;
             matrix.add(face.owner, face.owner, coefficient);
         } else if (boundaryConditions_.fixedPressure(faceIndex) && !boundaryConditions_.fixedVelocity(faceIndex)) {
-            const double coefficient = rhieChowCoefficient(mesh_, faceIndex, momentumDiagonal_, coeffDensity);
+            const double coefficient = rhieChowCoefficient(mesh_, faceIndex, correctionDiagonal_, coeffDensity);
             matrix.add(face.owner, face.owner, coefficient);
         } else if (compressible && !boundaryConditions_.fixedPressure(faceIndex) &&
                    !boundaryConditions_.fixedVelocity(faceIndex) && massFlux_[faceIndex] > 0.0) {
@@ -808,7 +915,9 @@ LinearSolveInfo SimpleSolver::correctPressure(double dt) {
     std::fill(pressureCorrection_.values().begin(), pressureCorrection_.values().end(), 0.0);
     pressureSystem_.setMatrix(matrix);
     const std::string defaultSolver = compressible ? "bcgs" : "cg";
-    const std::string defaultPreconditioner = compressible ? "ilu" : "icc";
+    // Incomplete Cholesky needs O(1/h) CG iterations; algebraic multigrid keeps the count nearly mesh-independent,
+    // so it is the default for incompressible pressure-correction systems on larger meshes.
+    const std::string defaultPreconditioner = compressible ? "ilu" : (mesh_.cells.size() > 10000 ? "gamg" : "icc");
     const LinearSolveInfo info = pressureSystem_.solve(rhs, pressureCorrection_.values(),
         config_.get("pressure_ksp", defaultSolver), config_.get("pressure_pc", defaultPreconditioner),
         linearRelativeTolerance_, linearAbsoluteTolerance_, maximumLinearIterations_);
@@ -825,7 +934,7 @@ LinearSolveInfo SimpleSolver::correctPressure(double dt) {
     }
     const auto correctionGradient = gradient_->scalar(pressureCorrection_);
     for (int cell = 0; cell < cellCount; ++cell) {
-        velocity_[cell] -= correctionGradient[cell] * (mesh_.cells[cell].volume / momentumDiagonal_[cell]);
+        velocity_[cell] -= correctionGradient[cell] * (mesh_.cells[cell].volume / correctionDiagonal_[cell]);
         pressure_[cell] += pressureRelaxation_ * pressureCorrection_[cell];
         if (compressible && !(pressure_[cell] > 0.0)) {
             throw std::runtime_error("Pressure correction produced a non-positive absolute pressure; reduce pressure_relaxation");
@@ -835,7 +944,7 @@ LinearSolveInfo SimpleSolver::correctPressure(double dt) {
         const Face& face = mesh_.faces[faceIndex];
         const double density = faceDensityField_[faceIndex];
         const double predictedMassFlux = massFlux_[faceIndex];
-        const double coefficient = rhieChowCoefficient(mesh_, faceIndex, momentumDiagonal_, density);
+        const double coefficient = rhieChowCoefficient(mesh_, faceIndex, correctionDiagonal_, density);
         massFlux_[faceIndex] += coefficient * (pressureCorrection_[face.owner] - pressureCorrection_[face.neighbour]);
         if (compressible) {
             const double volumetricFlux = predictedMassFlux / density;
@@ -852,7 +961,7 @@ LinearSolveInfo SimpleSolver::correctPressure(double dt) {
             massFlux_[faceIndex] += totalInletCoefficients[faceIndex - mesh_.internalFaceCount()] *
                 pressureCorrection_[owner];
         } else if (boundaryConditions_.fixedPressure(faceIndex) && !boundaryConditions_.fixedVelocity(faceIndex)) {
-            const double coefficient = rhieChowCoefficient(mesh_, faceIndex, momentumDiagonal_, density);
+            const double coefficient = rhieChowCoefficient(mesh_, faceIndex, correctionDiagonal_, density);
             massFlux_[faceIndex] += coefficient * pressureCorrection_[owner];
         } else if (compressible && !boundaryConditions_.fixedPressure(faceIndex) &&
                    !boundaryConditions_.fixedVelocity(faceIndex) && predictedMassFlux > 0.0) {
@@ -1102,6 +1211,12 @@ void SimpleSolver::writeForceHistory(const std::filesystem::path& file, double t
     output << time << ',' << force.total.x << ',' << force.total.y << ','
            << force.pressure.x << ',' << force.pressure.y << ',' << force.viscous.x << ',' << force.viscous.y << ','
            << force.total.x / dynamicPressure << ',' << force.total.y / dynamicPressure << '\n';
+    output.close();
+    if (config_.boolean("wall_distribution_output", false)) {
+        std::filesystem::path wall = file;
+        wall.replace_filename(file.stem().string() + "_wall.csv");
+        writeWallDistribution(wall);
+    }
 }
 
 std::filesystem::path SimpleSolver::outputFile() const {
@@ -1301,6 +1416,7 @@ void SimpleSolver::restoreState() {
         mesh_.recomputeGeometry();
         boundaryConditions_.updateGeometry();
         gradient_ = makeGradientScheme(config_.get("gradient", "least_squares"));
+        pressureGradient_ = makeGradientScheme(pressureGradientName(config_, mesh_));
     }
     oldNodes_ = savedOldNodes_;
     oldCellVolumes_ = savedOldCellVolumes_;
@@ -1351,6 +1467,7 @@ void SimpleSolver::updateMeshGeometry(double dt) {
     mesh_.recomputeGeometry();
     boundaryConditions_.updateGeometry();
     gradient_ = makeGradientScheme(config_.get("gradient", "least_squares"));
+    pressureGradient_ = makeGradientScheme(pressureGradientName(config_, mesh_));
     if (dt > 0.0) {
         aleActive_ = true;
         const bool useBdf2 = timeDerivative_.scheme() == TimeScheme::BDF2 && hasOldOldVelocity_;
@@ -1390,11 +1507,29 @@ FlowForceDiagnostics SimpleSolver::patchForce(int patchIndex) const {
     FlowForceDiagnostics result;
     if (patchIndex < 0 || patchIndex >= static_cast<int>(mesh_.patches.size())) return result;
     const std::vector<VectorGradient> velocityGradient = gradient_->vector(velocity_);
+    std::vector<ScalarGradient> pressureGradient;
+    if (wallForceReconstruction_) pressureGradient = pressureGradient_->scalar(pressure_);
     for (int faceIndex : mesh_.patches[patchIndex].faces) {
         const Face& face = mesh_.faces[faceIndex];
-        result.pressure += face.normal * (pressure_.boundary(faceIndex) * face.area);
+        const Cell& owner = mesh_.cells[face.owner];
+        double wallPressure = pressure_.boundary(faceIndex);
+        const bool reconstruct = wallForceReconstruction_ && velocity_.boundaryDirichlet(faceIndex) &&
+            !pressure_.boundaryDirichlet(faceIndex) && normSquared(gravity_) == 0.0;
+        if (reconstruct) wallPressure = pressure_[face.owner] + dot(pressureGradient[face.owner], face.centre - owner.centre);
+        result.pressure += face.normal * (wallPressure * face.area);
         if (turbulence_ && turbulence_->usesStandardWallFunction() && boundaryConditions_.noSlip(faceIndex)) {
             result.viscous += turbulence_->wallShearStress(faceIndex, velocity_[face.owner]) * face.area;
+            continue;
+        }
+        if (reconstruct) {
+            // Wall-normal compact difference of the tangential velocity (the normal part 2 mu du_n/dn vanishes
+            // at a no-penetration wall for incompressible flow); distance measured along the face normal.
+            const double normalDistance = std::max(dot(face.normal, face.centre - owner.centre), 1.0e-300);
+            Vector2 relative = velocity_.boundary(faceIndex) - velocity_[face.owner];
+            relative = relative - face.normal * dot(relative, face.normal);
+            const double effMu = viscosityField_[face.owner] +
+                (turbulence_ ? turbulence_->faceEddyViscosity(faceIndex) : 0.0);
+            result.viscous -= relative * (effMu * face.area / normalDistance);
             continue;
         }
         const auto& grad = velocityGradient[face.owner];
@@ -1413,6 +1548,28 @@ FlowForceDiagnostics SimpleSolver::patchForce(int patchIndex) const {
     }
     result.total = result.pressure + result.viscous;
     return result;
+}
+
+void SimpleSolver::writeWallDistribution(const std::filesystem::path& file) const {
+    if (forcePatch_ < 0) return;
+    std::filesystem::create_directories(file.parent_path());
+    std::ofstream output(file, std::ios::trunc);
+    if (!output) throw std::runtime_error("Cannot write wall distribution: " + file.string());
+    output << std::setprecision(12) << std::scientific;
+    output << "x,y,nx,ny,pressure,shear_x,shear_y,area\n";
+    const std::vector<ScalarGradient> pressureGradient = pressureGradient_->scalar(pressure_);
+    for (int faceIndex : mesh_.patches[forcePatch_].faces) {
+        const Face& face = mesh_.faces[faceIndex];
+        const Cell& owner = mesh_.cells[face.owner];
+        const double wallPressure = pressure_[face.owner] + dot(pressureGradient[face.owner], face.centre - owner.centre);
+        const double normalDistance = std::max(dot(face.normal, face.centre - owner.centre), 1.0e-300);
+        Vector2 relative = velocity_.boundary(faceIndex) - velocity_[face.owner];
+        relative = relative - face.normal * dot(relative, face.normal);
+        // shear = force per area exerted by the fluid on the wall
+        const Vector2 shear = relative * (-(viscosityField_[face.owner] / normalDistance));
+        output << face.centre.x << ',' << face.centre.y << ',' << face.normal.x << ',' << face.normal.y << ','
+               << wallPressure << ',' << shear.x << ',' << shear.y << ',' << face.area << '\n';
+    }
 }
 
 std::vector<Vector2> SimpleSolver::boundaryTractions(int patchIndex) const {

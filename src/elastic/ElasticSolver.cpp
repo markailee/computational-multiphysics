@@ -599,10 +599,24 @@ void ElasticSolver::setExternalNodalForces(const std::vector<Vector2>& nodalForc
     hasExternalNodalForces_ = true;
 }
 
+void ElasticSolver::setVolumeConstraint(const std::vector<Vector2>& gradient,
+                                        const std::vector<Vector2>& unitLoad, double target) {
+    if (gradient.size() != mesh_.nodes.size() || unitLoad.size() != mesh_.nodes.size()) {
+        throw std::runtime_error("ElasticSolver::setVolumeConstraint size mismatch");
+    }
+    constraintGradient_ = gradient;
+    constraintUnitLoad_ = unitLoad;
+    constraintTarget_ = target;
+    pressureLevel_ = 0.0;
+    hasVolumeConstraint_ = true;
+}
+
 void ElasticSolver::clearCouplingLoads() {
     std::fill(hasCouplingTraction_.begin(), hasCouplingTraction_.end(), 0);
     std::fill(hasCouplingPressure_.begin(), hasCouplingPressure_.end(), 0);
     hasExternalNodalForces_ = false;
+    hasVolumeConstraint_ = false;
+    pressureLevel_ = 0.0;
 }
 
 void ElasticSolver::saveState() {
@@ -782,6 +796,13 @@ std::vector<double> ElasticSolver::externalLoad(double time) const {
             result[2 * node + 1] += material_.thickness * externalNodalForces_[node].y;
         }
     }
+    if (hasVolumeConstraint_) {
+        const double factor = material_.thickness * pressureLevel_;
+        for (std::size_t node = 0; node < mesh_.nodes.size(); ++node) {
+            result[2 * node] += factor * constraintUnitLoad_[node].x;
+            result[2 * node + 1] += factor * constraintUnitLoad_[node].y;
+        }
+    }
     return result;
 }
 
@@ -800,8 +821,43 @@ void ElasticSolver::applyPrescribed(SparseMatrix& matrix, std::vector<double>& r
     }
 }
 
+LinearSolveInfo ElasticSolver::solveSystem(const std::vector<double>& rhs, std::vector<double>& solution) {
+    const bool finiteElement = discretization_ == Discretization::FiniteElement;
+    return system_.solve(rhs, solution, config_.get("elastic_ksp", finiteElement ? "cg" : "bcgs"),
+        config_.get("elastic_pc", finiteElement ? "icc" : "ilu"), linearRelativeTolerance_, linearAbsoluteTolerance_,
+        maximumLinearIterations_);
+}
+
+void ElasticSolver::enforceVolumeConstraint(std::vector<double>& next) {
+    if (!hasVolumeConstraint_) return;
+    // Response z to a unit pressure with homogeneous essential conditions: u = next + p0 z
+    std::vector<double> load(next.size(), 0.0);
+    std::vector<double> response(next.size(), 0.0);
+    for (std::size_t node = 0; node < mesh_.nodes.size(); ++node) {
+        load[2 * node] = material_.thickness * constraintUnitLoad_[node].x;
+        load[2 * node + 1] = material_.thickness * constraintUnitLoad_[node].y;
+    }
+    for (std::size_t dof = 0; dof < prescribed_.size(); ++dof) {
+        if (prescribed_[dof]) load[dof] = 0.0;
+    }
+    solveSystem(load, response);
+    double constrainedResponse = 0.0;
+    double constrainedValue = 0.0;
+    for (std::size_t node = 0; node < mesh_.nodes.size(); ++node) {
+        const Vector2& g = constraintGradient_[node];
+        constrainedResponse += g.x * response[2 * node] + g.y * response[2 * node + 1];
+        constrainedValue += g.x * next[2 * node] + g.y * next[2 * node + 1];
+    }
+    if (!(std::abs(constrainedResponse) > 0.0)) {
+        throw std::runtime_error("Volume constraint cannot be satisfied: the structure cannot change the enclosed area");
+    }
+    pressureLevel_ = (constraintTarget_ - constrainedValue) / constrainedResponse;
+    for (std::size_t dof = 0; dof < next.size(); ++dof) next[dof] += pressureLevel_ * response[dof];
+}
+
 void ElasticSolver::solveSteady() {
     SparseMatrix effective = stiffness_;
+    pressureLevel_ = 0.0;
     std::vector<double> rhs = externalLoad(0.0);
     std::vector<double> next = displacement_;
     for (std::size_t dof = 0; dof < prescribed_.size(); ++dof) {
@@ -809,11 +865,10 @@ void ElasticSolver::solveSteady() {
     }
     applyPrescribed(effective, rhs, next);
     system_.setMatrix(effective);
-    const LinearSolveInfo info = system_.solve(rhs, next, config_.get("elastic_ksp", discretization_ == Discretization::FiniteElement ? "cg" : "bcgs"),
-        config_.get("elastic_pc", discretization_ == Discretization::FiniteElement ? "icc" : "ilu"), linearRelativeTolerance_, linearAbsoluteTolerance_,
-        maximumLinearIterations_);
+    const LinearSolveInfo info = solveSystem(rhs, next);
     lastLinearIterations_ = info.iterations;
     lastLinearResidual_ = info.residual;
+    enforceVolumeConstraint(next);
     displacement_ = std::move(next);
     std::fill(velocity_.begin(), velocity_.end(), 0.0);
     std::fill(acceleration_.begin(), acceleration_.end(), 0.0);
@@ -829,6 +884,7 @@ void ElasticSolver::advance(double dt) {
     const double targetTime = currentTime_ + dt;
     const NewmarkCoefficients newmark(newmarkBeta_, newmarkGamma_, dt);
 
+    pressureLevel_ = 0.0;
     std::vector<double> rhs = externalLoad(targetTime);
     std::vector<double> dampingHistory(count, 0.0);
     for (int dof = 0; dof < count; ++dof) {
@@ -861,11 +917,10 @@ void ElasticSolver::advance(double dt) {
             if (prescribed_[col] && next[col] != 0.0) rhs[row] -= val * next[col];
         }
     }
-    const LinearSolveInfo info = system_.solve(rhs, next, config_.get("elastic_ksp", discretization_ == Discretization::FiniteElement ? "cg" : "bcgs"),
-        config_.get("elastic_pc", discretization_ == Discretization::FiniteElement ? "icc" : "ilu"), linearRelativeTolerance_, linearAbsoluteTolerance_,
-        maximumLinearIterations_);
+    const LinearSolveInfo info = solveSystem(rhs, next);
     lastLinearIterations_ = info.iterations;
     lastLinearResidual_ = info.residual;
+    enforceVolumeConstraint(next);
 
     std::vector<double> nextVelocity(count, 0.0);
     std::vector<double> nextAcceleration(count, 0.0);

@@ -41,6 +41,7 @@ struct ScalarTransportEquation {
     bool barthJespersen = false;
     GradientLimiter gradientLimiter = GradientLimiter::None;
     bool secondOrderConvection = true;
+    bool skewCorrection = true;
 };
 
 LinearSolveInfo solveScalarTransport(const Mesh& mesh, const GradientScheme& gradient,
